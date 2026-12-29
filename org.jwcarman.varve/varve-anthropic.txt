@@ -9,7 +9,7 @@ classPath:
 - {name: org.jwcarman.varve.Block$ToolCallContent, hash: 437679345, hierarchicalHash: 5d7f9e64}
 - {name: org.jwcarman.varve.Block$ToolResultContent, hash: 435117480, hierarchicalHash: 5d58871b}
 - {name: org.jwcarman.varve.Block$VendorData, hash: 2337749079, hierarchicalHash: cec061ca}
-- {name: org.jwcarman.varve.Check, hash: 2330160575, hierarchicalHash: 8ae36dbf}
+- {name: org.jwcarman.varve.Check, hash: 3478959123, hierarchicalHash: cf5cb413}
 - {name: org.jwcarman.varve.Customizer, hash: 2195674281, hierarchicalHash: 82df54a9}
 - {name: org.jwcarman.varve.Exchange, hash: 4112124572, hierarchicalHash: f51a0a9c}
 - {name: org.jwcarman.varve.InferenceContext, hash: 3637449117, hierarchicalHash: d8cf119d}
@@ -17,15 +17,15 @@ classPath:
 - {name: org.jwcarman.varve.InferenceOptions, hash: 2534885853, hierarchicalHash: 971749dd}
 - {name: org.jwcarman.varve.InferenceProvider, hash: 1769318561, hierarchicalHash: 6975a8a1}
 - {name: org.jwcarman.varve.InferenceResult, hash: 1189329693, hierarchicalHash: 46e3bb1d}
-- {name: org.jwcarman.varve.InferenceResult$Answer, hash: 3609037080, hierarchicalHash: '11e014435'}
-- {name: org.jwcarman.varve.InferenceResult$Failure, hash: 1724849730, hierarchicalHash: adb2d95f}
-- {name: org.jwcarman.varve.InferenceResult$Failure$Kind, hash: 4195239863, hierarchicalHash: 160dd65f9}
-- {name: org.jwcarman.varve.InferenceResult$Refusal, hash: 1153614280, hierarchicalHash: 8ba67ce5}
-- {name: org.jwcarman.varve.InferenceResult$ToolCalls, hash: 4141502564, hierarchicalHash: 13dbe0b81}
-- {name: org.jwcarman.varve.InferenceResult$Truncated, hash: 3739325029, hierarchicalHash: 125c54d82}
+- {name: org.jwcarman.varve.InferenceResult$Answer, hash: 4138628030, hierarchicalHash: 13d922edb}
+- {name: org.jwcarman.varve.InferenceResult$Failure, hash: 4117378978, hierarchicalHash: 13c4df2bf}
+- {name: org.jwcarman.varve.InferenceResult$Failure$Kind, hash: 4195239863, hierarchicalHash: 1ef787f59}
+- {name: org.jwcarman.varve.InferenceResult$Refusal, hash: 2723994295, hierarchicalHash: e94095d4}
+- {name: org.jwcarman.varve.InferenceResult$ToolCalls, hash: 2162378081, hierarchicalHash: c7c7007e}
+- {name: org.jwcarman.varve.InferenceResult$Truncated, hash: 2355264779, hierarchicalHash: d3463828}
 - {name: org.jwcarman.varve.Rendering, hash: 424595168, hierarchicalHash: 194ecee0}
 - {name: org.jwcarman.varve.Schema, hash: 3196473737, hierarchicalHash: be865189}
-- {name: org.jwcarman.varve.Section, hash: 2782682442, hierarchicalHash: a5dc5d4a}
+- {name: org.jwcarman.varve.Section, hash: 3709886658, hierarchicalHash: dd2060c2}
 - {name: org.jwcarman.varve.Tool, hash: 328321092, hierarchicalHash: 1391c844}
 - {name: org.jwcarman.varve.ToolChoice, hash: 354544280, hierarchicalHash: 1521ea98}
 - {name: org.jwcarman.varve.ToolResult, hash: 4229178883, hierarchicalHash: fc142603}
@@ -42,22 +42,22 @@ classPath:
 - {name: org.jwcarman.varve.anthropic.AnthropicFailures, hash: 1139702513, hierarchicalHash: 43ee7af1}
 - {name: org.jwcarman.varve.anthropic.AnthropicMedia, hash: 4062875097, hierarchicalHash: f22a8dd9}
 - {name: org.jwcarman.varve.anthropic.AnthropicProperties, hash: 4092811130, hierarchicalHash: f3f3577a}
-- {name: org.jwcarman.varve.anthropic.AnthropicProvider, hash: 997458650, hierarchicalHash: 3b7402da}
-- {name: org.jwcarman.varve.anthropic.AnthropicProvider$Heard, hash: 4285811717, hierarchicalHash: 13ae84edf}
+- {name: org.jwcarman.varve.anthropic.AnthropicProvider, hash: 2639463224, hierarchicalHash: 9d530338}
+- {name: org.jwcarman.varve.anthropic.AnthropicProvider$Heard, hash: 324798536, hierarchicalHash: b0af0b80}
 - {name: org.jwcarman.varve.anthropic.AnthropicProviderConfig, hash: 879887676, hierarchicalHash: 3472053c}
 - {name: org.jwcarman.varve.anthropic.AnthropicProviderTest, hash: 670593678, hierarchicalHash: 27f8728e}
 - {name: org.jwcarman.varve.anthropic.AnthropicProviderTest$A_reply_that_makes_no_sense,
-  hash: 3090350098, hierarchicalHash: e02b72a0}
+  hash: 2039808468, hierarchicalHash: a18d7462}
 - {name: org.jwcarman.varve.anthropic.AnthropicProviderTest$Listening, hash: 3577369829,
   hierarchicalHash: fd32c773}
 - {name: org.jwcarman.varve.anthropic.AnthropicProviderTest$Page, hash: 2843239333,
   hierarchicalHash: d170d633}
-- {name: org.jwcarman.varve.anthropic.AnthropicProviderTest$Settings, hash: 627369769,
-  hierarchicalHash: 4d5d59b7}
-- {name: org.jwcarman.varve.anthropic.AnthropicProviderTest$The_context, hash: 1637151695,
-  hierarchicalHash: 898d665d}
-- {name: org.jwcarman.varve.anthropic.AnthropicProviderTest$What_came_back, hash: 115705356,
-  hierarchicalHash: 2eddf89a}
+- {name: org.jwcarman.varve.anthropic.AnthropicProviderTest$Settings, hash: 2865557841,
+  hierarchicalHash: d2c563df}
+- {name: org.jwcarman.varve.anthropic.AnthropicProviderTest$The_context, hash: 2950201660,
+  hierarchicalHash: d7d0f3ca}
+- {name: org.jwcarman.varve.anthropic.AnthropicProviderTest$What_came_back, hash: 1006073201,
+  hierarchicalHash: 63efe7ff}
 - {name: org.jwcarman.varve.anthropic.AnthropicSchemas, hash: 75846453, hierarchicalHash: '4855335'}
 - {name: org.jwcarman.varve.anthropic.AnthropicSchemas$1, hash: 4058954019, hierarchicalHash: 12ade9199}
 - {name: org.jwcarman.varve.anthropic.AnthropicServiceTier, hash: 1612388677, hierarchicalHash: 601b1945}
@@ -66,11 +66,11 @@ classPath:
 - {name: org.jwcarman.varve.anthropic.Count, hash: 2508328437, hierarchicalHash: 95820df5}
 - {name: org.jwcarman.varve.anthropic.FakeAnthropic, hash: 2374638193, hierarchicalHash: 8d8a1a71}
 - {name: org.jwcarman.varve.anthropic.FakeAnthropic$Reply, hash: 316306626, hierarchicalHash: a0648f33}
-- {name: org.jwcarman.varve.anthropic.MessagesRequests, hash: 1835361271, hierarchicalHash: 6d6563f7}
-- {name: org.jwcarman.varve.anthropic.MessagesRequests$1, hash: 2267157111, hierarchicalHash: 128f1fbaf}
-- {name: org.jwcarman.varve.anthropic.MessagesRequests$2, hash: 1592810478, hierarchicalHash: cc55bfe5}
-- {name: org.jwcarman.varve.anthropic.MessagesRequests$Draft, hash: 527233730, hierarchicalHash: 8cd256b9}
-- {name: org.jwcarman.varve.anthropic.MessagesResults, hash: 819657495, hierarchicalHash: 30dafb17}
+- {name: org.jwcarman.varve.anthropic.MessagesRequests, hash: 3043473299, hierarchicalHash: b567b793}
+- {name: org.jwcarman.varve.anthropic.MessagesRequests$1, hash: 2369786505, hierarchicalHash: 177124f5d}
+- {name: org.jwcarman.varve.anthropic.MessagesRequests$2, hash: 1824021522, hierarchicalHash: 1222013a5}
+- {name: org.jwcarman.varve.anthropic.MessagesRequests$Draft, hash: 3270046855, hierarchicalHash: 17850ac1a}
+- {name: org.jwcarman.varve.anthropic.MessagesResults, hash: 3378961125, hierarchicalHash: c966dae5}
 - {name: org.jwcarman.varve.anthropic.Thoughts, hash: 2137545428, hierarchicalHash: 7f685ad4}
 files:
 - name: AnthropicFailures.java
@@ -306,7 +306,7 @@ files:
   classes:
   - name: org.jwcarman.varve.anthropic.AnthropicProvider
     mutants:
-    - line: 59
+    - line: 61
       method: of
       methodDesc: (Lorg/jwcarman/varve/Customizer;)Lorg/jwcarman/varve/anthropic/AnthropicProvider;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -315,7 +315,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:What_came_back]/[method:leaves_open_a_client_that_somebody_else_made()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 65
+    - line: 67
       method: lambda$of$0
       methodDesc: (Lorg/jwcarman/varve/anthropic/AnthropicProviderConfig;Lorg/jwcarman/varve/Customizer;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -324,7 +324,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:What_came_back]/[method:leaves_open_a_client_that_somebody_else_made()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 65
+    - line: 67
       method: of
       methodDesc: (Ljava/util/List;)Lorg/jwcarman/varve/anthropic/AnthropicProvider;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -333,7 +333,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:What_came_back]/[method:leaves_open_a_client_that_somebody_else_made()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 66
+    - line: 68
       method: of
       methodDesc: (Ljava/util/List;)Lorg/jwcarman/varve/anthropic/AnthropicProvider;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -342,14 +342,14 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:What_came_back]/[method:leaves_open_a_client_that_somebody_else_made()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 71
+    - line: 73
       method: vendor
       methodDesc: ()Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [4]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 77
+    - line: 79
       method: validate
       methodDesc: (Lorg/jwcarman/varve/InferenceOptions;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -358,14 +358,14 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[method:that_nobody_knows_are_mentioned_once_and_never_sent()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 83
+    - line: 85
       method: close
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [5]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 83
+    - line: 85
       method: close
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -374,14 +374,14 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:What_came_back]/[method:leaves_open_a_client_that_somebody_else_made()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 84
+    - line: 86
       method: close
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [10]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 92
+    - line: 94
       method: infer
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -391,7 +391,7 @@ files:
         java.lang.String, java.lang.String)]/[test-template-invocation:#7]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 94
+    - line: 96
       method: infer
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -401,7 +401,7 @@ files:
         org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#6]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 104
+    - line: 106
       method: infer
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;Lorg/jwcarman/varve/InferenceNarrator;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -411,7 +411,7 @@ files:
         org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 107
+    - line: 109
       method: infer
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;Lorg/jwcarman/varve/InferenceNarrator;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -421,14 +421,14 @@ files:
         org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 107
+    - line: 109
       method: infer
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;Lorg/jwcarman/varve/InferenceNarrator;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [75]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 108
+    - line: 110
       method: infer
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;Lorg/jwcarman/varve/InferenceNarrator;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -438,7 +438,7 @@ files:
         org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 111
+    - line: 113
       method: infer
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;Lorg/jwcarman/varve/InferenceNarrator;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -448,7 +448,7 @@ files:
         org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 115
+    - line: 117
       method: lambda$infer$0
       methodDesc: (Lorg/jwcarman/varve/anthropic/AnthropicProvider$Heard;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -458,7 +458,7 @@ files:
         org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 120
+    - line: 122
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/anthropic/models/messages/MessageCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -468,7 +468,7 @@ files:
         org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#5]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 126
+    - line: 128
       method: messages
       methodDesc: (Lcom/anthropic/models/messages/MessageCreateParams;)Lcom/anthropic/services/blocking/MessageService;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -478,7 +478,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 126
+    - line: 128
       method: messages
       methodDesc: (Lcom/anthropic/models/messages/MessageCreateParams;)Lcom/anthropic/services/blocking/MessageService;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -488,7 +488,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#1]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 126
+    - line: 128
       method: messages
       methodDesc: (Lcom/anthropic/models/messages/MessageCreateParams;)Lcom/anthropic/services/blocking/MessageService;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -500,7 +500,7 @@ files:
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
   - name: org.jwcarman.varve.anthropic.AnthropicProvider$Heard
     mutants:
-    - line: 145
+    - line: 147
       method: event
       methodDesc: (Lcom/anthropic/models/messages/RawMessageStreamEvent;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -510,7 +510,7 @@ files:
         org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 145
+    - line: 147
       method: lambda$event$0
       methodDesc: (Lcom/anthropic/models/messages/RawMessageStartEvent;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -520,7 +520,7 @@ files:
         org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 146
+    - line: 148
       method: event
       methodDesc: (Lcom/anthropic/models/messages/RawMessageStreamEvent;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -529,7 +529,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Listening]/[method:knows_all_that_was_counted_even_if_the_very_end_is_missing()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 146
+    - line: 148
       method: lambda$event$1
       methodDesc: (Lcom/anthropic/models/messages/RawMessageDeltaEvent;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -538,7 +538,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Listening]/[method:knows_all_that_was_counted_even_if_the_very_end_is_missing()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 148
+    - line: 150
       method: event
       methodDesc: (Lcom/anthropic/models/messages/RawMessageStreamEvent;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -547,7 +547,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Listening]/[method:changes_how_it_is_asked_but_not_what_comes_back()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 149
+    - line: 151
       method: event
       methodDesc: (Lcom/anthropic/models/messages/RawMessageStreamEvent;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -556,7 +556,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Listening]/[method:changes_how_it_is_asked_but_not_what_comes_back()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 149
+    - line: 151
       method: lambda$event$2
       methodDesc: (Lcom/anthropic/models/messages/RawContentBlockDeltaEvent;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -565,17 +565,8 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Listening]/[method:changes_how_it_is_asked_but_not_what_comes_back()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 153
+    - line: 155
       method: lambda$tell$0
-      methodDesc: (Lcom/anthropic/models/messages/TextDelta;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [5]
-      status: KILLED
-      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Listening]/[method:changes_how_it_is_asked_but_not_what_comes_back()]
-      killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 153
-      method: lambda$tell$1
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [5]
@@ -583,14 +574,14 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Listening]/[method:changes_how_it_is_asked_but_not_what_comes_back()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 153
-      method: lambda$tell$1
+    - line: 155
+      method: lambda$tell$0
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
       indexes: [13]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 153
+    - line: 155
       method: tell
       methodDesc: (Lcom/anthropic/models/messages/RawContentBlockDelta;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -599,17 +590,8 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Listening]/[method:changes_how_it_is_asked_but_not_what_comes_back()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 156
-      method: lambda$tell$2
-      methodDesc: (Lcom/anthropic/models/messages/ThinkingDelta;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [5]
-      status: KILLED
-      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Listening]/[method:changes_how_it_is_asked_but_not_what_comes_back()]
-      killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 157
-      method: lambda$tell$3
+    - line: 159
+      method: lambda$tell$1
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [5]
@@ -617,14 +599,14 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Listening]/[method:changes_how_it_is_asked_but_not_what_comes_back()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 157
-      method: lambda$tell$3
+    - line: 159
+      method: lambda$tell$1
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
       indexes: [13]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 158
+    - line: 160
       method: tell
       methodDesc: (Lcom/anthropic/models/messages/RawContentBlockDelta;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -633,7 +615,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Listening]/[method:changes_how_it_is_asked_but_not_what_comes_back()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 163
+    - line: 165
       method: whole
       methodDesc: ()Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -642,7 +624,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Listening]/[method:changes_how_it_is_asked_but_not_what_comes_back()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 163
+    - line: 165
       method: whole
       methodDesc: ()Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1528,7 +1510,7 @@ files:
   classes:
   - name: org.jwcarman.varve.anthropic.MessagesRequests
     mutants:
-    - line: 111
+    - line: 129
       method: mayDropThoughts
       methodDesc: (Lcom/anthropic/models/messages/MessageCreateParams;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -1538,7 +1520,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 111
+    - line: 129
       method: mayDropThoughts
       methodDesc: (Lcom/anthropic/models/messages/MessageCreateParams;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1548,7 +1530,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#1]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 114
+    - line: 132
       method: lambda$mayDropThoughts$0
       methodDesc: (Lcom/anthropic/models/messages/ThinkingConfigParam;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1558,7 +1540,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#6]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 114
+    - line: 132
       method: lambda$mayDropThoughts$0
       methodDesc: (Lcom/anthropic/models/messages/ThinkingConfigParam;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1568,7 +1550,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#6]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 115
+    - line: 133
       method: lambda$mayDropThoughts$0
       methodDesc: (Lcom/anthropic/models/messages/ThinkingConfigParam;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1578,7 +1560,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#4]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 115
+    - line: 133
       method: lambda$mayDropThoughts$0
       methodDesc: (Lcom/anthropic/models/messages/ThinkingConfigParam;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1588,7 +1570,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#6]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 120
+    - line: 138
       method: binds
       methodDesc: (Lcom/anthropic/models/messages/ThinkingConfigAdaptive;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -1598,14 +1580,14 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 120
+    - line: 138
       method: binds
       methodDesc: (Lcom/anthropic/models/messages/ThinkingConfigAdaptive;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
       indexes: [7]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 124
+    - line: 142
       method: binds
       methodDesc: (Lcom/anthropic/models/messages/ThinkingConfigEnabled;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -1615,14 +1597,14 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#4]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 124
+    - line: 142
       method: binds
       methodDesc: (Lcom/anthropic/models/messages/ThinkingConfigEnabled;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
       indexes: [7]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 130
+    - line: 148
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/anthropic/models/messages/MessageCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1631,7 +1613,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:shows_no_tools_to_a_model_that_must_answer()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 130
+    - line: 148
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/anthropic/models/messages/MessageCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1640,7 +1622,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:shows_no_tools_to_a_model_that_must_answer()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 131
+    - line: 149
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/anthropic/models/messages/MessageCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1649,7 +1631,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:shows_no_tools_to_a_model_that_must_answer()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 131
+    - line: 149
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/anthropic/models/messages/MessageCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1658,7 +1640,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 135
+    - line: 153
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/anthropic/models/messages/MessageCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1667,7 +1649,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 142
+    - line: 160
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/anthropic/models/messages/MessageCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1676,7 +1658,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[method:all_arrive()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 142
+    - line: 160
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/anthropic/models/messages/MessageCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1685,7 +1667,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:shows_no_tools_to_a_model_that_must_answer()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 143
+    - line: 161
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/anthropic/models/messages/MessageCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1694,7 +1676,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[method:all_arrive()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 145
+    - line: 163
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/anthropic/models/messages/MessageCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1703,7 +1685,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:shows_no_tools_to_a_model_that_must_answer()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 145
+    - line: 163
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/anthropic/models/messages/MessageCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1712,7 +1694,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[method:are_not_sent_unless_somebody_set_them()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 148
+    - line: 166
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/anthropic/models/messages/MessageCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1722,7 +1704,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 149
+    - line: 167
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/anthropic/models/messages/MessageCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1731,14 +1713,14 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[method:are_not_sent_unless_somebody_set_them()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 149
+    - line: 167
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/anthropic/models/messages/MessageCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [123]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 151
+    - line: 169
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/anthropic/models/messages/MessageCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1747,7 +1729,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[method:all_arrive()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 154
+    - line: 172
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/anthropic/models/messages/MessageCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1756,7 +1738,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[method:all_arrive()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 166
+    - line: 184
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/anthropic/models/messages/MessageCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1765,7 +1747,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[method:all_arrive()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 167
+    - line: 185
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/anthropic/models/messages/MessageCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1775,7 +1757,7 @@ files:
         org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#5]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 171
+    - line: 189
       method: sent
       methodDesc: (Ljava/lang/Enum;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -1784,7 +1766,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[method:all_arrive()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 175
+    - line: 193
       method: offered
       methodDesc: (Lorg/jwcarman/varve/Tool;)Lcom/anthropic/models/messages/Tool;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1794,7 +1776,7 @@ files:
         boolean, java.lang.String)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 183
+    - line: 201
       method: marker
       methodDesc: ()Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
@@ -1804,7 +1786,7 @@ files:
         org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#5]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 193
+    - line: 211
       method: thinking
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1814,7 +1796,7 @@ files:
         org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#5]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 193
+    - line: 211
       method: thinking
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1824,7 +1806,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#6]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 196
+    - line: 214
       method: thinking
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1834,7 +1816,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 196
+    - line: 214
       method: thinking
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1843,7 +1825,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[method:are_not_sent_unless_somebody_set_them()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 200
+    - line: 218
       method: thinking
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -1853,7 +1835,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 201
+    - line: 219
       method: thinking
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
@@ -1863,7 +1845,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 216
+    - line: 234
       method: adaptive
       methodDesc: ()Lcom/anthropic/models/messages/ThinkingConfigParam;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1873,7 +1855,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 221
+    - line: 239
       method: hasThoughts
       methodDesc: (Lorg/jwcarman/varve/Exchange;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -1883,7 +1865,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 221
+    - line: 239
       method: hasThoughts
       methodDesc: (Lorg/jwcarman/varve/Exchange;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1892,7 +1874,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:has_room_for_nothing_that_belongs_to_another_vendor()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 222
+    - line: 240
       method: lambda$hasThoughts$0
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCallContent;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1902,7 +1884,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 222
+    - line: 240
       method: lambda$hasThoughts$0
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCallContent;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1911,7 +1893,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:has_room_for_nothing_that_belongs_to_another_vendor()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 222
+    - line: 240
       method: lambda$hasThoughts$0
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCallContent;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1921,7 +1903,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 222
+    - line: 240
       method: lambda$hasThoughts$0
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCallContent;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1930,7 +1912,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:has_room_for_nothing_that_belongs_to_another_vendor()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 222
+    - line: 240
       method: lambda$hasThoughts$0
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCallContent;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1939,7 +1921,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:has_room_for_nothing_that_belongs_to_another_vendor()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 226
+    - line: 244
       method: thought
       methodDesc: (Lorg/jwcarman/varve/Block$VendorData;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1949,7 +1931,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 226
+    - line: 244
       method: thought
       methodDesc: (Lorg/jwcarman/varve/Block$VendorData;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1958,7 +1940,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:has_room_for_nothing_that_belongs_to_another_vendor()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 240
+    - line: 258
       method: messages
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Ljava/util/Optional;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1967,7 +1949,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 240
+    - line: 258
       method: messages
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Ljava/util/Optional;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1976,7 +1958,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:says_so_when_a_picture_is_too_big_to_send()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 242
+    - line: 260
       method: messages
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Ljava/util/Optional;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1985,7 +1967,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 245
+    - line: 263
       method: lambda$messages$0
       methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Turn;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1994,7 +1976,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 245
+    - line: 263
       method: messages
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Ljava/util/Optional;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -2003,7 +1985,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 246
+    - line: 264
       method: messages
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Ljava/util/Optional;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2012,7 +1994,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 246
+    - line: 264
       method: messages
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Ljava/util/Optional;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2022,7 +2004,7 @@ files:
         org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#5]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 247
+    - line: 265
       method: messages
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Ljava/util/Optional;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -2031,7 +2013,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 252
+    - line: 270
       method: messages
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Ljava/util/Optional;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -2040,7 +2022,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 253
+    - line: 271
       method: lambda$messages$1
       methodDesc: (Lorg/jwcarman/varve/anthropic/MessagesRequests$Draft;Lorg/jwcarman/varve/Block$InputContent;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -2049,7 +2031,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 253
+    - line: 271
       method: messages
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Ljava/util/Optional;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -2058,7 +2040,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 255
+    - line: 273
       method: messages
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Ljava/util/Optional;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -2067,7 +2049,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 261
+    - line: 279
       method: messages
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Ljava/util/Optional;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -2076,7 +2058,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:keeps_its_thoughts_for_as_long_as_the_turn_lasts()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 264
+    - line: 282
       method: lambda$messages$2
       methodDesc: (Ljava/util/Optional;Lorg/jwcarman/varve/anthropic/MessagesRequests$Draft;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -2085,7 +2067,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 264
+    - line: 282
       method: messages
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Ljava/util/Optional;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -2095,7 +2077,7 @@ files:
         org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#5]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 264
+    - line: 282
       method: messages
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Ljava/util/Optional;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -2104,7 +2086,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 265
+    - line: 283
       method: messages
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Ljava/util/Optional;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -2114,7 +2096,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 270
+    - line: 288
       method: over
       methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Turn;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2123,7 +2105,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 270
+    - line: 288
       method: over
       methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Turn;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2132,7 +2114,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 274
+    - line: 292
       method: lambda$over$0
       methodDesc: (Lorg/jwcarman/varve/anthropic/MessagesRequests$Draft;Lorg/jwcarman/varve/Block$InputContent;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -2141,7 +2123,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 274
+    - line: 292
       method: over
       methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Turn;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -2150,7 +2132,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 282
+    - line: 300
       method: over
       methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Turn;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2159,7 +2141,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 282
+    - line: 300
       method: over
       methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Turn;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2169,7 +2151,7 @@ files:
         boolean, java.lang.String)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 283
+    - line: 301
       method: lambda$over$1
       methodDesc: (Lorg/jwcarman/varve/Block$AnswerContent;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2178,7 +2160,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 283
+    - line: 301
       method: lambda$over$1
       methodDesc: (Lorg/jwcarman/varve/Block$AnswerContent;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -2187,7 +2169,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 283
+    - line: 301
       method: lambda$over$2
       methodDesc: (Lorg/jwcarman/varve/anthropic/MessagesRequests$Draft;Lorg/jwcarman/varve/Block$AnswerContent;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -2196,7 +2178,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 283
+    - line: 301
       method: over
       methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Turn;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -2205,7 +2187,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 285
+    - line: 303
       method: over
       methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Turn;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -2214,7 +2196,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 293
+    - line: 311
       method: lambda$asking$0
       methodDesc: (ZLorg/jwcarman/varve/Block$ToolCallContent;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2224,7 +2206,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#6]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 293
+    - line: 311
       method: lambda$asking$0
       methodDesc: (ZLorg/jwcarman/varve/Block$ToolCallContent;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2234,7 +2216,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 293
+    - line: 311
       method: lambda$asking$0
       methodDesc: (ZLorg/jwcarman/varve/Block$ToolCallContent;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2243,7 +2225,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 293
+    - line: 311
       method: lambda$asking$0
       methodDesc: (ZLorg/jwcarman/varve/Block$ToolCallContent;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2253,7 +2235,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#6]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 293
+    - line: 311
       method: lambda$asking$0
       methodDesc: (ZLorg/jwcarman/varve/Block$ToolCallContent;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -2263,7 +2245,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#6]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 294
+    - line: 312
       method: asking
       methodDesc: (Lorg/jwcarman/varve/Exchange;Z)Lorg/jwcarman/varve/anthropic/MessagesRequests$Draft;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -2273,7 +2255,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 294
+    - line: 312
       method: lambda$asking$1
       methodDesc: (Lorg/jwcarman/varve/anthropic/MessagesRequests$Draft;Lorg/jwcarman/varve/Block$ToolCallContent;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -2283,7 +2265,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 295
+    - line: 313
       method: asking
       methodDesc: (Lorg/jwcarman/varve/Exchange;Z)Lorg/jwcarman/varve/anthropic/MessagesRequests$Draft;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -2293,7 +2275,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 300
+    - line: 318
       method: answering
       methodDesc: (Lorg/jwcarman/varve/Exchange;)Lorg/jwcarman/varve/anthropic/MessagesRequests$Draft;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -2302,7 +2284,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 301
+    - line: 319
       method: answering
       methodDesc: (Lorg/jwcarman/varve/Exchange;)Lorg/jwcarman/varve/anthropic/MessagesRequests$Draft;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -2312,7 +2294,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 305
+    - line: 323
       method: add
       methodDesc: (Lorg/jwcarman/varve/anthropic/MessagesRequests$Draft;Lorg/jwcarman/varve/Block;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
@@ -2322,7 +2304,7 @@ files:
         org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#5]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 306
+    - line: 324
       method: add
       methodDesc: (Lorg/jwcarman/varve/anthropic/MessagesRequests$Draft;Lorg/jwcarman/varve/Block;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -2331,7 +2313,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 307
+    - line: 325
       method: add
       methodDesc: (Lorg/jwcarman/varve/anthropic/MessagesRequests$Draft;Lorg/jwcarman/varve/Block;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -2340,7 +2322,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:has_room_for_nothing_that_belongs_to_another_vendor()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 319
+    - line: 337
       method: add
       methodDesc: (Lorg/jwcarman/varve/anthropic/MessagesRequests$Draft;Lorg/jwcarman/varve/Block;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -2350,7 +2332,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 331
+    - line: 349
       method: arguments
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;)Lcom/anthropic/models/messages/ToolUseBlockParam$Input;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2359,14 +2341,14 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:may_have_pictures_and_documents_from_either_side()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 331
+    - line: 349
       method: arguments
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;)Lcom/anthropic/models/messages/ToolUseBlockParam$Input;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [27]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 335
+    - line: 353
       method: arguments
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;)Lcom/anthropic/models/messages/ToolUseBlockParam$Input;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -2375,7 +2357,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:may_have_pictures_and_documents_from_either_side()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 336
+    - line: 354
       method: arguments
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;)Lcom/anthropic/models/messages/ToolUseBlockParam$Input;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -2385,7 +2367,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 340
+    - line: 358
       method: answered
       methodDesc: (Lorg/jwcarman/varve/ToolResult;)Lcom/anthropic/models/messages/ContentBlockParam;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -2395,7 +2377,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 345
+    - line: 363
       method: lambda$answered$0
       methodDesc: (Lorg/jwcarman/varve/Block$ToolResultContent;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2404,7 +2386,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:may_have_pictures_and_documents_from_either_side()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 345
+    - line: 363
       method: lambda$answered$0
       methodDesc: (Lorg/jwcarman/varve/Block$ToolResultContent;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2413,7 +2395,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:may_have_pictures_and_documents_from_either_side()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 345
+    - line: 363
       method: lambda$answered$0
       methodDesc: (Lorg/jwcarman/varve/Block$ToolResultContent;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2422,7 +2404,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:may_have_pictures_and_documents_from_either_side()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 345
+    - line: 363
       method: lambda$answered$0
       methodDesc: (Lorg/jwcarman/varve/Block$ToolResultContent;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2431,7 +2413,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 345
+    - line: 363
       method: lambda$answered$0
       methodDesc: (Lorg/jwcarman/varve/Block$ToolResultContent;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2440,7 +2422,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 345
+    - line: 363
       method: lambda$answered$0
       methodDesc: (Lorg/jwcarman/varve/Block$ToolResultContent;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2449,7 +2431,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:may_have_pictures_and_documents_from_either_side()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 345
+    - line: 363
       method: lambda$answered$0
       methodDesc: (Lorg/jwcarman/varve/Block$ToolResultContent;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -2458,7 +2440,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:may_have_pictures_and_documents_from_either_side()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 353
+    - line: 371
       method: output
       methodDesc: (Lorg/jwcarman/varve/Block$ToolResultContent;)Lcom/anthropic/models/messages/ToolResultBlockParam$Content$Block;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
@@ -2468,7 +2450,7 @@ files:
         boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 353
+    - line: 371
       method: output
       methodDesc: (Lorg/jwcarman/varve/Block$ToolResultContent;)Lcom/anthropic/models/messages/ToolResultBlockParam$Content$Block;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -2477,7 +2459,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 360
+    - line: 378
       method: lambda$output$0
       methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -2486,7 +2468,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:may_have_pictures_and_documents_from_either_side()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 367
+    - line: 385
       method: output
       methodDesc: (Ljava/lang/String;)Lcom/anthropic/models/messages/ToolResultBlockParam$Content$Block;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -2495,114 +2477,6 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 371
-      method: marked
-      methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;Lcom/anthropic/models/messages/CacheControlEphemeral;)Lcom/anthropic/models/messages/ContentBlockParam;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [5]
-      status: KILLED
-      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
-      killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 371
-      method: marked
-      methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;Lcom/anthropic/models/messages/CacheControlEphemeral;)Lcom/anthropic/models/messages/ContentBlockParam;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [5]
-      status: KILLED
-      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[test-template:about_thinking_decide_what_becomes_of_thoughts(org.jwcarman.varve.anthropic.AnthropicThinkingType,
-        boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#3]
-      killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 372
-      method: marked
-      methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;Lcom/anthropic/models/messages/CacheControlEphemeral;)Lcom/anthropic/models/messages/ContentBlockParam;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [15]
-      status: KILLED
-      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:has_room_for_nothing_that_belongs_to_another_vendor()]
-      killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 374
-      method: marked
-      methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;Lcom/anthropic/models/messages/CacheControlEphemeral;)Lcom/anthropic/models/messages/ContentBlockParam;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [21]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 374
-      method: marked
-      methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;Lcom/anthropic/models/messages/CacheControlEphemeral;)Lcom/anthropic/models/messages/ContentBlockParam;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [21]
-      status: KILLED
-      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[test-template:about_thinking_decide_what_becomes_of_thoughts(org.jwcarman.varve.anthropic.AnthropicThinkingType,
-        boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#3]
-      killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 375
-      method: marked
-      methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;Lcom/anthropic/models/messages/CacheControlEphemeral;)Lcom/anthropic/models/messages/ContentBlockParam;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [31]
-      status: NO_COVERAGE
-      coveringTestClasses: []
-    - line: 377
-      method: marked
-      methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;Lcom/anthropic/models/messages/CacheControlEphemeral;)Lcom/anthropic/models/messages/ContentBlockParam;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [37]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 377
-      method: marked
-      methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;Lcom/anthropic/models/messages/CacheControlEphemeral;)Lcom/anthropic/models/messages/ContentBlockParam;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [37]
-      status: KILLED
-      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[test-template:about_thinking_decide_what_becomes_of_thoughts(org.jwcarman.varve.anthropic.AnthropicThinkingType,
-        boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#3]
-      killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 378
-      method: marked
-      methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;Lcom/anthropic/models/messages/CacheControlEphemeral;)Lcom/anthropic/models/messages/ContentBlockParam;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [51]
-      status: NO_COVERAGE
-      coveringTestClasses: []
-    - line: 381
-      method: marked
-      methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;Lcom/anthropic/models/messages/CacheControlEphemeral;)Lcom/anthropic/models/messages/ContentBlockParam;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [57]
-      status: KILLED
-      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:keeps_its_thoughts_for_as_long_as_the_turn_lasts()]
-      killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 381
-      method: marked
-      methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;Lcom/anthropic/models/messages/CacheControlEphemeral;)Lcom/anthropic/models/messages/ContentBlockParam;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [57]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 382
-      method: marked
-      methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;Lcom/anthropic/models/messages/CacheControlEphemeral;)Lcom/anthropic/models/messages/ContentBlockParam;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [71]
-      status: KILLED
-      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:has_room_for_nothing_that_belongs_to_another_vendor()]
-      killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 385
-      method: marked
-      methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;Lcom/anthropic/models/messages/CacheControlEphemeral;)Lcom/anthropic/models/messages/ContentBlockParam;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [76]
-      status: NO_COVERAGE
-      coveringTestClasses: []
   - name: org.jwcarman.varve.anthropic.MessagesRequests$Draft
     mutants:
     - line: 79
@@ -2672,13 +2546,129 @@ files:
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
     - line: 101
+      method: marked
+      methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;Lcom/anthropic/models/messages/CacheControlEphemeral;)Lcom/anthropic/models/messages/ContentBlockParam;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_remembered_up_to_a_picture_or_a_document_that_comes_last()]
+      killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
+    - line: 101
+      method: marked
+      methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;Lcom/anthropic/models/messages/CacheControlEphemeral;)Lcom/anthropic/models/messages/ContentBlockParam;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[test-template:about_thinking_decide_what_becomes_of_thoughts(org.jwcarman.varve.anthropic.AnthropicThinkingType,
+        boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#6]
+      killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
+    - line: 102
+      method: marked
+      methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;Lcom/anthropic/models/messages/CacheControlEphemeral;)Lcom/anthropic/models/messages/ContentBlockParam;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:has_room_for_nothing_that_belongs_to_another_vendor()]
+      killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
+    - line: 104
+      method: marked
+      methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;Lcom/anthropic/models/messages/CacheControlEphemeral;)Lcom/anthropic/models/messages/ContentBlockParam;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_remembered_up_to_a_picture_or_a_document_that_comes_last()]
+      killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
+    - line: 104
+      method: marked
+      methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;Lcom/anthropic/models/messages/CacheControlEphemeral;)Lcom/anthropic/models/messages/ContentBlockParam;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[test-template:about_thinking_decide_what_becomes_of_thoughts(org.jwcarman.varve.anthropic.AnthropicThinkingType,
+        boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#5]
+      killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
+    - line: 105
+      method: marked
+      methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;Lcom/anthropic/models/messages/CacheControlEphemeral;)Lcom/anthropic/models/messages/ContentBlockParam;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [31]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_remembered_up_to_a_picture_or_a_document_that_comes_last()]
+      killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
+    - line: 107
+      method: marked
+      methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;Lcom/anthropic/models/messages/CacheControlEphemeral;)Lcom/anthropic/models/messages/ContentBlockParam;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [37]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_remembered_up_to_a_picture_or_a_document_that_comes_last()]
+      killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
+    - line: 107
+      method: marked
+      methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;Lcom/anthropic/models/messages/CacheControlEphemeral;)Lcom/anthropic/models/messages/ContentBlockParam;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [37]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[test-template:about_thinking_decide_what_becomes_of_thoughts(org.jwcarman.varve.anthropic.AnthropicThinkingType,
+        boolean, java.lang.String, boolean, boolean)]/[test-template-invocation:#5]
+      killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
+    - line: 108
+      method: marked
+      methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;Lcom/anthropic/models/messages/CacheControlEphemeral;)Lcom/anthropic/models/messages/ContentBlockParam;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [51]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_remembered_up_to_a_picture_or_a_document_that_comes_last()]
+      killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
+    - line: 111
+      method: marked
+      methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;Lcom/anthropic/models/messages/CacheControlEphemeral;)Lcom/anthropic/models/messages/ContentBlockParam;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [57]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:keeps_its_thoughts_for_as_long_as_the_turn_lasts()]
+      killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
+    - line: 111
+      method: marked
+      methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;Lcom/anthropic/models/messages/CacheControlEphemeral;)Lcom/anthropic/models/messages/ContentBlockParam;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [57]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
+    - line: 112
+      method: marked
+      methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;Lcom/anthropic/models/messages/CacheControlEphemeral;)Lcom/anthropic/models/messages/ContentBlockParam;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [71]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:has_room_for_nothing_that_belongs_to_another_vendor()]
+      killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
+    - line: 115
+      method: marked
+      methodDesc: (Lcom/anthropic/models/messages/ContentBlockParam;Lcom/anthropic/models/messages/CacheControlEphemeral;)Lcom/anthropic/models/messages/ContentBlockParam;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [76]
+      status: NO_COVERAGE
+      coveringTestClasses: []
+    - line: 119
       method: param
       methodDesc: ()Lcom/anthropic/models/messages/MessageParam;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [6]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 101
+    - line: 119
       method: param
       methodDesc: ()Lcom/anthropic/models/messages/MessageParam;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2687,14 +2677,14 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:has_room_for_nothing_that_belongs_to_another_vendor()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 102
+    - line: 120
       method: param
       methodDesc: ()Lcom/anthropic/models/messages/MessageParam;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [11]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 104
+    - line: 122
       method: param
       methodDesc: ()Lcom/anthropic/models/messages/MessageParam;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2703,7 +2693,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first_and_marked_where_it_stays_the_same()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 104
+    - line: 122
       method: param
       methodDesc: ()Lcom/anthropic/models/messages/MessageParam;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2712,7 +2702,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:The_context]/[method:has_room_for_nothing_that_belongs_to_another_vendor()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 104
+    - line: 122
       method: param
       methodDesc: ()Lcom/anthropic/models/messages/MessageParam;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -2726,7 +2716,7 @@ files:
   classes:
   - name: org.jwcarman.varve.anthropic.MessagesResults
     mutants:
-    - line: 54
+    - line: 55
       method: read
       methodDesc: (Lcom/anthropic/models/messages/Message;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2735,7 +2725,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:What_came_back]/[method:may_be_a_refusal()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 54
+    - line: 55
       method: read
       methodDesc: (Lcom/anthropic/models/messages/Message;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2745,7 +2735,7 @@ files:
         java.lang.String, java.lang.String)]/[test-template-invocation:#7]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 55
+    - line: 56
       method: read
       methodDesc: (Lcom/anthropic/models/messages/Message;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -2754,7 +2744,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:What_came_back]/[method:may_be_a_refusal()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 57
+    - line: 58
       method: read
       methodDesc: (Lcom/anthropic/models/messages/Message;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2764,7 +2754,7 @@ files:
         java.lang.String, java.lang.String)]/[test-template-invocation:#7]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 57
+    - line: 58
       method: read
       methodDesc: (Lcom/anthropic/models/messages/Message;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2773,7 +2763,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[test-template:may_call_a_tool_without_saying_which(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 58
+    - line: 59
       method: read
       methodDesc: (Lcom/anthropic/models/messages/Message;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -2783,7 +2773,7 @@ files:
         java.lang.String, java.lang.String)]/[test-template-invocation:#7]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 61
+    - line: 62
       method: read
       methodDesc: (Lcom/anthropic/models/messages/Message;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2792,7 +2782,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[test-template:may_call_a_tool_without_saying_which(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 61
+    - line: 62
       method: read
       methodDesc: (Lcom/anthropic/models/messages/Message;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2802,7 +2792,7 @@ files:
         java.lang.String, java.lang.String)]/[test-template-invocation:#6]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 63
+    - line: 64
       method: read
       methodDesc: (Lcom/anthropic/models/messages/Message;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2812,7 +2802,7 @@ files:
         java.lang.String, java.lang.String)]/[test-template-invocation:#4]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 63
+    - line: 64
       method: read
       methodDesc: (Lcom/anthropic/models/messages/Message;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2821,7 +2811,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[test-template:may_call_a_tool_without_saying_which(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 64
+    - line: 65
       method: read
       methodDesc: (Lcom/anthropic/models/messages/Message;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -2831,7 +2821,7 @@ files:
         java.lang.String, java.lang.String)]/[test-template-invocation:#4]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 67
+    - line: 68
       method: lambda$read$0
       methodDesc: (Lcom/anthropic/models/messages/ContentBlock;)Ljava/util/stream/Stream;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -2840,7 +2830,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[test-template:may_call_a_tool_without_saying_which(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 68
+    - line: 69
       method: lambda$read$1
       methodDesc: (Lcom/anthropic/models/messages/ToolUseBlock;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2849,7 +2839,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Listening]/[method:puts_a_tool_call_back_together()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 68
+    - line: 69
       method: lambda$read$1
       methodDesc: (Lcom/anthropic/models/messages/ToolUseBlock;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2858,7 +2848,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[test-template:may_call_a_tool_without_saying_which(java.lang.String)]/[test-template-invocation:#1]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 68
+    - line: 69
       method: lambda$read$1
       methodDesc: (Lcom/anthropic/models/messages/ToolUseBlock;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2867,7 +2857,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[test-template:may_call_a_tool_without_saying_which(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 68
+    - line: 69
       method: lambda$read$1
       methodDesc: (Lcom/anthropic/models/messages/ToolUseBlock;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2876,7 +2866,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Listening]/[method:puts_a_tool_call_back_together()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 68
+    - line: 69
       method: lambda$read$1
       methodDesc: (Lcom/anthropic/models/messages/ToolUseBlock;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -2885,7 +2875,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Listening]/[method:puts_a_tool_call_back_together()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 68
+    - line: 69
       method: read
       methodDesc: (Lcom/anthropic/models/messages/Message;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2894,7 +2884,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[test-template:may_call_a_tool_without_saying_which(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 68
+    - line: 69
       method: read
       methodDesc: (Lcom/anthropic/models/messages/Message;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2903,7 +2893,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Listening]/[method:puts_a_tool_call_back_together()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 69
+    - line: 70
       method: read
       methodDesc: (Lcom/anthropic/models/messages/Message;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -2912,7 +2902,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[test-template:may_call_a_tool_without_saying_which(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 71
+    - line: 72
       method: read
       methodDesc: (Lcom/anthropic/models/messages/Message;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -2921,7 +2911,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Listening]/[method:puts_a_tool_call_back_together()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 74
+    - line: 75
       method: read
       methodDesc: (Lcom/anthropic/models/messages/Message;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2931,7 +2921,7 @@ files:
         java.lang.String, java.lang.String)]/[test-template-invocation:#6]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 74
+    - line: 75
       method: read
       methodDesc: (Lcom/anthropic/models/messages/Message;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2940,7 +2930,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[test-template:may_miscount_without_costing_us_the_answer(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 75
+    - line: 76
       method: read
       methodDesc: (Lcom/anthropic/models/messages/Message;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -2950,21 +2940,21 @@ files:
         java.lang.String, java.lang.String)]/[test-template-invocation:#6]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 77
+    - line: 78
       method: read
       methodDesc: (Lcom/anthropic/models/messages/Message;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [145]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 77
+    - line: 78
       method: read
       methodDesc: (Lcom/anthropic/models/messages/Message;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [145]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 80
+    - line: 81
       method: read
       methodDesc: (Lcom/anthropic/models/messages/Message;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2974,7 +2964,7 @@ files:
         java.lang.String, java.lang.String)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 80
+    - line: 81
       method: read
       methodDesc: (Lcom/anthropic/models/messages/Message;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2983,7 +2973,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[test-template:may_miscount_without_costing_us_the_answer(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 80
+    - line: 81
       method: read
       methodDesc: (Lcom/anthropic/models/messages/Message;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -2992,7 +2982,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[test-template:may_miscount_without_costing_us_the_answer(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 84
+    - line: 85
       method: reason
       methodDesc: (Ljava/util/Optional;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -3001,14 +2991,14 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:What_came_back]/[method:may_be_a_refusal()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 87
+    - line: 88
       method: lambda$reason$0
       methodDesc: (Ljava/util/Optional;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [14]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 97
+    - line: 98
       method: asking
       methodDesc: (Lcom/anthropic/models/messages/Message;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -3017,7 +3007,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:What_came_back]/[method:is_kept_in_order_when_it_asks_for_a_tool()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 98
+    - line: 99
       method: asking
       methodDesc: (Lcom/anthropic/models/messages/Message;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -3026,7 +3016,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Listening]/[method:puts_a_tool_call_back_together()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 99
+    - line: 100
       method: asking
       methodDesc: (Lcom/anthropic/models/messages/Message;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -3035,7 +3025,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:What_came_back]/[method:is_kept_in_order_when_it_asks_for_a_tool()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 101
+    - line: 102
       method: asking
       methodDesc: (Lcom/anthropic/models/messages/Message;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -3044,7 +3034,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Listening]/[method:puts_a_tool_call_back_together()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 107
+    - line: 108
       method: answering
       methodDesc: (Lcom/anthropic/models/messages/Message;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -3053,7 +3043,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[test-template:may_miscount_without_costing_us_the_answer(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 108
+    - line: 109
       method: answering
       methodDesc: (Lcom/anthropic/models/messages/Message;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -3062,7 +3052,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Listening]/[method:changes_how_it_is_asked_but_not_what_comes_back()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 110
+    - line: 111
       method: answering
       methodDesc: (Lcom/anthropic/models/messages/Message;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -3071,26 +3061,18 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[test-template:may_miscount_without_costing_us_the_answer(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 115
+    - line: 116
       method: lambda$words$0
-      methodDesc: (Lcom/anthropic/models/messages/TextBlock;)Ljava/lang/String;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [5]
-      status: KILLED
-      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[test-template:may_miscount_without_costing_us_the_answer(java.lang.String)]/[test-template-invocation:#2]
-      killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 115
-      method: lambda$words$1
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [5]
       status: KILLED
-      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[test-template:may_miscount_without_costing_us_the_answer(java.lang.String)]/[test-template-invocation:#2]
+      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:What_came_back]/[test-template:is_only_an_answer_if_it_is_whole(java.lang.String,
+        java.lang.String, java.lang.String)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 115
-      method: lambda$words$1
+    - line: 116
+      method: lambda$words$0
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
       indexes: [13]
@@ -3098,7 +3080,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:What_came_back]/[method:is_kept_in_order_when_it_asks_for_a_tool()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 115
+    - line: 116
       method: words
       methodDesc: (Lcom/anthropic/models/messages/ContentBlock;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -3107,7 +3089,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[test-template:may_miscount_without_costing_us_the_answer(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 119
+    - line: 120
       method: lambda$thought$0
       methodDesc: (Ljava/lang/String;)Lorg/jwcarman/varve/Block$VendorData;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -3116,7 +3098,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Listening]/[method:changes_how_it_is_asked_but_not_what_comes_back()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 119
+    - line: 120
       method: thought
       methodDesc: (Lcom/anthropic/models/messages/ContentBlock;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -3125,7 +3107,7 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Listening]/[method:changes_how_it_is_asked_but_not_what_comes_back()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 124
+    - line: 125
       method: arguments
       methodDesc: (Lcom/anthropic/models/messages/ToolUseBlock;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator

@@ -9,7 +9,7 @@ classPath:
 - {name: org.jwcarman.varve.Block$ToolCallContent, hash: 437679345, hierarchicalHash: 5d7f9e64}
 - {name: org.jwcarman.varve.Block$ToolResultContent, hash: 435117480, hierarchicalHash: 5d58871b}
 - {name: org.jwcarman.varve.Block$VendorData, hash: 2337749079, hierarchicalHash: cec061ca}
-- {name: org.jwcarman.varve.Check, hash: 2330160575, hierarchicalHash: 8ae36dbf}
+- {name: org.jwcarman.varve.Check, hash: 3478959123, hierarchicalHash: cf5cb413}
 - {name: org.jwcarman.varve.Customizer, hash: 2195674281, hierarchicalHash: 82df54a9}
 - {name: org.jwcarman.varve.Exchange, hash: 4112124572, hierarchicalHash: f51a0a9c}
 - {name: org.jwcarman.varve.InferenceContext, hash: 3637449117, hierarchicalHash: d8cf119d}
@@ -17,15 +17,15 @@ classPath:
 - {name: org.jwcarman.varve.InferenceOptions, hash: 2534885853, hierarchicalHash: 971749dd}
 - {name: org.jwcarman.varve.InferenceProvider, hash: 1769318561, hierarchicalHash: 6975a8a1}
 - {name: org.jwcarman.varve.InferenceResult, hash: 1189329693, hierarchicalHash: 46e3bb1d}
-- {name: org.jwcarman.varve.InferenceResult$Answer, hash: 3609037080, hierarchicalHash: '11e014435'}
-- {name: org.jwcarman.varve.InferenceResult$Failure, hash: 1724849730, hierarchicalHash: adb2d95f}
-- {name: org.jwcarman.varve.InferenceResult$Failure$Kind, hash: 4195239863, hierarchicalHash: 160dd65f9}
-- {name: org.jwcarman.varve.InferenceResult$Refusal, hash: 1153614280, hierarchicalHash: 8ba67ce5}
-- {name: org.jwcarman.varve.InferenceResult$ToolCalls, hash: 4141502564, hierarchicalHash: 13dbe0b81}
-- {name: org.jwcarman.varve.InferenceResult$Truncated, hash: 3739325029, hierarchicalHash: 125c54d82}
+- {name: org.jwcarman.varve.InferenceResult$Answer, hash: 4138628030, hierarchicalHash: 13d922edb}
+- {name: org.jwcarman.varve.InferenceResult$Failure, hash: 4117378978, hierarchicalHash: 13c4df2bf}
+- {name: org.jwcarman.varve.InferenceResult$Failure$Kind, hash: 4195239863, hierarchicalHash: 1ef787f59}
+- {name: org.jwcarman.varve.InferenceResult$Refusal, hash: 2723994295, hierarchicalHash: e94095d4}
+- {name: org.jwcarman.varve.InferenceResult$ToolCalls, hash: 2162378081, hierarchicalHash: c7c7007e}
+- {name: org.jwcarman.varve.InferenceResult$Truncated, hash: 2355264779, hierarchicalHash: d3463828}
 - {name: org.jwcarman.varve.Rendering, hash: 424595168, hierarchicalHash: 194ecee0}
 - {name: org.jwcarman.varve.Schema, hash: 3196473737, hierarchicalHash: be865189}
-- {name: org.jwcarman.varve.Section, hash: 2782682442, hierarchicalHash: a5dc5d4a}
+- {name: org.jwcarman.varve.Section, hash: 3709886658, hierarchicalHash: dd2060c2}
 - {name: org.jwcarman.varve.Tool, hash: 328321092, hierarchicalHash: 1391c844}
 - {name: org.jwcarman.varve.ToolChoice, hash: 354544280, hierarchicalHash: 1521ea98}
 - {name: org.jwcarman.varve.ToolResult, hash: 4229178883, hierarchicalHash: fc142603}
@@ -48,20 +48,20 @@ classPath:
 - {name: org.jwcarman.varve.gemini.GeminiProperties, hash: 300528525, hierarchicalHash: 11e9b38d}
 - {name: org.jwcarman.varve.gemini.GeminiProvider, hash: 572598271, hierarchicalHash: 222127ff}
 - {name: org.jwcarman.varve.gemini.GeminiProviderConfig, hash: 3271394339, hierarchicalHash: c2fd8423}
-- {name: org.jwcarman.varve.gemini.GeminiProviderTest, hash: 239119104, hierarchicalHash: e40ab00}
-- {name: org.jwcarman.varve.gemini.GeminiProviderTest$A_reply_that_makes_no_sense, hash: 2929041416,
-  hierarchicalHash: bcd64b08}
-- {name: org.jwcarman.varve.gemini.GeminiProviderTest$Listening, hash: 1351503408, hierarchicalHash: 5ecef930}
-- {name: org.jwcarman.varve.gemini.GeminiProviderTest$Listening$1, hash: 1430596811,
-  hierarchicalHash: a5d37afb}
-- {name: org.jwcarman.varve.gemini.GeminiProviderTest$Page, hash: 581262203, hierarchicalHash: 30e6067b}
-- {name: org.jwcarman.varve.gemini.GeminiProviderTest$Settings, hash: 2061539368, hierarchicalHash: '89214328'}
-- {name: org.jwcarman.varve.gemini.GeminiProviderTest$The_context, hash: 3941117628,
-  hierarchicalHash: f92959bc}
-- {name: org.jwcarman.varve.gemini.GeminiProviderTest$What_came_back, hash: 3205950573,
-  hierarchicalHash: cd57976d}
-- {name: org.jwcarman.varve.gemini.GeminiRequests, hash: 1281819647, hierarchicalHash: 4c6703ff}
-- {name: org.jwcarman.varve.gemini.GeminiRequests$1, hash: 3124280079, hierarchicalHash: 1069fbf0e}
+- {name: org.jwcarman.varve.gemini.GeminiProviderTest, hash: 3379080009, hierarchicalHash: c968ab49}
+- {name: org.jwcarman.varve.gemini.GeminiProviderTest$A_reply_that_makes_no_sense, hash: 1659805864,
+  hierarchicalHash: 12c574bf1}
+- {name: org.jwcarman.varve.gemini.GeminiProviderTest$Listening, hash: 3746582137, hierarchicalHash: 1a8b8f9c2}
+- {name: org.jwcarman.varve.gemini.GeminiProviderTest$Listening$1, hash: 1446915277,
+  hierarchicalHash: 1358e7b46}
+- {name: org.jwcarman.varve.gemini.GeminiProviderTest$Page, hash: 647715713, hierarchicalHash: f00406ca}
+- {name: org.jwcarman.varve.gemini.GeminiProviderTest$Settings, hash: 3518798432, hierarchicalHash: 19b2545a9}
+- {name: org.jwcarman.varve.gemini.GeminiProviderTest$The_context, hash: 4227116496,
+  hierarchicalHash: 1c55d5919}
+- {name: org.jwcarman.varve.gemini.GeminiProviderTest$What_came_back, hash: 2734227102,
+  hierarchicalHash: 16c61a9e7}
+- {name: org.jwcarman.varve.gemini.GeminiRequests, hash: 2812154044, hierarchicalHash: a79e10bc}
+- {name: org.jwcarman.varve.gemini.GeminiRequests$1, hash: 3124280079, hierarchicalHash: 161d6cbcb}
 - {name: org.jwcarman.varve.gemini.GeminiResults, hash: 1084426721, hierarchicalHash: 40a309e1}
 - {name: org.jwcarman.varve.gemini.GeminiServiceTier, hash: 323817305, hierarchicalHash: 134d0f59}
 - {name: org.jwcarman.varve.gemini.GeminiSettings, hash: 3225810499, hierarchicalHash: c045f643}
@@ -1504,58 +1504,58 @@ files:
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:The_context]/[test-template:has_room_for_nothing_that_gemini_did_not_think(java.lang.String)]/[test-template-invocation:#1]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 277
+    - line: 276
       method: found
       methodDesc: (Ljava/util/List;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [61]
+      indexes: [60]
       status: KILLED
-      killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:The_context]/[test-template:has_room_for_nothing_that_gemini_did_not_think(java.lang.String)]/[test-template-invocation:#1]
+      killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:The_context]/[test-template:has_room_for_nothing_that_gemini_did_not_think(java.lang.String)]/[test-template-invocation:#5]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 277
+    - line: 276
       method: found
       methodDesc: (Ljava/util/List;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [61]
+      indexes: [60]
       status: KILLED
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:The_context]/[method:says_that_a_tool_found_nothing()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 283
+    - line: 282
       method: found
       methodDesc: (Ljava/util/List;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
-      indexes: [94]
+      indexes: [108]
       status: KILLED
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:The_context]/[method:may_have_pictures_and_documents_from_either_side()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 290
+    - line: 289
       method: found
       methodDesc: (Ljava/util/List;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [164]
+      indexes: [179]
       status: KILLED
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:The_context]/[method:says_that_a_tool_found_nothing()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 290
+    - line: 289
       method: found
       methodDesc: (Ljava/util/List;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [164]
+      indexes: [179]
       status: KILLED
-      killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:The_context]/[test-template:has_room_for_nothing_that_gemini_did_not_think(java.lang.String)]/[test-template-invocation:#1]
+      killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:The_context]/[test-template:has_room_for_nothing_that_gemini_did_not_think(java.lang.String)]/[test-template-invocation:#5]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 290
+    - line: 289
       method: found
       methodDesc: (Ljava/util/List;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [174]
+      indexes: [189]
       status: KILLED
-      killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:The_context]/[test-template:has_room_for_nothing_that_gemini_did_not_think(java.lang.String)]/[test-template-invocation:#1]
+      killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:The_context]/[test-template:has_room_for_nothing_that_gemini_did_not_think(java.lang.String)]/[test-template-invocation:#5]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
 - name: GeminiResults.java
