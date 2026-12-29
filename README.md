@@ -52,7 +52,7 @@ order, every year.
 | `varve-core` | What an application writes against. It depends on nothing. |
 | `varve-tool` | Tools that can be called, found by name |
 | `varve-tool-annotation` | Tools made of annotated methods |
-| `varve-tool-mcp` | The tools of an MCP server |
+| `varve-tool-mcp` | The tools of an MCP server, whether it [speaks 2026-07-28 or an earlier version](https://jwcarman.org/varve/guides/getting-started/#tools-of-an-mcp-server) |
 | `varve-openai` | OpenAI's Chat Completions and Responses APIs, and the many servers that speak the first |
 | `varve-anthropic` | Anthropic's Messages API |
 | `varve-gemini` | Google's Interactions API |

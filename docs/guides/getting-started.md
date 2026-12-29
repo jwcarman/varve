@@ -177,19 +177,73 @@ set on the thread that makes the call.
 ### Tools of an MCP server
 
 `varve-tool-mcp` makes a `ToolSource` of an MCP server. You build the client with the
-[MCP Java SDK](https://github.com/modelcontextprotocol/java-sdk), and hand it over:
+[MCP Java SDK](https://github.com/modelcontextprotocol/java-sdk), and hand it over to `McpToolSource.of`.
+
+The SDK has two clients, with no interface in common, and neither speaks every version of the protocol. Pick
+the one for your server:
+
+| The server speaks | The client |
+|---|---|
+| 2025-11-25 or earlier | `io.modelcontextprotocol.client.McpSyncClient` |
+| 2026-07-28 | `io.modelcontextprotocol.modern.client.McpSyncClient` |
+
+A server that speaks only 2026-07-28 refuses the first one, with an error such as
+`Mcp-Method header is missing`.
+
+#### A server that speaks 2025-11-25 or earlier
+
+`McpClient`, `HttpClientStreamableHttpTransport`, `ServerParameters` and `StdioClientTransport` come from
+`io.modelcontextprotocol.client` and its `transport` package. Over HTTP:
 
 ```java
+var transport = HttpClientStreamableHttpTransport.builder("http://localhost:8080").endpoint("/mcp").build();
 var client = McpClient.sync(transport).requestTimeout(Duration.ofMinutes(2)).build();
 
 var tools = Toolbox.of(new WeatherTool(), McpToolSource.of(client));
 ```
 
-How it connects, how it signs in and how long it waits are settings of that client. Close it when you no
-longer need its tools.
+For a server that is a program of its own, talking over its input and output:
 
-The model is told when the server says that a call failed or was not valid. A lost connection or a call that
-took too long is thrown.
+```java
+var server = ServerParameters.builder("my-server").args("--stdio").build();
+var client = McpClient.sync(new StdioClientTransport(server, McpJsonDefaults.getMapper())).build();
+```
+
+Close the client when you no longer need its tools.
+
+#### A server that speaks 2026-07-28
+
+Here `McpClient` and the transports come from `io.modelcontextprotocol.modern.client` and its `transport`
+package. The SDK says that this API may still change in minor releases until its 3.0, so a new version of the
+SDK may need a new version of Varve. Over HTTP:
+
+```java
+var transport = HttpClientMcpTransport.builder("http://localhost:8080/mcp").build();
+var client = McpClient.sync(transport).roundTimeout(Duration.ofMinutes(2)).build();
+
+var tools = Toolbox.of(McpToolSource.of(client));
+```
+
+For a program of its own, `ServerParameters` comes from `io.modelcontextprotocol.client.transport` as above:
+
+```java
+var server = ServerParameters.builder("my-server").build();
+var transport = StdioMcpClientTransport.builder(server).start();
+var client = McpClient.sync(transport).build();
+```
+
+This client has nothing to close. Close the stdio transport, which stops the program.
+
+A tool may ask the user something while it runs. Give the client's builder a handler to answer it, such as
+`formElicitation`. Without one the call gives a failed result, which says that the tool did not finish.
+
+#### What a call gives
+
+How the client connects, how it signs in and how long it waits are its settings. Both clients give up on a
+request after 20 seconds unless you say otherwise.
+
+The model is told when the server says that a call failed or was not valid. A lost connection, a call that
+took too long and any other error are thrown, because the work may have been done.
 
 Two servers may have tools with the same name. A `Toolbox` does not take both.
 

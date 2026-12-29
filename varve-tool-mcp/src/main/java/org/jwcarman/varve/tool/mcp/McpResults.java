@@ -37,17 +37,21 @@ import org.jwcarman.varve.ToolResult;
 /** What an MCP server sent back, as the result of a call. */
 final class McpResults {
 
-  private static final String UNKNOWN = "unknown";
-
   private McpResults() {}
 
   static ToolResult read(ToolCall call, CallToolResult result) {
     var content = result.content().stream().flatMap(item -> block(item).stream()).toList();
-    if (Boolean.TRUE.equals(result.isError())) {
+    return result(call, content, result.isError(), result.structuredContent());
+  }
+
+  /** The result of a call, from what a server of any version sent back. */
+  static ToolResult result(
+      ToolCall call, List<ToolResultContent> content, Boolean isError, Object structuredContent) {
+    if (Boolean.TRUE.equals(isError)) {
       return ToolResult.failed(call, reason(content));
     }
-    if (content.isEmpty() && result.structuredContent() != null) {
-      return ToolResult.of(call, Json.written(result.structuredContent()));
+    if (content.isEmpty() && structuredContent != null) {
+      return ToolResult.of(call, Json.written(structuredContent));
     }
     return ToolResult.of(call, content);
   }
@@ -71,34 +75,45 @@ final class McpResults {
       case ImageContent image -> media(image.mimeType(), image.data(), Optional.empty());
       case AudioContent audio -> media(audio.mimeType(), audio.data(), Optional.empty());
       case EmbeddedResource embedded -> resource(embedded.resource());
-      case ResourceLink link -> text("[resource: " + link.uri() + "]");
-      default -> unreadable(UNKNOWN);
+      case ResourceLink link -> link(link.uri());
+      default -> unreadable();
     };
   }
 
   private static Optional<ToolResultContent> resource(ResourceContents resource) {
     return switch (resource) {
       case TextResourceContents text -> text(text.text());
-      case BlobResourceContents blob -> media(blob.mimeType(), blob.blob(), name(blob.uri()));
-      default -> unreadable(UNKNOWN);
+      case BlobResourceContents blob -> blob(blob.mimeType(), blob.blob(), blob.uri());
+      default -> unreadable();
     };
   }
 
-  private static Optional<ToolResultContent> text(String text) {
+  static Optional<ToolResultContent> text(String text) {
     return text.isEmpty() ? Optional.empty() : Optional.of(new Text(text));
   }
 
+  static Optional<ToolResultContent> link(String uri) {
+    return text("[resource: " + uri + "]");
+  }
+
+  static Optional<ToolResultContent> blob(String mediaType, String data, String uri) {
+    return media(mediaType, data, name(uri));
+  }
+
   /** The tool has run, so what cannot be shown is mentioned rather than thrown over. */
-  private static Optional<ToolResultContent> media(
-      String mediaType, String data, Optional<String> name) {
+  static Optional<ToolResultContent> media(String mediaType, String data, Optional<String> name) {
     if (mediaType == null) {
-      return unreadable(UNKNOWN);
+      return unreadable();
     }
     try {
       return Optional.of(new Media(mediaType, data, name));
     } catch (IllegalArgumentException _) {
       return unreadable(mediaType);
     }
+  }
+
+  static Optional<ToolResultContent> unreadable() {
+    return unreadable("unknown");
   }
 
   private static Optional<ToolResultContent> unreadable(String type) {
