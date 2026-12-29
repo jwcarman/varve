@@ -31,7 +31,11 @@ import org.jwcarman.varve.Block.ToolCall;
 import org.jwcarman.varve.Block.ToolCallContent;
 import org.jwcarman.varve.Block.VendorData;
 import org.jwcarman.varve.InferenceResult.Answer;
+import org.jwcarman.varve.InferenceResult.Failure;
+import org.jwcarman.varve.InferenceResult.Failure.Kind;
+import org.jwcarman.varve.InferenceResult.Refusal;
 import org.jwcarman.varve.InferenceResult.ToolCalls;
+import org.jwcarman.varve.InferenceResult.Truncated;
 import org.jwcarman.varve.Turn.Result.Answered;
 
 /** What cannot be asked is found out before a vendor is. */
@@ -204,6 +208,17 @@ class InferenceContextTest {
     var usage = Usage.unreported("m");
     assertThatThrownBy(() -> new Answer(silent, usage))
         .isInstanceOf(IllegalArgumentException.class);
+  }
+
+  @Test
+  void every_result_says_what_it_used() {
+    var ten = List.<Block.AnswerContent>of(new Text("Ten."));
+    var wanted = List.<ToolCallContent>of(ORDER);
+    assertThatThrownBy(() -> new Answer(ten, null)).hasMessage("usage");
+    assertThatThrownBy(() -> new ToolCalls(wanted, null)).hasMessage("usage");
+    assertThatThrownBy(() -> new Truncated(ten, null)).hasMessage("usage");
+    assertThatThrownBy(() -> new Refusal("no", null)).hasMessage("usage");
+    assertThatThrownBy(() -> new Failure(Kind.UNKNOWN, "lost", null)).hasMessage("usage");
   }
 
   @Test

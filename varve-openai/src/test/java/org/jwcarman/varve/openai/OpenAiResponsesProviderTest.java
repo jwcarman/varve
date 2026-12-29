@@ -288,6 +288,17 @@ class OpenAiResponsesProviderTest {
                 + "\"type\":\"reasoning\",\"encrypted_content\":\"secret\"}");
   }
 
+  @ParameterizedTest
+  @ValueSource(strings = {"not json", "{\"encrypted\":\"secret\"}", "{\"id\":\"r1\"}"})
+  void reasoning_that_cannot_be_read_is_left_out(String payload) throws Exception {
+    var call = new ToolCall("c1", "read", "{}");
+    var strange = new VendorData(KEPT.vendor(), payload);
+    var exchange =
+        new ToolCalls(List.of(strange, call), USAGE).with(List.of(ToolResult.of(call, "10")));
+    assertThat(items(sent(HOW_MANY.with(exchange), OPTIONS)))
+        .containsExactly("user: How many?", "call: c1", "result: 10");
+  }
+
   @Test
   void a_turn_that_was_refused_or_failed_says_so() throws Exception {
     assertThat(
