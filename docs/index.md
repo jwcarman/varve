@@ -56,6 +56,7 @@ conversation or trace calls.
 |---|---|
 | `varve-core` | what an application writes against |
 | `varve-tool` | tools that can be called, found by name |
+| `varve-tool-annotation` | tools made of annotated methods |
 | `varve-tool-mcp` | the tools of an MCP server |
 | `varve-openai` | OpenAI's Chat Completions and Responses APIs |
 | `varve-anthropic` | Anthropic's Messages API |

@@ -124,6 +124,46 @@ var tools = Toolbox.of(new WeatherTool(), office);
 It asks each source once, when it is made. If a source's tools change, make a new `Toolbox` before the next
 turn, because the tools should stay the same during one.
 
+### Tools of annotated methods
+
+`varve-tool-annotation` makes the descriptor and reads the arguments for you:
+
+```java
+class Office {
+
+  @ToolMethod("Reads a document from the shared drive.")
+  String read(@Schema(description = "Where it is, such as /plans/2027.pdf") String path) {
+    return textOf(path);
+  }
+}
+
+var tools = Toolbox.of(AnnotatedTools.of(new Office()));
+```
+
+`@Schema` is Swagger's, `io.swagger.v3.oas.annotations.media.Schema`. Every parameter needs a description, and
+may be left out by the model only if it is an `Optional` or a `@Nullable`. Compile with `-parameters`, so that
+the parameters keep their names.
+
+Text goes back as it is, pictures and documents too, and anything else as JSON. When an argument is missing or
+does not fit the schema, the model is told what is wrong and the method is not called. That goes for the limits
+you set too, such as `@Schema(description = "How many nights.", minimum = "1")`.
+
+A method that takes the `ToolCall` can return `ToolResult.failed(call, reason)` when it cannot do something.
+What it throws is thrown.
+
+A parameter that the model must not see comes from a
+[Methodical](https://jwcarman.org/methodical/) `ParameterResolver`:
+
+```java
+ParameterResolver<ToolCall> keys =
+    info -> info.hasAnnotation(IdempotencyKey.class) ? Optional.of(call -> KEY.get()) : Optional.empty();
+
+var payments = AnnotatedTools.of(new Payments(), config -> config.resolver(keys));
+```
+
+`IdempotencyKey` is an annotation of yours, and `KEY` a `ScopedValue` that you set around the call. It has to be
+set on the thread that makes the call.
+
 ### Tools of an MCP server
 
 `varve-tool-mcp` makes a `ToolSource` of an MCP server. You build the client with the
