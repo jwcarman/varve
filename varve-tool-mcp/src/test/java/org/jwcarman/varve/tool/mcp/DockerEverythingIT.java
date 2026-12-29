@@ -51,7 +51,7 @@ class DockerEverythingIT {
   private static Toolbox tools;
 
   @BeforeAll
-  static void start() throws Exception {
+  static void start() {
     // Fetched first, so that the client's patience is not spent on the download.
     new RemoteDockerImage(DockerImageName.parse(IMAGE)).get();
     var command =
