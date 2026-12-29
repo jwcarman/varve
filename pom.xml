@@ -68,6 +68,7 @@
         <methodical.version>0.15.0-SNAPSHOT</methodical.version>
         <swagger-annotations.version>3.0.0</swagger-annotations.version>
         <victools.version>5.0.0</victools.version>
+        <testcontainers.version>2.0.5</testcontainers.version>
         <openai.version>5.12.1</openai.version>
         <junit.version>6.1.3</junit.version>
         <assertj.version>3.27.7</assertj.version>
