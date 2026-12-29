@@ -109,6 +109,9 @@ up.
 Throw only when something broke, such as a lost connection. A `Toolbox` lets that through, because it may
 be that nobody knows if the thing was done, and the model should not be told that it was not.
 
+A real loop needs a limit. On the last round, use
+`options.withToolChoice(ToolChoice.ANSWER)` to ask for an answer without another call.
+
 Tools that belong together can come from one `ToolSource`, and a `Toolbox` takes any mix of tools and
 sources:
 
@@ -121,11 +124,29 @@ var tools = Toolbox.of(new WeatherTool(), office);
 It asks each source once, when it is made. If a source's tools change, make a new `Toolbox` before the next
 turn, because the tools should stay the same during one.
 
+### Tools of an MCP server
+
+`varve-tool-mcp` makes a `ToolSource` of an MCP server. You build the client with the
+[MCP Java SDK](https://github.com/modelcontextprotocol/java-sdk), and hand it over:
+
+```java
+var client = McpClient.sync(transport).requestTimeout(Duration.ofMinutes(2)).build();
+
+var tools = Toolbox.of(new WeatherTool(), McpToolSource.of(client));
+```
+
+How it connects, how it signs in and how long it waits are settings of that client. Close it when you no
+longer need its tools.
+
+The model is told when the server says that a call failed or was not valid. A lost connection or a call that
+took too long is thrown.
+
+Two servers may have tools with the same name. A `Toolbox` does not take both.
+
+### Without a `Toolbox`
+
 You can do without `varve-tool`. `withTools` takes any descriptors, and a `ToolResult` can come from
 anywhere.
-
-A real loop needs a limit. On the last round, use
-`options.withToolChoice(ToolChoice.ANSWER)` to ask for an answer without another call.
 
 ## Ask for an answer in a shape
 

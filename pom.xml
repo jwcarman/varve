@@ -48,6 +48,7 @@
         <module>varve-bom</module>
         <module>varve-core</module>
         <module>varve-tool</module>
+        <module>varve-tool-mcp</module>
         <module>varve-openai</module>
         <module>varve-anthropic</module>
         <module>varve-gemini</module>
@@ -62,6 +63,7 @@
         <google-genai.version>2.12.0</google-genai.version>
         <guava.version>33.8.0-jre</guava.version>
         <jackson.version>3.3.1</jackson.version>
+        <mcp.version>2.2.1</mcp.version>
         <openai.version>5.12.1</openai.version>
         <junit.version>6.1.3</junit.version>
         <assertj.version>3.27.7</assertj.version>
@@ -105,6 +107,14 @@
                 <groupId>org.jetbrains.kotlin</groupId>
                 <artifactId>kotlin-bom</artifactId>
                 <version>${kotlin.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- The MCP client asks for several versions of Jackson 3. -->
+            <dependency>
+                <groupId>tools.jackson</groupId>
+                <artifactId>jackson-bom</artifactId>
+                <version>${jackson.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>

@@ -51,6 +51,7 @@ order, every year.
 |---|---|
 | `varve-core` | What an application writes against. It depends on nothing. |
 | `varve-tool` | Tools that can be called, found by name |
+| `varve-tool-mcp` | The tools of an MCP server |
 | `varve-openai` | OpenAI's Chat Completions and Responses APIs, and the many servers that speak the first |
 | `varve-anthropic` | Anthropic's Messages API |
 | `varve-gemini` | Google's Interactions API |
