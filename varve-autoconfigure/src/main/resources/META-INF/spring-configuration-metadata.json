@@ -2,7 +2,7 @@
   "properties": [
     {
       "name": "varve.providers",
-      "type": "java.util.Map<java.lang.String,org.jwcarman.varve.spring.boot.ProviderSettings>",
+      "type": "java.util.Map<java.lang.String,org.jwcarman.varve.autoconfigure.ProviderSettings>",
       "description": "Providers by id. A preset needs only its key, or enabled=true; any other id needs a wire, and for most wires a base-url and an api-key."
     }
   ],

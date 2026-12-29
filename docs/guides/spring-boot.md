@@ -18,6 +18,8 @@ Add the starter, and the module of each vendor you use:
 </dependency>
 ```
 
+The starter has no code of its own. It brings `varve-autoconfigure`, which does what this page describes.
+
 Each provider is an `InferenceProvider` bean named by its id. Ask for one by name, or for a
 `Map<String, InferenceProvider>` of them all.
 

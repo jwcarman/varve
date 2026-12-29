@@ -62,7 +62,8 @@ conversation or trace calls.
 | `varve-anthropic` | Anthropic's Messages API |
 | `varve-gemini` | Google's Interactions API |
 | `varve-bedrock` | Amazon Bedrock's Converse API |
-| `varve-spring-boot-starter` | providers by name, from an application's configuration |
+| `varve-spring-boot-starter` | what a Spring Boot application adds; it has no code of its own |
+| `varve-autoconfigure` | providers by name, from an application's configuration; the starter brings it |
 | `varve-bom` | one version for all of them |
 
 Start with [Getting Started](guides/getting-started.md).
