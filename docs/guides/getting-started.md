@@ -46,12 +46,25 @@ reasoning. A count the vendor did not give is empty, which is not the same as ze
 
 ## Give it a tool
 
-A tool is a name, a description and a JSON Schema for its arguments. Varve passes the model's request
-on to you. Running the tool is your job.
+Add `varve-tool`, which has the same version as the others:
+
+```xml
+<dependency>
+  <groupId>org.jwcarman.varve</groupId>
+  <artifactId>varve-tool</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
+</dependency>
+```
+
+A `Tool` has a descriptor, which is what the model is told, and does what a call asks. The descriptor is a
+name, a description and a JSON Schema for the arguments:
 
 ```java
-var weather =
-    new Tool(
+class WeatherTool implements Tool {
+
+  @Override
+  public ToolDescriptor descriptor() {
+    return new ToolDescriptor(
         "get_weather",
         "Says what the weather is like in a city now.",
         new Schema(
@@ -61,21 +74,43 @@ var weather =
              "required": ["city"],
              "additionalProperties": false}
             """));
+  }
+
+  @Override
+  public ToolResult call(ToolCall call) {
+    return ToolResult.of(call, weatherFor(call.arguments()));
+  }
+}
+```
+
+`weatherFor` is yours. What it gets is JSON that nothing has checked against the schema.
+
+Put your tools in a `Toolbox`. It says what to show the model, and has the right tool answer each call:
+
+```java
+var tools = Toolbox.of(new WeatherTool());
 
 var context =
     InferenceContext.of("Help people decide what to wear.", "Do I need a coat in Cincinnati?")
-        .withTools(List.of(weather));
+        .withTools(tools.descriptors());
 
 var result = provider.infer(context, options);
 while (result instanceof ToolCalls wanted) {
-  var results = wanted.calls().stream().map(call -> ToolResult.of(call, run(call))).toList();
+  var results = wanted.calls().stream().map(tools::call).toList();
   context = context.with(wanted.with(results));
   result = provider.infer(context, options);
 }
 ```
 
-Every call needs one result. For a tool that failed, use `ToolResult.failed(call, reason)` so that the
-model knows. `call.arguments()` is JSON that nothing has checked against the schema.
+Every call needs one result. When a tool cannot do what was asked, or the arguments make no sense, return
+`ToolResult.failed(call, reason)` so that the model knows. A `Toolbox` does that for a name the model made
+up.
+
+Throw only when something broke, such as a lost connection. A `Toolbox` lets that through, because it may
+be that nobody knows if the thing was done, and the model should not be told that it was not.
+
+You can do without `varve-tool`. `withTools` takes any descriptors, and a `ToolResult` can come from
+anywhere.
 
 A real loop needs a limit. On the last round, use
 `options.withToolChoice(ToolChoice.ANSWER)` to ask for an answer without another call.

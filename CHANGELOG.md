@@ -10,6 +10,8 @@ All notable changes to Varve are documented here. The format follows
 
 - **`varve-core`**: `InferenceProvider`, a context in seven strata, and results that say whether the
   model answered, wants tools, ran out of room, refused or failed.
+- **`varve-tool`**: `Tool`, something the model may ask for that can be called, and `Toolbox`, which
+  finds the one a call names.
 - **`varve-openai`**: Chat Completions and Responses.
 - **`varve-anthropic`**: Messages.
 - **`varve-gemini`**: Interactions.

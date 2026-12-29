@@ -4,8 +4,8 @@
 
 Maven coordinates: `org.jwcarman.varve`. Add the module of the vendor (`varve-openai`, `varve-anthropic`,
 `varve-gemini`, `varve-bedrock`), which brings `varve-core`. A Spring Boot application also adds
-`varve-spring-boot-starter`. `varve-bom` aligns the versions. Requires Java 25. Varve has not been released yet;
-its version is `0.1.0-SNAPSHOT`. Until 1.0, a new minor version may change the API. The rules an agent needs:
+`varve-spring-boot-starter`, and one with tools adds `varve-tool`. `varve-bom` aligns the versions. Requires
+Java 25. Varve has not been released yet; its version is `0.1.0-SNAPSHOT`. Until 1.0, a new minor version may change the API. The rules an agent needs:
 
 - Make a provider with a customizer: `AnthropicProvider.of(config -> config.apiKey(key))`. The others are
   `OpenAiChatProvider`, `OpenAiResponsesProvider`, `GeminiProvider` and `BedrockProvider`. Share it, and close it at
@@ -15,9 +15,12 @@ its version is `0.1.0-SNAPSHOT`. Until 1.0, a new minor version may change the A
   `provider.validate(options)`.
 - Varve makes one call and never retries. `Failure.kind()` is `PERMANENT`, `TRANSIENT` or `UNKNOWN`. An `UNKNOWN` one
   may have been answered and charged for.
-- Varve never runs a tool. For `ToolCalls wanted`, run each of `wanted.calls()`, make one `ToolResult.of(call, text)` or
-  `ToolResult.failed(call, reason)` for each, and go on with `context.with(wanted.with(results))`. A missing result is
-  an `IllegalArgumentException`.
+- Varve never runs a tool on its own. Add `varve-tool`, implement `Tool` (`descriptor()` and `call(ToolCall)`), and make
+  `Toolbox.of(tools)`. Show the model `context.withTools(toolbox.descriptors())`. For `ToolCalls wanted`, make one result
+  for each of `wanted.calls()` with `toolbox.call(call)`, and go on with `context.with(wanted.with(results))`. A missing
+  result is an `IllegalArgumentException`.
+- A tool that cannot do what was asked returns `ToolResult.failed(call, reason)`. It throws only when something broke, and
+  a `Toolbox` does not catch that.
 - The strata of an `InferenceContext`, in order: `instructions`, `tools`, `summaries`, `history`, `state`, `memory`,
   `activeTurn`. During a turn, leave everything before `activeTurn` as it was.
 - What changes between calls, such as the time, goes in `context.withAmbient(sections)`.

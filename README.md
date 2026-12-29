@@ -50,6 +50,7 @@ order, every year.
 | Module | What it is for |
 |---|---|
 | `varve-core` | What an application writes against. It depends on nothing. |
+| `varve-tool` | Tools that can be called, found by name |
 | `varve-openai` | OpenAI's Chat Completions and Responses APIs, and the many servers that speak the first |
 | `varve-anthropic` | Anthropic's Messages API |
 | `varve-gemini` | Google's Interactions API |
@@ -78,8 +79,8 @@ module for your vendor.
 
 ## What it leaves to you
 
-Varve makes one call each time it is asked. It does not run tools, try again, keep a conversation
-or trace calls.
+Varve makes one call each time it is asked. It does not run tools on its own, try again,
+keep a conversation or trace calls.
 
 ## Acknowledgements
 

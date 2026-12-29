@@ -18,8 +18,8 @@ package org.jwcarman.varve;
 import java.util.Objects;
 
 /** Something the model may ask for. Varve only passes the wish on, and never does it. */
-public record Tool(String name, String description, Schema arguments) {
-  public Tool {
+public record ToolDescriptor(String name, String description, Schema arguments) {
+  public ToolDescriptor {
     Check.required(name, "a tool's name");
     Check.required(description, "a tool's description");
     Objects.requireNonNull(arguments, "arguments");

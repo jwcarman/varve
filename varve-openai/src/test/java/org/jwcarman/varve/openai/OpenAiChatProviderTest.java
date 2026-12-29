@@ -53,8 +53,8 @@ import org.jwcarman.varve.InferenceResult.ToolCalls;
 import org.jwcarman.varve.InferenceResult.Truncated;
 import org.jwcarman.varve.Schema;
 import org.jwcarman.varve.Section;
-import org.jwcarman.varve.Tool;
 import org.jwcarman.varve.ToolChoice;
+import org.jwcarman.varve.ToolDescriptor;
 import org.jwcarman.varve.ToolResult;
 import org.jwcarman.varve.Turn;
 import org.jwcarman.varve.Turn.Result;
@@ -70,7 +70,7 @@ class OpenAiChatProviderTest {
           {"type":"object","properties":{"count":{"type":"integer"}},\
           "required":["count"],"additionalProperties":false}\
           """);
-  private static final Tool READ = new Tool("read", "Reads a document.", COUNT);
+  private static final ToolDescriptor READ = new ToolDescriptor("read", "Reads a document.", COUNT);
   private static final InferenceContext HOW_MANY =
       InferenceContext.of("Count things.", "How many?");
   private static final InferenceOptions OPTIONS = InferenceOptions.of("some-model");

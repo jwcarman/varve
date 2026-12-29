@@ -50,8 +50,8 @@ import org.jwcarman.varve.InferenceResult.ToolCalls;
 import org.jwcarman.varve.InferenceResult.Truncated;
 import org.jwcarman.varve.Schema;
 import org.jwcarman.varve.Section;
-import org.jwcarman.varve.Tool;
 import org.jwcarman.varve.ToolChoice;
+import org.jwcarman.varve.ToolDescriptor;
 import org.jwcarman.varve.ToolResult;
 import org.jwcarman.varve.Turn;
 import org.jwcarman.varve.Turn.Result;
@@ -72,8 +72,8 @@ class OpenAiResponsesProviderTest {
           OptionalInt.of(64),
           OptionalInt.of(9),
           OptionalInt.of(5));
-  private static final Tool READ =
-      new Tool(
+  private static final ToolDescriptor READ =
+      new ToolDescriptor(
           "read",
           "Reads a document.",
           new Schema(

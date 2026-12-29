@@ -37,7 +37,7 @@ import java.util.Objects;
  */
 public record InferenceContext(
     String instructions,
-    List<Tool> tools,
+    List<ToolDescriptor> tools,
     List<Section> summaries,
     List<Turn> history,
     List<Section> state,
@@ -52,7 +52,7 @@ public record InferenceContext(
     state = List.copyOf(state);
     memory = List.copyOf(memory);
     Objects.requireNonNull(activeTurn, "activeTurn");
-    if (tools.stream().map(Tool::name).distinct().count() < tools.size()) {
+    if (tools.stream().map(ToolDescriptor::name).distinct().count() < tools.size()) {
       throw new IllegalArgumentException("two tools have the same name");
     }
     if (history.stream().anyMatch(turn -> turn.result().isEmpty())) {
@@ -74,7 +74,7 @@ public record InferenceContext(
     return withActiveTurn(activeTurn.with(exchange));
   }
 
-  public InferenceContext withTools(List<Tool> next) {
+  public InferenceContext withTools(List<ToolDescriptor> next) {
     return new InferenceContext(instructions, next, summaries, history, state, memory, activeTurn);
   }
 
