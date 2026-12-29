@@ -183,6 +183,24 @@ took too long is thrown.
 
 Two servers may have tools with the same name. A `Toolbox` does not take both.
 
+### Only some of the tools
+
+A server often has more tools than a model needs. `only` keeps the ones you name, and works on any source of
+tools:
+
+```java
+var tools = Toolbox.of(McpToolSource.of(client).only("search_issues", "get_issue"));
+```
+
+If the source has no tool of some name, `Toolbox.of` throws. `filtered` keeps whatever a condition says, and does
+not mind when that is nothing:
+
+```java
+var tools = Toolbox.of(McpToolSource.of(client).filtered(tool -> tool.name().startsWith("get_")));
+```
+
+The model does not see the others, and a `Toolbox` does not call them.
+
 ### Without a `Toolbox`
 
 You can do without `varve-tool`. `withTools` takes any descriptors, and a `ToolResult` can come from
