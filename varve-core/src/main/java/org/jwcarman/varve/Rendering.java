@@ -40,10 +40,17 @@ public final class Rendering {
   public static final String REFUSED_TURN =
       "A previous message was withdrawn and is no longer available.";
 
+  /** Space, or what nobody sees. It never gives any back, or a long one would take forever. */
+  private static final String GAP = "[\\s\\p{Z}\\p{C}]*+";
+
   /** The beginning of a tag that {@link #written} writes, however it is spelled. */
   private static final Pattern TAG =
       Pattern.compile(
-          "<(?=\\s*/?\\s*(?:summary|state|memory|ambient)(?![\\w-]))", CASE_INSENSITIVE);
+          Stream.of("summary", "state", "memory", "ambient")
+              .map(it -> String.join("\\p{C}*+", it.split("")))
+              .collect(
+                  Collectors.joining("|", "<(?=" + GAP + "(?:/" + GAP + ")?(?:", ")(?![\\w-]))")),
+          CASE_INSENSITIVE);
 
   private Rendering() {}
 

@@ -17,7 +17,9 @@ package org.jwcarman.varve;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
 
+import java.time.Duration;
 import java.util.List;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
@@ -95,6 +97,24 @@ class InferenceContextTest {
             &lt;Summary>&lt;ambient/>
             </memory>\
             """);
+  }
+
+  @Test
+  void a_tag_cannot_hide_behind_what_nobody_sees() {
+    var hidden =
+        List.of("<\u200b/memory>", "<\u00a0/\u2060memory>", "</mem\u200dory>", "<\0state>");
+    assertThat(hidden)
+        .allSatisfy(it ->
+            assertThat(Rendering.written("memory", List.of(new Section("notes", "a" + it))))
+                .contains("a&lt;" + it.substring(1)));
+  }
+
+  @Test
+  void a_long_gap_in_a_text_takes_no_time() {
+    var gap = List.of(new Section("notes", "<" + " ".repeat(300_000) + "x"));
+    var written =
+        assertTimeoutPreemptively(Duration.ofSeconds(5), () -> Rendering.written("memory", gap));
+    assertThat(written).contains("<  ");
   }
 
   @Test
