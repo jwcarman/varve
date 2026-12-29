@@ -36,10 +36,6 @@ public final class Rendering {
   /** Stands where the answer to a turn that failed would be. */
   public static final String FAILED_TURN = "The previous attempt to answer did not complete.";
 
-  /** Stands where a turn that was refused would be. */
-  public static final String REFUSED_TURN =
-      "A previous message was withdrawn and is no longer available.";
-
   /** Space, or what nobody sees. It never gives any back, or a long one would take forever. */
   private static final String GAP = "[\\s\\p{Z}\\p{C}]*+";
 

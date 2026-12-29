@@ -9,7 +9,8 @@ All notable changes to Varve are documented here. The format follows
 ### Added
 
 - **`varve-core`**: `InferenceProvider`, a context in seven strata, and results that say whether the
-  model answered, wants tools, ran out of room, refused or failed.
+  model answered, wants tools, ran out of room, refused or failed. A turn that was refused is left out of
+  the history, whichever vendor is asked.
 - **`varve-tool`**: `Tool`, something the model may ask for that can be called, `ToolSource`,
   tools that belong together, of which `only` and `filtered` keep some, and `Toolbox`, which finds the one a
   call names.

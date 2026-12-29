@@ -147,7 +147,7 @@ public final class OpenAiResponsesProvider implements InferenceProvider, AutoClo
       piece.filter(it -> !it.isEmpty()).ifPresent(who);
     }
 
-    Failure cutOff(Usage usage) {
+    InferenceResult cutOff(Usage usage) {
       return error
           .map(it -> OpenAiFailures.of(it.code().orElse("unknown"), it.message().orElse(""), usage))
           .orElseGet(

@@ -300,7 +300,7 @@ class OpenAiResponsesProviderTest {
   }
 
   @Test
-  void a_turn_that_was_refused_or_failed_says_so() throws Exception {
+  void a_turn_that_failed_says_so_and_one_that_was_refused_is_gone() throws Exception {
     assertThat(
             items(
                 sent(
@@ -313,7 +313,6 @@ class OpenAiResponsesProviderTest {
                     OPTIONS)))
         .containsExactly(
             "user: <summary kind=\"spring\">\nThey sell chairs.\n</summary>",
-            "system: A previous message was withdrawn and is no longer available.",
             "user: Still there?",
             "system: The previous attempt to answer did not complete.",
             "user: How many?");
@@ -477,6 +476,49 @@ class OpenAiResponsesProviderTest {
     }
   }
 
+  @ParameterizedTest
+  @CsvSource({
+    "invalid_prompt, Your prompt was flagged as potentially violating our usage policy.",
+    "bio_policy, why",
+    "image_content_policy_violation, why"
+  })
+  void what_a_policy_does_not_allow_is_refused(String code, String why) throws Exception {
+    String error = "\"code\":\"" + code + "\",\"message\":\"" + why + "\"";
+    String failed = response("failed", ",\"error\":{" + error + "}");
+    var inside = new Refusal(code + ": " + why, USAGE);
+    assertThat(asked(it -> respond(it, 200, failed))).isEqualTo(inside);
+    assertThat(listened(event("response.failed", "\"response\":" + failed))).isEqualTo(inside);
+    assertThat(listened(event("error", error)))
+        .isEqualTo(new Refusal(code + ": " + why, Usage.unreported("some-model")));
+    assertThat(asked(it -> respond(it, 400, "{\"error\":{\"type\":\"t\"," + error + "}}")))
+        .isInstanceOfSatisfying(
+            Refusal.class,
+            it -> {
+              assertThat(it.reason()).contains(why);
+              assertThat(it.usage()).isEqualTo(Usage.unreported("some-model"));
+            });
+  }
+
+  private static InferenceResult listened(String event) throws Exception {
+    try (var vendor = new FakeOpenAi(it -> stream(it, event))) {
+      return OpenAiResponsesProvider.of(it -> it.client(vendor.client))
+          .infer(HOW_MANY, OPTIONS, new Page());
+    }
+  }
+
+  /** What the agent did before it was stopped may have happened, so nobody may forget it. */
+  @Test
+  void an_agent_that_was_stopped_is_a_failure() throws Exception {
+    String body =
+        """
+        {"error":{"message":"Stopped by policy.","type":"invalid_request_error",\
+        "code":"misalignment_policy_violation"}}\
+        """;
+    assertThat(asked(it -> respond(it, 403, body)))
+        .isInstanceOfSatisfying(
+            Failure.class, it -> assertThat(it.kind()).isEqualTo(Kind.PERMANENT));
+  }
+
   @Test
   void a_stream_that_just_ends_is_not_an_answer() throws Exception {
     try (var vendor = new FakeOpenAi(it -> stream(it, delta("response.output_text.delta", "Te")))) {
@@ -495,6 +537,7 @@ class OpenAiResponsesProviderTest {
     "503, server_error, TRANSIENT",
     "409, conflict, TRANSIENT",
     "400, invalid_request_error, PERMANENT",
+    "400, invalid_prompt, PERMANENT",
     "401, invalid_api_key, PERMANENT"
   })
   void a_failure_says_whether_to_try_again(int status, String code, Kind kind) throws Exception {

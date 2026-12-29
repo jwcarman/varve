@@ -172,9 +172,6 @@ record GeminiRequests(GeminiSettings settings) {
 
   private static void over(List<Step> steps, Turn turn) {
     var result = turn.result().orElseThrow();
-    if (result instanceof Result.Refused) {
-      return;
-    }
     input(steps, contents(turn.input()));
     turn.exchanges().forEach(it -> exchanged(steps, it));
     said(

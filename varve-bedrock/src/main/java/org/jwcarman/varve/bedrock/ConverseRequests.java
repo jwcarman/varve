@@ -297,9 +297,6 @@ final class ConverseRequests {
 
   private void over(Turn turn) {
     var result = turn.result().orElseThrow();
-    if (result instanceof Result.Refused) {
-      return;
-    }
     var opening = from(ConversationRole.USER);
     turn.input().forEach(it -> add(opening, it));
     for (var exchange : turn.exchanges()) {

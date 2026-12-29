@@ -54,7 +54,11 @@ final class ChatResults {
     if (message.refusal().isPresent()) {
       return new Refusal(message.refusal().get(), usage);
     }
-    // The only reason to stop that is believed. Servers are careless with the others.
+    // Whatever came before it was stopped is only a part, and may be what it was stopped for.
+    if (choice.finishReason().filter(FinishReason.CONTENT_FILTER::equals).isPresent()) {
+      return new Refusal("content_filter", usage);
+    }
+    // The only other reason to stop that is believed. Servers are careless with the rest.
     boolean cutOff = choice.finishReason().filter(FinishReason.LENGTH::equals).isPresent();
     String text = message.content().orElse("");
     var functions =
