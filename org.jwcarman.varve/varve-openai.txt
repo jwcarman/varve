@@ -12,7 +12,7 @@ classPath:
 - {name: org.jwcarman.varve.Check, hash: 3478959123, hierarchicalHash: cf5cb413}
 - {name: org.jwcarman.varve.Customizer, hash: 2195674281, hierarchicalHash: 82df54a9}
 - {name: org.jwcarman.varve.Exchange, hash: 4112124572, hierarchicalHash: f51a0a9c}
-- {name: org.jwcarman.varve.InferenceContext, hash: 3637449117, hierarchicalHash: d8cf119d}
+- {name: org.jwcarman.varve.InferenceContext, hash: 634071699, hierarchicalHash: 25cb2a93}
 - {name: org.jwcarman.varve.InferenceNarrator, hash: 2082233032, hierarchicalHash: 7c1c5ac8}
 - {name: org.jwcarman.varve.InferenceOptions, hash: 2534885853, hierarchicalHash: 971749dd}
 - {name: org.jwcarman.varve.InferenceProvider, hash: 1769318561, hierarchicalHash: 6975a8a1}
@@ -26,8 +26,8 @@ classPath:
 - {name: org.jwcarman.varve.Rendering, hash: 424595168, hierarchicalHash: 194ecee0}
 - {name: org.jwcarman.varve.Schema, hash: 3196473737, hierarchicalHash: be865189}
 - {name: org.jwcarman.varve.Section, hash: 3709886658, hierarchicalHash: dd2060c2}
-- {name: org.jwcarman.varve.Tool, hash: 328321092, hierarchicalHash: 1391c844}
 - {name: org.jwcarman.varve.ToolChoice, hash: 354544280, hierarchicalHash: 1521ea98}
+- {name: org.jwcarman.varve.ToolDescriptor, hash: 1051386170, hierarchicalHash: 3eaae13a}
 - {name: org.jwcarman.varve.ToolResult, hash: 4229178883, hierarchicalHash: fc142603}
 - {name: org.jwcarman.varve.Turn, hash: 374639311, hierarchicalHash: 16548acf}
 - {name: org.jwcarman.varve.Turn$Result, hash: 1128885912, hierarchicalHash: 599df967}
@@ -37,28 +37,28 @@ classPath:
 - {name: org.jwcarman.varve.Usage, hash: 4068621485, hierarchicalHash: f2823cad}
 - {name: org.jwcarman.varve.VendorProperties, hash: 13959815, hierarchicalHash: d50287}
 - {name: org.jwcarman.varve.VendorProperty, hash: 297605356, hierarchicalHash: 11bd18ec}
-- {name: org.jwcarman.varve.openai.ChatRequests, hash: 1892185965, hierarchicalHash: 70c8776d}
+- {name: org.jwcarman.varve.openai.ChatRequests, hash: 1357548602, hierarchicalHash: 50ea8c3a}
 - {name: org.jwcarman.varve.openai.ChatResults, hash: 3636706008, hierarchicalHash: d8c3bad8}
 - {name: org.jwcarman.varve.openai.FakeOpenAi, hash: 2300262020, hierarchicalHash: 891b3684}
 - {name: org.jwcarman.varve.openai.FakeOpenAi$Reply, hash: 752119255, hierarchicalHash: b5efa45b}
-- {name: org.jwcarman.varve.openai.LiveTest, hash: 1306064433, hierarchicalHash: 4dd8f631}
+- {name: org.jwcarman.varve.openai.LiveTest, hash: 1090256515, hierarchicalHash: 40fbfe83}
 - {name: org.jwcarman.varve.openai.OpenAiChatProvider, hash: 1843308188, hierarchicalHash: 6ddea69c}
 - {name: org.jwcarman.varve.openai.OpenAiChatProvider$Heard, hash: 2447807164, hierarchicalHash: ffc53958}
 - {name: org.jwcarman.varve.openai.OpenAiChatProviderConfig, hash: 3412163618, hierarchicalHash: 1b6300c13}
-- {name: org.jwcarman.varve.openai.OpenAiChatProviderTest, hash: 3220425522, hierarchicalHash: bff3cb32}
+- {name: org.jwcarman.varve.openai.OpenAiChatProviderTest, hash: 2181878660, hierarchicalHash: 820cd384}
 - {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$A_careless_server, hash: 2834176343,
-  hierarchicalHash: 168e1e489}
+  hierarchicalHash: 12afaecdb}
 - {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$Content, hash: 3784363008,
-  hierarchicalHash: 1a1849732}
+  hierarchicalHash: 1639d9f84}
 - {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$Listening, hash: 3676689851,
-  hierarchicalHash: 19b19a0ed}
-- {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$Page, hash: 1345412868, hierarchicalHash: 110252a36}
+  hierarchicalHash: 15d32a93f}
+- {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$Page, hash: 1345412868, hierarchicalHash: d23e3288}
 - {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$The_context, hash: 457399612,
-  hierarchicalHash: db37286e}
-- {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$What_it_may_do, hash: 2625415366,
-  hierarchicalHash: 15c7073f8}
+  hierarchicalHash: 9d5030c0}
+- {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$What_it_may_do, hash: 4179012847,
+  hierarchicalHash: 17b238073}
 - {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$What_went_wrong, hash: 1513784493,
-  hierarchicalHash: 11a2e4fdf}
+  hierarchicalHash: dc475831}
 - {name: org.jwcarman.varve.openai.OpenAiFailures, hash: 914439260, hierarchicalHash: 36813c5c}
 - {name: org.jwcarman.varve.openai.OpenAiMedia, hash: 2853673929, hierarchicalHash: aa179bc9}
 - {name: org.jwcarman.varve.openai.OpenAiProperties, hash: 414120747, hierarchicalHash: 18aefb2b}
@@ -73,9 +73,9 @@ classPath:
   hierarchicalHash: 1281ac70b}
 - {name: org.jwcarman.varve.openai.OpenAiResponsesProviderConfig, hash: 3208348302,
   hierarchicalHash: 1aa0a127f}
-- {name: org.jwcarman.varve.openai.OpenAiResponsesProviderTest, hash: 1560779662, hierarchicalHash: 5d079b8e}
+- {name: org.jwcarman.varve.openai.OpenAiResponsesProviderTest, hash: 535864288, hierarchicalHash: 1ff0a3e0}
 - {name: org.jwcarman.varve.openai.OpenAiResponsesProviderTest$Page, hash: 273770636,
-  hierarchicalHash: 6d59041a}
+  hierarchicalHash: 30420c6c}
 - {name: org.jwcarman.varve.openai.OpenAiSchemas, hash: 3483861262, hierarchicalHash: cfa7810e}
 - {name: org.jwcarman.varve.openai.OpenAiSchemas$1, hash: 4286951303, hierarchicalHash: 20397b5d6}
 - {name: org.jwcarman.varve.openai.OpenAiSchemas$Projected, hash: 655506001, hierarchicalHash: f6b9bb5f}
@@ -83,7 +83,7 @@ classPath:
 - {name: org.jwcarman.varve.openai.OpenAiSettings, hash: 308263377, hierarchicalHash: 125fb9d1}
 - {name: org.jwcarman.varve.openai.ResponsesReasoning, hash: 532122517, hierarchicalHash: 1fb78b95}
 - {name: org.jwcarman.varve.openai.ResponsesReasoning$Kept, hash: 1697182968, hierarchicalHash: 84e0808d}
-- {name: org.jwcarman.varve.openai.ResponsesRequests, hash: 711135661, hierarchicalHash: 2a6311ad}
+- {name: org.jwcarman.varve.openai.ResponsesRequests, hash: 3684050554, hierarchicalHash: db96267a}
 - {name: org.jwcarman.varve.openai.ResponsesResults, hash: 1365881688, hierarchicalHash: 5169b358}
 - {name: org.jwcarman.varve.openai.UsageTest, hash: 3372081459, hierarchicalHash: c8fde133}
 files:
@@ -260,7 +260,7 @@ files:
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
     - line: 99
       method: offered
-      methodDesc: (Lorg/jwcarman/varve/Tool;Z)Lcom/openai/models/FunctionDefinition;
+      methodDesc: (Lorg/jwcarman/varve/ToolDescriptor;Z)Lcom/openai/models/FunctionDefinition;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [14]
       status: KILLED
@@ -269,7 +269,7 @@ files:
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 99
       method: offered
-      methodDesc: (Lorg/jwcarman/varve/Tool;Z)Lcom/openai/models/FunctionDefinition;
+      methodDesc: (Lorg/jwcarman/varve/ToolDescriptor;Z)Lcom/openai/models/FunctionDefinition;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [14]
       status: KILLED
@@ -278,7 +278,7 @@ files:
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 101
       method: offered
-      methodDesc: (Lorg/jwcarman/varve/Tool;Z)Lcom/openai/models/FunctionDefinition;
+      methodDesc: (Lorg/jwcarman/varve/ToolDescriptor;Z)Lcom/openai/models/FunctionDefinition;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [32]
       status: KILLED
@@ -287,7 +287,7 @@ files:
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 103
       method: offered
-      methodDesc: (Lorg/jwcarman/varve/Tool;Z)Lcom/openai/models/FunctionDefinition;
+      methodDesc: (Lorg/jwcarman/varve/ToolDescriptor;Z)Lcom/openai/models/FunctionDefinition;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [43]
       status: KILLED
@@ -3916,7 +3916,7 @@ files:
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 107
       method: offered
-      methodDesc: (Lorg/jwcarman/varve/Tool;)Lcom/openai/models/responses/FunctionTool;
+      methodDesc: (Lorg/jwcarman/varve/ToolDescriptor;)Lcom/openai/models/responses/FunctionTool;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [40]
       status: KILLED
