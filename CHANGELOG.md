@@ -11,7 +11,8 @@ All notable changes to Varve are documented here. The format follows
 - **`varve-core`**: `InferenceProvider`, a context in seven strata, and results that say whether the
   model answered, wants tools, ran out of room, refused or failed.
 - **`varve-tool`**: `Tool`, something the model may ask for that can be called, `ToolSource`,
-  tools that belong together, and `Toolbox`, which finds the one a call names.
+  tools that belong together, of which `only` and `filtered` keep some, and `Toolbox`, which finds the one a
+  call names.
 - **`varve-tool-annotation`**: `AnnotatedTools`, which makes tools of the methods that are a `@ToolMethod`.
 - **`varve-tool-mcp`**: `McpToolSource`, the tools of an MCP server, by way of the MCP Java SDK's client.
 - **`varve-openai`**: Chat Completions and Responses.

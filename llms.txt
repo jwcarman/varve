@@ -28,6 +28,8 @@ the repository `https://central.sonatype.com/repository/maven-snapshots/`. Until
   `AnnotatedTools.of(object, config -> config.resolver(resolver))`.
 - For an MCP server, add `varve-tool-mcp`, build an `McpSyncClient` with the MCP Java SDK, and pass
   `McpToolSource.of(client)` to `Toolbox.of`. The application sets the client's timeouts and closes it.
+- To offer only some of a source's tools, `source.only("search", "read")`, which throws if one is missing, or
+  `source.filtered(tool -> tool.name().startsWith("get_"))`.
 - A tool that cannot do what was asked returns `ToolResult.failed(call, reason)`. It throws only when something broke, and
   a `Toolbox` does not catch that.
 - The strata of an `InferenceContext`, in order: `instructions`, `tools`, `summaries`, `history`, `state`, `memory`,
