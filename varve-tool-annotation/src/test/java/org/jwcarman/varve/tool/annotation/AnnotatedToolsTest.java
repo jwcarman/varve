@@ -31,6 +31,7 @@ import java.lang.classfile.ClassTransform;
 import java.lang.classfile.attribute.MethodParametersAttribute;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -52,6 +53,8 @@ import org.jwcarman.methodical.ParameterInfo;
 import org.jwcarman.methodical.ParameterResolutionException;
 import org.jwcarman.methodical.ParameterResolver;
 import org.jwcarman.methodical.jackson3.Jackson3ParameterResolver;
+import org.jwcarman.methodical.schema.validation.SchemaViolation;
+import org.jwcarman.methodical.schema.validation.SchemaViolationException;
 import org.jwcarman.specular.TypeRef;
 import org.jwcarman.varve.Block.Media;
 import org.jwcarman.varve.Block.Text;
@@ -577,8 +580,30 @@ class AnnotatedToolsTest {
     @Test
     void are_explained_to_the_model() {
       assertThat(reason(result(shop, "sell", "{\"item\":\"hat\",\"count\":\"many\"}")))
-          .startsWith("The argument count cannot be used: Cannot deserialize value")
-          .contains("many");
+          .isEqualTo("The arguments do not fit:\n/count: string found, integer expected");
+    }
+
+    static class Timer {
+
+      @ToolMethod("Waits.")
+      String wait(
+          @Schema(description = "How many.") int count,
+          @Schema(description = "Until when.") LocalDateTime time) {
+        return count + "x" + time;
+      }
+    }
+
+    @ParameterizedTest
+    @CsvSource(
+        quoteCharacter = '`',
+        value = {
+          "99999999999, 2027-01-01T10:00:00, The argument count cannot be used: Numeric value",
+          "1, soon, The argument time cannot be used: Cannot deserialize value",
+          "1, ``, The argument time cannot be used: it is empty"
+        })
+    void may_fit_the_schema_and_still_be_no_use(String count, String time, String reason) {
+      var arguments = "{\"count\":%s,\"time\":\"%s\"}".formatted(count, time);
+      assertThat(reason(result(new Timer(), "wait", arguments))).startsWith(reason);
     }
 
     @Test
@@ -595,8 +620,8 @@ class AnnotatedToolsTest {
       var parameter = Shop.class.getDeclaredMethods()[0].getParameters()[0];
       var info = ParameterInfo.of(parameter, 0, TypeRef.of(String.class));
       var binding = new ArgumentResolver(silent).bind(info).orElseThrow();
-      var asked = new Asked(call("sell", "{}"), MAPPER.createObjectNode());
-      assertThatThrownBy(() -> binding.resolve(asked))
+      var arguments = MAPPER.createObjectNode();
+      assertThatThrownBy(() -> binding.resolve(arguments))
           .isInstanceOf(BadArgumentException.class)
           .hasMessage("The argument " + parameter.getName() + " cannot be used: no reason");
     }
@@ -625,6 +650,115 @@ class AnnotatedToolsTest {
           .contains(argument)
           .doesNotContain("Source:", "reference chain");
       assertThat(shop.sales).isZero();
+    }
+  }
+
+  @Nested
+  class Limits_in_the_schema {
+
+    record Guest(@Schema(description = "Who.", minLength = 2) String name) {}
+
+    static class Hotel {
+
+      private int bookings;
+
+      @ToolMethod("Books a room.")
+      String book(
+          @Schema(description = "How many nights.", minimum = "1", maximum = "30") int nights,
+          @Schema(description = "Which room.", pattern = "[A-Z][0-9]+") String room,
+          @Schema(description = "From when, if known.") Optional<LocalDate> from,
+          @Schema(description = "Who comes.") List<Guest> guests) {
+        bookings++;
+        return nights + room + from + guests.size();
+      }
+    }
+
+    private final Hotel hotel = new Hotel();
+
+    private ToolResult book(String nights, String room, String from, String guests) {
+      return result(
+          hotel,
+          "book",
+          "{\"nights\":%s,\"room\":\"%s\",\"from\":%s,\"guests\":%s}"
+              .formatted(nights, room, from, guests));
+    }
+
+    @Test
+    void let_through_what_fits() {
+      assertThat(book("1", "B12", "\"2027-01-01\"", "[{\"name\":\"Al\"}]"))
+          .isEqualTo(said("1B12Optional[2027-01-01]1"));
+      assertThat(book("30", "C1", "null", "[]")).isEqualTo(said("30C1Optional.empty0"));
+    }
+
+    @ParameterizedTest
+    @CsvSource(
+        quoteCharacter = '`',
+        value = {
+          "/nights, 0, A1, null, []",
+          "/nights, 31, A1, null, []",
+          "/nights, 1.5, A1, null, []",
+          "/nights, `\"2\"`, A1, null, []",
+          "/room, 1, a1, null, []",
+          "/from, 1, A1, `\"tomorrow\"`, []",
+          "/guests/1/name, 1, A1, null, `[{\"name\":\"Al\"},{\"name\":\"B\"}]`"
+        })
+    void keep_out_what_does_not(
+        String where, String nights, String room, String from, String guests) {
+      assertThat(reason(book(nights, room, from, guests)))
+          .startsWith("The arguments do not fit:\n" + where + ": ");
+      assertThat(hotel.bookings).isZero();
+    }
+
+    @Test
+    void are_all_reported_at_once() {
+      assertThat(reason(book("0", "a1", "null", "[]")).lines())
+          .hasSize(3)
+          .anyMatch(line -> line.startsWith("/nights: "))
+          .anyMatch(line -> line.startsWith("/room: "));
+    }
+
+    @Test
+    void are_not_reported_without_end() {
+      var guests = "[" + "{\"name\":\"B\"},".repeat(99) + "{\"name\":\"B\"}]";
+      assertThat(reason(book("1", "A1", "null", guests)).lines()).hasSize(21);
+    }
+
+    static class Broken {
+
+      @ToolMethod("Goes.")
+      void go(@Schema(description = "Where.", pattern = "[") String where) {}
+    }
+
+    @Test
+    void have_to_make_sense() {
+      var broken = new Broken();
+      assertThatThrownBy(() -> AnnotatedTools.of(broken))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessageContaining("Broken.go");
+    }
+
+    static final class Agency {
+
+      private final SchemaViolationException thrown;
+
+      Agency(SchemaViolationException thrown) {
+        this.thrown = thrown;
+      }
+
+      @ToolMethod("Asks the hotel.")
+      String ask() {
+        throw thrown;
+      }
+    }
+
+    @Test
+    void of_something_that_the_method_calls_are_not_the_models_business() {
+      var elsewhere =
+          new SchemaViolationException(
+              Hotel.class.getDeclaredMethods()[0], List.of(new SchemaViolation("/x", "wrong")));
+      var tools = Toolbox.of(AnnotatedTools.of(new Agency(elsewhere)));
+      var call = call("ask", "{}");
+      assertThatThrownBy(() -> tools.call(call)).isSameAs(elsewhere);
     }
   }
 

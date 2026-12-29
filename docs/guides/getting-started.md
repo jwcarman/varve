@@ -145,8 +145,8 @@ may be left out by the model only if it is an `Optional` or a `@Nullable`. Compi
 the parameters keep their names.
 
 Text goes back as it is, pictures and documents too, and anything else as JSON. When an argument is missing or
-does not fit, the model is told so and the method is not called. Other limits in the schema, such as a
-`minimum`, are for the model to read, and nothing checks them.
+does not fit the schema, the model is told what is wrong and the method is not called. That goes for the limits
+you set too, such as `@Schema(description = "How many nights.", minimum = "1")`.
 
 A method that takes the `ToolCall` can return `ToolResult.failed(call, reason)` when it cannot do something.
 What it throws is thrown.

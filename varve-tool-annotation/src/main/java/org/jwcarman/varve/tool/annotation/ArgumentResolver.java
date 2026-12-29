@@ -27,22 +27,22 @@ import tools.jackson.databind.JsonNode;
  * Takes a parameter from what the model filled in. That it cannot is the model's mistake, unlike
  * anything else that may go wrong before the method is called.
  */
-record ArgumentResolver(Jackson3ParameterResolver json) implements ParameterResolver<Asked> {
+record ArgumentResolver(Jackson3ParameterResolver json) implements ParameterResolver<JsonNode> {
 
   @Override
-  public Optional<Binding<Asked>> bind(ParameterInfo info) {
-    return json.bind(info).map(binding -> asked -> resolve(info.name(), binding, asked));
+  public Optional<Binding<JsonNode>> bind(ParameterInfo info) {
+    return json.bind(info).map(binding -> arguments -> resolve(info.name(), binding, arguments));
   }
 
-  private static Object resolve(String name, Binding<JsonNode> binding, Asked asked) {
+  private static Object resolve(String name, Binding<JsonNode> binding, JsonNode arguments) {
     Object value;
     try {
-      value = binding.resolve(asked.arguments());
+      value = binding.resolve(arguments);
     } catch (ParameterResolutionException e) {
       throw new BadArgumentException("The argument " + name + " cannot be used: " + reason(e), e);
     }
     // Jackson makes nothing of an empty text where it wants a number.
-    if (value == null && asked.arguments().hasNonNull(name)) {
+    if (value == null && arguments.hasNonNull(name)) {
       throw new BadArgumentException("The argument " + name + " cannot be used: it is empty", null);
     }
     return value;

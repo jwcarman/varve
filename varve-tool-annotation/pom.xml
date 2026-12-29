@@ -65,6 +65,11 @@
             <version>${methodical.version}</version>
         </dependency>
         <dependency>
+            <groupId>org.jwcarman.methodical</groupId>
+            <artifactId>methodical-schema-validation</artifactId>
+            <version>${methodical.version}</version>
+        </dependency>
+        <dependency>
             <groupId>tools.jackson.core</groupId>
             <artifactId>jackson-core</artifactId>
             <version>${jackson.version}</version>

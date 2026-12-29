@@ -18,7 +18,9 @@ package org.jwcarman.varve.tool.annotation;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 import org.jwcarman.methodical.MethodInvoker;
+import org.jwcarman.methodical.schema.validation.SchemaViolationException;
 import org.jwcarman.varve.Block.ToolCall;
 import org.jwcarman.varve.Block.ToolResultContent;
 import org.jwcarman.varve.ToolDescriptor;
@@ -40,6 +42,9 @@ record MethodTool(
     ObjectMapper mapper)
     implements Tool {
 
+  /** Enough to go on. A long list can have thousands. */
+  private static final int MOST_VIOLATIONS = 20;
+
   @Override
   public ToolResult call(ToolCall call) {
     var arguments = read(call);
@@ -54,7 +59,20 @@ record MethodTool(
       return result(call, invoker.invoke(new Asked(call, arguments)));
     } catch (BadArgumentException e) {
       return ToolResult.failed(call, e.getMessage());
+    } catch (SchemaViolationException e) {
+      if (!e.method().equals(invoker.method())) {
+        // Of something that the method called, which the model knows nothing about.
+        throw e;
+      }
+      return ToolResult.failed(call, reason(e));
     }
+  }
+
+  private static String reason(SchemaViolationException e) {
+    return e.violations().stream()
+        .limit(MOST_VIOLATIONS)
+        .map(violation -> violation.pointer() + ": " + violation.message())
+        .collect(Collectors.joining("\n", "The arguments do not fit:\n", ""));
   }
 
   private JsonNode read(ToolCall call) {

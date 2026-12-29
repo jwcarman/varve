@@ -20,18 +20,23 @@ import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletionStage;
 import java.util.concurrent.Future;
+import org.jwcarman.methodical.BoundMethod;
 import org.jwcarman.methodical.BoundParameter;
+import org.jwcarman.methodical.MethodInterceptor;
 import org.jwcarman.methodical.MethodInvoker;
 import org.jwcarman.methodical.ParameterInfo;
 import org.jwcarman.methodical.ParameterResolver;
+import org.jwcarman.methodical.ParameterResolver.Adapted;
 import org.jwcarman.methodical.ParameterResolver.Binding;
 import org.jwcarman.methodical.jackson3.Jackson3ParameterResolver;
 import org.jwcarman.methodical.schema.MethodSchemas;
 import org.jwcarman.methodical.schema.OpenApiAnnotations;
+import org.jwcarman.methodical.schema.validation.SchemaValidation;
 import org.jwcarman.varve.Block.ToolCall;
 import org.jwcarman.varve.Schema;
 import org.jwcarman.varve.ToolDescriptor;
 import org.jwcarman.varve.tool.Tool;
+import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
 /** Makes tools of the methods of one object. */
@@ -40,16 +45,18 @@ final class MethodTools {
   private final Object target;
   private final List<ParameterResolver<? super ToolCall>> resolvers;
   private final ObjectMapper mapper;
-  private final ParameterResolver<Asked> json;
+  private final Adapted<Asked, JsonNode> json;
   private final MethodSchemas schemas;
+  private final SchemaValidation<Asked> validation;
 
   MethodTools(
       Object target, List<ParameterResolver<? super ToolCall>> resolvers, ObjectMapper mapper) {
     this.target = target;
     this.resolvers = resolvers;
     this.mapper = mapper;
-    this.json = new ArgumentResolver(new Jackson3ParameterResolver(mapper));
+    this.json = new ArgumentResolver(new Jackson3ParameterResolver(mapper)).from(Asked::arguments);
     this.schemas = MethodSchemas.builder(mapper).annotations(new OpenApiAnnotations()).build();
+    this.validation = SchemaValidation.of(schemas, json);
   }
 
   Tool tool(Method method) {
@@ -88,12 +95,21 @@ final class MethodTools {
 
   private MethodInvoker<Asked> invoker(Method method) {
     var builder = MethodInvoker.builder(method, target, Asked.class);
-    resolvers.forEach(resolver -> builder.resolver(suppliedBy(resolver)));
-    return builder.resolver(MethodTools::call).resolver(json).requireValues().build();
+    resolvers.forEach(resolver -> builder.resolver(resolver.from(Asked::call)));
+    return builder
+        .resolver(MethodTools::call)
+        .resolver(json)
+        .requireValues()
+        .interceptorFactory(this::validating)
+        .build();
   }
 
-  private static ParameterResolver<Asked> suppliedBy(ParameterResolver<? super ToolCall> resolver) {
-    return info -> resolver.bind(info).map(binding -> asked -> binding.resolve(asked.call()));
+  private MethodInterceptor<? super Asked> validating(BoundMethod bound) {
+    try {
+      return validation.create(bound);
+    } catch (IllegalStateException e) {
+      throw new IllegalArgumentException(e.getMessage(), e);
+    }
   }
 
   private static Optional<Binding<Asked>> call(ParameterInfo info) {
