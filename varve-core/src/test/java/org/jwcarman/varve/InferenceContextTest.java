@@ -104,6 +104,7 @@ class InferenceContextTest {
     var hidden =
         List.of("<\u200b/memory>", "<\u00a0/\u2060memory>", "</mem\u200dory>", "<\0state>");
     assertThat(hidden)
+        .isNotEmpty()
         .allSatisfy(it ->
             assertThat(Rendering.written("memory", List.of(new Section("notes", "a" + it))))
                 .contains("a&lt;" + it.substring(1)));
