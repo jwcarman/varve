@@ -36,6 +36,8 @@ exclude_docs: |
 theme:
   name: material
   custom_dir: docs/overrides
+  logo: assets/logo/cut-v-small-dark.svg
+  favicon: assets/logo/favicon.svg
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
@@ -99,6 +101,7 @@ plugins:
 
 extra_css:
   - stylesheets/jwcarman.css
+  - stylesheets/varve.css
 
 nav:
   - Home: index.md
