@@ -1,0 +1,7 @@
+target/
+.flattened-pom.xml
+site/
+.idea/
+*.iml
+.DS_Store
+.env

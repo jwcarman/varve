@@ -1,0 +1,57 @@
+{
+  "properties": [
+    {
+      "name": "varve.providers",
+      "type": "java.util.Map<java.lang.String,org.jwcarman.varve.spring.boot.ProviderSettings>",
+      "description": "Providers by id. A preset needs only its key, or enabled=true; any other id needs a wire, and for most wires a base-url and an api-key."
+    }
+  ],
+  "hints": [
+    {
+      "name": "varve.providers.keys",
+      "values": [
+        {
+          "value": "openai"
+        },
+        {
+          "value": "anthropic"
+        },
+        {
+          "value": "gemini"
+        },
+        {
+          "value": "bedrock"
+        },
+        {
+          "value": "xai"
+        },
+        {
+          "value": "openrouter"
+        },
+        {
+          "value": "nvidia"
+        },
+        {
+          "value": "groq"
+        },
+        {
+          "value": "mistral"
+        },
+        {
+          "value": "cerebras"
+        },
+        {
+          "value": "lmstudio"
+        },
+        {
+          "value": "ollama"
+        }
+      ],
+      "providers": [
+        {
+          "name": "any"
+        }
+      ]
+    }
+  ]
+}

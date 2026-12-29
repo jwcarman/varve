@@ -1,0 +1,49 @@
+# Varve
+
+> Varve is one Java API for calling large language models: `provider.infer(context, options)` sends an `InferenceContext` to OpenAI, Anthropic, Gemini or Amazon Bedrock and returns a sealed `InferenceResult`.
+
+Maven coordinates: `org.jwcarman.varve`. Add the module of the vendor (`varve-openai`, `varve-anthropic`,
+`varve-gemini`, `varve-bedrock`), which brings `varve-core`. A Spring Boot application also adds
+`varve-spring-boot-starter`. `varve-bom` aligns the versions. Requires Java 25. Varve has not been released yet;
+its version is `0.1.0-SNAPSHOT`. Until 1.0, a new minor version may change the API. The rules an agent needs:
+
+- Make a provider with a customizer: `AnthropicProvider.of(config -> config.apiKey(key))`. The others are
+  `OpenAiChatProvider`, `OpenAiResponsesProvider`, `GeminiProvider` and `BedrockProvider`. Share it, and close it at
+  the end.
+- `InferenceResult` is `Answer`, `ToolCalls`, `Truncated`, `Refusal` or `Failure`. A vendor's error is a `Failure`,
+  not an exception. A setting with a value that is not allowed is an `IllegalArgumentException`; find out early with
+  `provider.validate(options)`.
+- Varve makes one call and never retries. `Failure.kind()` is `PERMANENT`, `TRANSIENT` or `UNKNOWN`. An `UNKNOWN` one
+  may have been answered and charged for.
+- Varve never runs a tool. For `ToolCalls wanted`, run each of `wanted.calls()`, make one `ToolResult.of(call, text)` or
+  `ToolResult.failed(call, reason)` for each, and go on with `context.with(wanted.with(results))`. A missing result is
+  an `IllegalArgumentException`.
+- The strata of an `InferenceContext`, in order: `instructions`, `tools`, `summaries`, `history`, `state`, `memory`,
+  `activeTurn`. During a turn, leave everything before `activeTurn` as it was.
+- What changes between calls, such as the time, goes in `context.withAmbient(sections)`.
+- A `Section`'s kind is lowercase words joined by hyphens.
+- `ToolChoice.ANSWER` keeps showing the tools but asks for an answer. `ToolChoice.REQUIRED` is rejected by newer Claude
+  models.
+- `withAnswer(schema)` makes `answer.text()` JSON. Check it: not every server enforces the shape.
+- `Schema` and a tool call's `arguments` are JSON as text. Varve has no JSON type in its API.
+- Keep `Block.VendorData` where it was. Only its own vendor reads it, and the others leave it out.
+- Vendor settings are properties, such as `AnthropicProperties.EFFORT` or `"anthropic.effort"`. An unknown name is
+  logged as a warning and never sent.
+- Spring Boot: a preset such as `anthropic` is an `InferenceProvider` bean of that name once `anthropic.api-key` is set.
+  Others are under `varve.providers.<id>`.
+
+## Setup
+
+- [Getting Started](https://jwcarman.org/varve/guides/getting-started/index.md): asking, reading the result, tools, answers in a shape, streaming
+- [Vendors](https://jwcarman.org/varve/guides/vendors/index.md): each vendor's provider and its properties
+- [Spring Boot](https://jwcarman.org/varve/guides/spring-boot/index.md): the starter, its presets, and providers of your own
+
+## Using it
+
+- [The Context](https://jwcarman.org/varve/guides/context/index.md): the seven strata, and keeping a turn stable
+- [Results and Failures](https://jwcarman.org/varve/guides/results/index.md): what each result means, and which failures to try again
+
+## Optional
+
+- [API documentation](https://jwcarman.org/varve/api/latest/): the Javadoc of every module
+- [Every page in one file](https://jwcarman.org/varve/llms-full.txt)

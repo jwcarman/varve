@@ -1,0 +1,111 @@
+#
+# Copyright © 2026 James Carman
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+site_name: varve
+site_description: One way to call a large language model from Java, whoever serves it.
+site_url: https://jwcarman.org/varve/
+repo_url: https://github.com/jwcarman/varve
+repo_name: jwcarman/varve
+edit_uri: edit/main/docs/
+
+docs_dir: docs
+
+validation:
+  anchors: warn
+  links:
+    absolute_links: warn
+
+exclude_docs: |
+  /superpowers/
+  /requirements.*
+  overrides/
+
+theme:
+  name: material
+  custom_dir: docs/overrides
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  font:
+    text: Source Sans 3
+    code: JetBrains Mono
+  features:
+    - navigation.tabs
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+
+# Declaring plugins replaces MkDocs' default list, so search is named here too.
+plugins:
+  - search
+  # https://llmstxt.org: an index of the docs for coding agents at /llms.txt, every page in
+  # one file at /llms-full.txt, and a Markdown copy of each page beside its HTML.
+  - llmstxt:
+      full_output: llms-full.txt
+      markdown_description: |
+        Varve is a Java 25 library that calls large language models through one API: OpenAI,
+        Anthropic, Gemini, Amazon Bedrock, and servers that speak OpenAI's Chat Completions. A
+        context has seven strata, ordered for prompt caching, and a call returns a sealed
+        InferenceResult. Varve makes one call each time it is asked, and never runs tools or tries
+        again. Maven coordinates: `org.jwcarman.varve`. Until 1.0, a new minor version may change
+        the API.
+      sections:
+        Start here:
+          - index.md: what Varve is and its modules
+          - guides/getting-started.md: asking, reading the result, tools, answers in a shape, streaming
+          - guides/context.md: the seven strata, what goes in each, and keeping a turn stable
+          - guides/results.md: what each result means and which failures to try again
+        Setting it up:
+          - guides/vendors.md: each vendor's provider, its properties and what is particular to it
+          - guides/spring-boot.md: the starter, its presets, and providers of your own
+
+extra_css:
+  - stylesheets/jwcarman.css
+
+nav:
+  - Home: index.md
+  - Guides:
+      - Getting Started: guides/getting-started.md
+      - The Context: guides/context.md
+      - Results and Failures: guides/results.md
+      - Vendors: guides/vendors.md
+      - Spring Boot: guides/spring-boot.md
+  - API: https://jwcarman.org/varve/api/latest/

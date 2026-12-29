@@ -1,0 +1,60 @@
+---
+description: One way to call a large language model from Java, whoever serves it.
+---
+<div class="jw-hero" markdown>
+
+# varve
+
+<p class="jw-hero__tagline">One way to call a large language model, whoever serves it.</p>
+
+</div>
+
+A varve is one year's layers of sediment at the bottom of a lake: the same layers, in the same
+order, every year. Varve does that with what a model gets to know.
+
+You fill in the layers, called [strata](guides/context.md). Varve puts them in the order that
+prompt caching rewards, in the form each vendor expects, and makes the call.
+
+```java
+var provider = AnthropicProvider.of(config -> config.apiKey(key));
+
+var result =
+    provider.infer(
+        InferenceContext.of("Answer in one sentence.", "Why is the sky blue?"),
+        InferenceOptions.of(model));
+```
+
+!!! warning "Varve is young"
+    It has not been released yet. Until 1.0, a new minor version may change the API. The
+    [changelog](https://github.com/jwcarman/varve/blob/main/CHANGELOG.md) says what has changed.
+
+## What you get
+
+- **One API for OpenAI, Anthropic, Gemini and Bedrock**, and for the many servers that speak OpenAI's
+  Chat Completions, such as LM Studio and Ollama.
+- **A context with a place for everything**: instructions, tools, summaries, history, state, memory
+  and the turn that is under way.
+- **Results as types.** An answer, tool calls, a truncated answer, a refusal or a failure. A vendor's
+  error is returned, not thrown.
+- **Reasoning that survives.** What a vendor needs back between tool calls is kept and returned to that
+  vendor.
+- **Vendor settings with names and types**, checked before a call is made.
+
+## What it leaves to you
+
+Varve makes one call each time it is asked. It does not run tools, try again, keep a conversation or
+trace calls.
+
+## Modules
+
+| Module | What it is for |
+|---|---|
+| `varve-core` | what an application writes against |
+| `varve-openai` | OpenAI's Chat Completions and Responses APIs |
+| `varve-anthropic` | Anthropic's Messages API |
+| `varve-gemini` | Google's Interactions API |
+| `varve-bedrock` | Amazon Bedrock's Converse API |
+| `varve-spring-boot-starter` | providers by name, from an application's configuration |
+| `varve-bom` | one version for all of them |
+
+Start with [Getting Started](guides/getting-started.md).

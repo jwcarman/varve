@@ -1,0 +1,21 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/jwcarman/varve",
+  "projectTitle": "Varve (one way to call a large language model from Java)",
+  "description": "Varve (org.jwcarman.varve) is a Java 25 library that calls OpenAI, Anthropic, Gemini, Amazon Bedrock and servers that speak OpenAI's Chat Completions through one API. A context has seven strata, ordered for prompt caching, and a call returns a sealed result.",
+  "folders": [
+    "docs"
+  ],
+  "excludeFolders": [
+    "docs/stylesheets",
+    "docs/assets",
+    "docs/overrides"
+  ],
+  "rules": [
+    "Switch over the sealed InferenceResult: Answer, ToolCalls, Truncated, Refusal, Failure. A vendor's error is returned as a Failure, never thrown.",
+    "Varve never retries and never runs tools: the application does both. Retry a TRANSIENT failure, not a PERMANENT one, and remember that an UNKNOWN one may have been charged for.",
+    "While a turn is under way, only add to it, with context.with(exchange). Keep every stratum before the active turn unchanged until the turn is over.",
+    "Keep the blocks of a result as they came, VendorData included, and send them back in the exchange or the history.",
+    "Put the time and anything else that changes between calls in the ambient sections of the active turn, not in the instructions."
+  ]
+}

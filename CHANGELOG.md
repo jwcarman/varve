@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to Varve are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Varve uses
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+
+- **`varve-core`**: `InferenceProvider`, a context in seven strata, and results that say whether the
+  model answered, wants tools, ran out of room, refused or failed.
+- **`varve-openai`**: Chat Completions and Responses.
+- **`varve-anthropic`**: Messages.
+- **`varve-gemini`**: Interactions.
+- **`varve-bedrock`**: Converse.
+- **`varve-spring-boot-starter`**: any number of providers, by name, from configuration.
+- **`varve-bom`**: one version for every module.
+
+[Unreleased]: https://github.com/jwcarman/varve/commits/main

@@ -1,0 +1,99 @@
+---
+description: How to set up OpenAI, Anthropic, Gemini and Bedrock, and what is particular to each.
+---
+# Vendors
+
+Each vendor's module has a provider that is made in the same way:
+
+```java
+var provider =
+    OpenAiResponsesProvider.of(config ->
+        config
+            .apiKey(key)
+            .timeout(Duration.ofMinutes(2))
+            .property(OpenAiProperties.REASONING_EFFORT, OpenAiReasoningEffort.LOW));
+```
+
+`fromEnv()` uses what the vendor's client finds in the environment. `client(...)` uses a client you have
+already made, which you also close.
+
+## Properties
+
+What only one vendor has a setting for is a property. Set it on a provider for every call, or on
+`InferenceOptions` for one. The same names work in a configuration file.
+
+A value that is not allowed is an error. A name Varve does not know is logged as a warning and never
+sent. A call's options may hold the properties of several vendors, since each reads only its own.
+
+## OpenAI
+
+`OpenAiChatProvider` speaks Chat Completions, and `OpenAiResponsesProvider` speaks Responses.
+
+Many servers speak Chat Completions. Say where one is, and who is really behind it:
+
+```java
+var provider =
+    OpenAiChatProvider.of(config ->
+        config
+            .apiKey("none")
+            .baseUrl("http://localhost:1234/v1")
+            .vendor("lmstudio")
+            .stateShapes());
+```
+
+`stateShapes()` is for a server whose models stop calling tools when it enforces the shape of an answer.
+The model is told the shape instead.
+
+| Property | Values |
+|---|---|
+| `openai.reasoning.effort` | `NONE`, `MINIMAL`, `LOW`, `MEDIUM`, `HIGH`, `XHIGH`, `MAX` |
+| `openai.reasoning.summary` | `AUTO`, `CONCISE`, `DETAILED`. Only for Responses. |
+| `openai.tools.strict` | `true` or `false`. Only for Chat Completions, since Responses is always strict. |
+| `openai.service_tier` | `AUTO`, `DEFAULT`, `FLEX`, `SCALE`, `PRIORITY`, `FAST`, `ULTRAFAST` |
+
+## Anthropic
+
+`AnthropicProvider` speaks Messages. It marks what can be cached, for five minutes unless told
+otherwise.
+
+Newer Claude models reject `ToolChoice.REQUIRED`, which is a permanent failure.
+
+| Property | Values |
+|---|---|
+| `anthropic.thinking.type` | `ENABLED`, `DISABLED`, `ADAPTIVE`, `BETWEEN_TOOLS` |
+| `anthropic.thinking.budget_tokens` | an integer |
+| `anthropic.effort` | `LOW`, `MEDIUM`, `HIGH`, `XHIGH`, `MAX` |
+| `anthropic.cache_control.ttl` | `FIVE_MINUTES`, `ONE_HOUR`, `DISABLED` |
+| `anthropic.service_tier` | `AUTO`, `STANDARD_ONLY` |
+
+## Gemini
+
+`GeminiProvider` speaks the Interactions API, and asks Google not to store what is sent.
+
+| Property | Values |
+|---|---|
+| `gemini.thinking_level` | `MINIMAL`, `LOW`, `MEDIUM`, `HIGH`, `XHIGH` |
+| `gemini.thinking_summaries` | `AUTO`, `NONE` |
+| `gemini.service_tier` | `FLEX`, `STANDARD`, `PRIORITY` |
+
+## Bedrock
+
+`BedrockProvider` speaks Converse. It needs a region, and either a Bedrock API key or credentials:
+
+```java
+var provider = BedrockProvider.of(config -> config.region("us-east-1").apiKey(key));
+```
+
+Converse cannot forbid tool calls. For `ToolChoice.ANSWER` the model is asked in words, and a call it
+makes anyway is a transient failure.
+
+Caching is off unless you turn it on, because some models reject a request that asks for it.
+
+| Property | Values |
+|---|---|
+| `bedrock.inferenceConfig.temperature` | a number |
+| `bedrock.inferenceConfig.topP` | a number |
+| `bedrock.outputConfig.effort` | `LOW`, `MEDIUM`, `HIGH`, `XHIGH`, `MAX` |
+| `bedrock.thinking.type` | `ADAPTIVE`, `DISABLED`. Only for Claude. |
+| `bedrock.cachePoint.ttl` | `DISABLED`, `FIVE_MINUTES`, `ONE_HOUR` |
+| `bedrock.serviceTier` | `DEFAULT`, `PRIORITY`, `FLEX`, `RESERVED` |

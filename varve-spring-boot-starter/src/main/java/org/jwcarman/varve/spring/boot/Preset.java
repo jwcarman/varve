@@ -1,0 +1,105 @@
+/*
+ * Copyright © 2026 James Carman
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.jwcarman.varve.spring.boot;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+/**
+ * A service that needs no more than a key, or no more than to be turned on if it runs on this
+ * computer or finds out by itself who asks.
+ *
+ * @param keyProperty where its key usually is
+ * @param stateShapes whether its models have to be told the shape of an answer, as its server
+ *     cannot enforce one together with tools
+ */
+record Preset(
+    String id,
+    Wire wire,
+    Optional<String> baseUrl,
+    String vendor,
+    Optional<String> keyProperty,
+    boolean stateShapes,
+    Map<String, String> properties) {
+
+  /** Each hosted one was measured to accept this. */
+  private static final Map<String, String> STRICT_TOOLS = Map.of("openai.tools.strict", "true");
+
+  static final List<Preset> ALL =
+      List.of(
+          new Preset(
+              "openai",
+              Wire.OPENAI_CHAT,
+              Optional.empty(),
+              "openai",
+              Optional.of("openai.api-key"),
+              false,
+              STRICT_TOOLS),
+          new Preset(
+              "anthropic",
+              Wire.ANTHROPIC,
+              Optional.empty(),
+              "anthropic",
+              Optional.of("anthropic.api-key"),
+              false,
+              Map.of()),
+          new Preset(
+              "gemini",
+              Wire.GEMINI,
+              Optional.empty(),
+              "gcp.gemini",
+              Optional.of("gemini.api-key"),
+              false,
+              Map.of()),
+          // Has to be turned on, as credentials for something else may be lying around.
+          new Preset(
+              "bedrock",
+              Wire.BEDROCK,
+              Optional.empty(),
+              "aws.bedrock",
+              Optional.empty(),
+              false,
+              Map.of()),
+          likeOpenAi("xai", "https://api.x.ai/v1", "x_ai"),
+          likeOpenAi("openrouter", "https://openrouter.ai/api/v1", "openrouter"),
+          likeOpenAi("nvidia", "https://integrate.api.nvidia.com/v1", "nvidia"),
+          likeOpenAi("groq", "https://api.groq.com/openai/v1", "groq"),
+          likeOpenAi("mistral", "https://api.mistral.ai/v1", "mistral_ai"),
+          likeOpenAi("cerebras", "https://api.cerebras.ai/v1", "cerebras"),
+          onThisComputer("lmstudio", "http://localhost:1234/v1", true),
+          onThisComputer("ollama", "http://localhost:11434/v1", false));
+
+  private static Preset likeOpenAi(String id, String baseUrl, String vendor) {
+    return new Preset(
+        id,
+        Wire.OPENAI_CHAT,
+        Optional.of(baseUrl),
+        vendor,
+        Optional.of(id + ".api-key"),
+        false,
+        STRICT_TOOLS);
+  }
+
+  private static Preset onThisComputer(String id, String baseUrl, boolean stateShapes) {
+    return new Preset(
+        id, Wire.OPENAI_CHAT, Optional.of(baseUrl), id, Optional.empty(), stateShapes, Map.of());
+  }
+
+  static Optional<Preset> of(String id) {
+    return ALL.stream().filter(it -> it.id().equals(id)).findFirst();
+  }
+}
