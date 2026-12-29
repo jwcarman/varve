@@ -126,8 +126,12 @@ class AnnotatedToolsTest {
 
     static class Office {
 
+      protected int written;
+
       @ToolMethod("Writes.")
-      void write() {}
+      void write() {
+        written++;
+      }
 
       @ToolMethod("Reads.")
       private String read() {
@@ -161,6 +165,13 @@ class AnnotatedToolsTest {
     }
 
     @Test
+    void calls_a_method_that_returns_nothing() {
+      var office = new Office();
+      assertThat(result(office, "write", "{}")).isEqualTo(new ToolResult("1", List.of(), false));
+      assertThat(office.written).isEqualTo(1);
+    }
+
+    @Test
     void calls_whatever_the_method_is() {
       assertThat(result(new Office(), "read", "{}")).isEqualTo(said("read"));
       assertThat(result(new Office(), "nothing", "{}")).isEqualTo(said("nothing"));
@@ -177,7 +188,9 @@ class AnnotatedToolsTest {
 
       @Override
       @ToolMethod("Writes better.")
-      void write() {}
+      void write() {
+        written += 2;
+      }
     }
 
     @Test
@@ -297,10 +310,14 @@ class AnnotatedToolsTest {
     static class Twice {
 
       @ToolMethod("One.")
-      void go() {}
+      String go() {
+        return "";
+      }
 
       @ToolMethod("Another.")
-      void go(@Schema(description = "Where.") String where) {}
+      String go(@Schema(description = "Where.") String where) {
+        return where;
+      }
     }
 
     @Test
@@ -416,10 +433,10 @@ class AnnotatedToolsTest {
 
     @Test
     void may_have_none() {
-      var schema = schema(new NoArguments());
-      assertThat(schema.path("type").asString()).isEqualTo("object");
-      assertThat(schema.path("properties").isEmpty()).isTrue();
-      assertThat(schema.has("required")).isFalse();
+      var none = schema(new NoArguments());
+      assertThat(none.path("type").asString()).isEqualTo("object");
+      assertThat(none.path("properties").isEmpty()).isTrue();
+      assertThat(none.has("required")).isFalse();
     }
 
     static class Snaky {
@@ -455,19 +472,25 @@ class AnnotatedToolsTest {
     static class Undescribed {
 
       @ToolMethod(" ")
-      void go() {}
+      String go() {
+        return "";
+      }
     }
 
     static class UndescribedArgument {
 
       @ToolMethod("Goes.")
-      void go(@Schema(description = "Where.") String where, String when) {}
+      String go(@Schema(description = "Where.") String where, String when) {
+        return where + when;
+      }
     }
 
     static class BlankArgument {
 
       @ToolMethod("Goes.")
-      void go(@Schema(description = " ") String where) {}
+      String go(@Schema(description = " ") String where) {
+        return where;
+      }
     }
 
     static class Promise {
@@ -726,7 +749,9 @@ class AnnotatedToolsTest {
     static class Broken {
 
       @ToolMethod("Goes.")
-      void go(@Schema(description = "Where.", pattern = "[") String where) {}
+      String go(@Schema(description = "Where.", pattern = "[") String where) {
+        return where;
+      }
     }
 
     @Test
