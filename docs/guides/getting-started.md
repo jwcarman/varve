@@ -3,7 +3,17 @@ description: Ask a model a question, read what comes back, and let it call a too
 ---
 # Getting Started
 
-Varve needs Java 25. It has not been released yet, so build it first with `./mvnw install`.
+Varve needs Java 25. It has not been released yet. Every change to `main` is published as a snapshot, which
+Maven finds in this repository:
+
+```xml
+<repository>
+  <id>central-portal-snapshots</id>
+  <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+  <releases><enabled>false</enabled></releases>
+  <snapshots><enabled>true</enabled></snapshots>
+</repository>
+```
 
 Add the module for your vendor. It brings `varve-core` with it.
 
