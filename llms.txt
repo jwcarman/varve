@@ -19,6 +19,8 @@ Java 25. Varve has not been released yet; its version is `0.1.0-SNAPSHOT`. Until
   `Toolbox.of(tools)`. Show the model `context.withTools(toolbox.descriptors())`. For `ToolCalls wanted`, make one result
   for each of `wanted.calls()` with `toolbox.call(call)`, and go on with `context.with(wanted.with(results))`. A missing
   result is an `IllegalArgumentException`.
+- A `ToolSource` is several tools that belong together, and a `Tool` is a source of itself. `Toolbox.of` takes any mix of
+  them, and asks each for its tools once.
 - A tool that cannot do what was asked returns `ToolResult.failed(call, reason)`. It throws only when something broke, and
   a `Toolbox` does not catch that.
 - The strata of an `InferenceContext`, in order: `instructions`, `tools`, `summaries`, `history`, `state`, `memory`,

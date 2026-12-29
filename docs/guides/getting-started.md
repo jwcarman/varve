@@ -109,6 +109,18 @@ up.
 Throw only when something broke, such as a lost connection. A `Toolbox` lets that through, because it may
 be that nobody knows if the thing was done, and the model should not be told that it was not.
 
+Tools that belong together can come from one `ToolSource`, and a `Toolbox` takes any mix of tools and
+sources:
+
+```java
+ToolSource office = () -> List.of(new CalendarTool(), new MailTool());
+
+var tools = Toolbox.of(new WeatherTool(), office);
+```
+
+It asks each source once, when it is made. If a source's tools change, make a new `Toolbox` before the next
+turn, because the tools should stay the same during one.
+
 You can do without `varve-tool`. `withTools` takes any descriptors, and a `ToolResult` can come from
 anywhere.
 

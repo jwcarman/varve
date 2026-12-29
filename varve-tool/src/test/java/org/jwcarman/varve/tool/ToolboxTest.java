@@ -108,11 +108,32 @@ class ToolboxTest {
   }
 
   @Test
-  void is_not_changed_by_what_happens_to_the_list_it_came_from() {
+  void takes_single_tools_and_groups_together() {
+    var erase = new Fake("erase", call -> ToolResult.of(call, "gone"));
+    ToolSource office = () -> List.of(READ, WRITE);
+    var box = Toolbox.of(erase, office);
+    assertThat(box.descriptors())
+        .containsExactly(erase.descriptor(), READ.descriptor(), WRITE.descriptor());
+    var call = new ToolCall("1", "read", "{}");
+    assertThat(box.call(call)).isEqualTo(ToolResult.of(call, "{}"));
+  }
+
+  @Test
+  void has_one_tool_of_each_name_across_groups() {
+    ToolSource office = () -> List.of(READ, WRITE);
+    assertThatThrownBy(() -> Toolbox.of(READ, office))
+        .isInstanceOf(IllegalArgumentException.class)
+        .hasMessageContaining("read");
+  }
+
+  @Test
+  void keeps_the_tools_a_source_had_when_it_was_made() {
     List<Tool> some = new ArrayList<>(List.of(READ));
-    var box = Toolbox.of(some);
+    ToolSource changing = () -> some;
+    var box = Toolbox.of(List.of(changing));
     some.clear();
     var call = new ToolCall("1", "read", "{}");
+    assertThat(box.descriptors()).containsExactly(READ.descriptor());
     assertThat(box.call(call)).isEqualTo(ToolResult.of(call, "{}"));
   }
 }

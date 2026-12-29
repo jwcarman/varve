@@ -33,7 +33,7 @@ public final class Toolbox {
   private final Map<String, Tool> tools = new LinkedHashMap<>();
   private final List<ToolDescriptor> descriptors;
 
-  private Toolbox(List<? extends Tool> tools) {
+  private Toolbox(List<Tool> tools) {
     // Asked for only once, so that what the model is shown is what can be found.
     this.descriptors = tools.stream().map(Tool::descriptor).toList();
     for (int i = 0; i < tools.size(); i++) {
@@ -45,17 +45,19 @@ public final class Toolbox {
   }
 
   /**
-   * @throws IllegalArgumentException if two have the same name
+   * @param sources asked for their tools now, and not again
+   * @throws IllegalArgumentException if two tools have the same name
    */
-  public static Toolbox of(Tool... tools) {
-    return of(List.of(tools));
+  public static Toolbox of(ToolSource... sources) {
+    return of(List.of(sources));
   }
 
   /**
-   * @throws IllegalArgumentException if two have the same name
+   * @param sources asked for their tools now, and not again
+   * @throws IllegalArgumentException if two tools have the same name
    */
-  public static Toolbox of(List<? extends Tool> tools) {
-    return new Toolbox(List.copyOf(tools));
+  public static Toolbox of(List<? extends ToolSource> sources) {
+    return new Toolbox(sources.stream().flatMap(source -> source.tools().stream()).toList());
   }
 
   /** What to show the model, in the order the tools were given. */

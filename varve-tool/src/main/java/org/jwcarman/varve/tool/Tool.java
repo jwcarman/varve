@@ -15,12 +15,13 @@
  */
 package org.jwcarman.varve.tool;
 
+import java.util.List;
 import org.jwcarman.varve.Block.ToolCall;
 import org.jwcarman.varve.ToolDescriptor;
 import org.jwcarman.varve.ToolResult;
 
 /** Something the model may ask for, and that can be done. */
-public interface Tool {
+public interface Tool extends ToolSource {
 
   /** What the model is told about it. */
   ToolDescriptor descriptor();
@@ -36,4 +37,10 @@ public interface Tool {
    * @return the result of this call, and no other
    */
   ToolResult call(ToolCall call);
+
+  /** Only this one. */
+  @Override
+  default List<Tool> tools() {
+    return List.of(this);
+  }
 }
