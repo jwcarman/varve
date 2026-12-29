@@ -24,11 +24,11 @@ import java.util.regex.Pattern;
  */
 public record Section(String kind, String text) {
 
-  private static final Pattern KIND = Pattern.compile("[a-z][a-z0-9-]*");
+  private static final Pattern LOWERCASE_WORDS = Pattern.compile("[a-z][a-z0-9-]*");
 
   public Section {
     // It is written into a tag as it is, so it may not contain anything that would end one.
-    if (!KIND.matcher(kind).matches()) {
+    if (!LOWERCASE_WORDS.matcher(kind).matches()) {
       throw new IllegalArgumentException("not lowercase words joined by hyphens: " + kind);
     }
     Check.required(text, "a section's text");

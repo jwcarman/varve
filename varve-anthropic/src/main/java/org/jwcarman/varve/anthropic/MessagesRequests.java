@@ -97,6 +97,24 @@ record MessagesRequests(AnthropicSettings settings) {
       }
     }
 
+    private static ContentBlockParam marked(ContentBlockParam block, CacheControlEphemeral marker) {
+      if (block.isText()) {
+        return ContentBlockParam.ofText(block.asText().toBuilder().cacheControl(marker).build());
+      }
+      if (block.isImage()) {
+        return ContentBlockParam.ofImage(block.asImage().toBuilder().cacheControl(marker).build());
+      }
+      if (block.isDocument()) {
+        return ContentBlockParam.ofDocument(
+            block.asDocument().toBuilder().cacheControl(marker).build());
+      }
+      if (block.isToolResult()) {
+        return ContentBlockParam.ofToolResult(
+            block.asToolResult().toBuilder().cacheControl(marker).build());
+      }
+      return block;
+    }
+
     MessageParam param() {
       if (blocks.isEmpty()) {
         say("(nothing)");
@@ -365,23 +383,5 @@ record MessagesRequests(AnthropicSettings settings) {
 
   private static ToolResultBlockParam.Content.Block output(String text) {
     return ToolResultBlockParam.Content.Block.ofText(TextBlockParam.builder().text(text).build());
-  }
-
-  private static ContentBlockParam marked(ContentBlockParam block, CacheControlEphemeral marker) {
-    if (block.isText()) {
-      return ContentBlockParam.ofText(block.asText().toBuilder().cacheControl(marker).build());
-    }
-    if (block.isImage()) {
-      return ContentBlockParam.ofImage(block.asImage().toBuilder().cacheControl(marker).build());
-    }
-    if (block.isDocument()) {
-      return ContentBlockParam.ofDocument(
-          block.asDocument().toBuilder().cacheControl(marker).build());
-    }
-    if (block.isToolResult()) {
-      return ContentBlockParam.ofToolResult(
-          block.asToolResult().toBuilder().cacheControl(marker).build());
-    }
-    return block;
   }
 }

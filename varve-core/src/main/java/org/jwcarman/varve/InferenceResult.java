@@ -35,7 +35,7 @@ public sealed interface InferenceResult {
     public Answer {
       content = List.copyOf(content);
       Check.requireText(content);
-      Objects.requireNonNull(usage, "usage");
+      Check.present(usage);
     }
 
     /** Only the answer itself. */
@@ -56,7 +56,7 @@ public sealed interface InferenceResult {
       if (Exchange.calls(content).isEmpty()) {
         throw new IllegalArgumentException("it called nothing");
       }
-      Objects.requireNonNull(usage, "usage");
+      Check.present(usage);
     }
 
     public List<ToolCall> calls() {
@@ -75,7 +75,7 @@ public sealed interface InferenceResult {
     public Truncated {
       content = List.copyOf(content);
       Check.requireText(content);
-      Objects.requireNonNull(usage, "usage");
+      Check.present(usage);
     }
 
     public String text() {
@@ -87,7 +87,7 @@ public sealed interface InferenceResult {
   record Refusal(String reason, Usage usage) implements InferenceResult {
     public Refusal {
       Objects.requireNonNull(reason, "reason");
-      Objects.requireNonNull(usage, "usage");
+      Check.present(usage);
     }
   }
 
@@ -96,7 +96,7 @@ public sealed interface InferenceResult {
     public Failure {
       Objects.requireNonNull(kind, "kind");
       Objects.requireNonNull(reason, "reason");
-      Objects.requireNonNull(usage, "usage");
+      Check.present(usage);
     }
 
     /** What is known, since that decides whether to try again. */

@@ -51,6 +51,7 @@ import org.jwcarman.varve.InferenceContext;
 import org.jwcarman.varve.InferenceOptions;
 import org.jwcarman.varve.Schema;
 import org.jwcarman.varve.Tool;
+import org.jwcarman.varve.ToolChoice;
 import org.jwcarman.varve.ToolResult;
 import org.jwcarman.varve.Turn;
 import org.jwcarman.varve.Turn.Result;
@@ -74,17 +75,12 @@ final class ChatRequests {
             .orElseGet(context::instructions));
     messages(params, context);
     context.tools().forEach(tool -> params.addFunctionTool(offered(tool, settings.strictTools())));
-    switch (options.toolChoice()) {
-      case AUTO -> {
-        // It is what saying nothing means, and some servers would rather hear nothing.
-      }
-      case ANSWER -> {
-        if (!context.tools().isEmpty()) {
-          params.toolChoice(ChatCompletionToolChoiceOption.Auto.NONE);
-        }
-      }
+    // AUTO is what saying nothing means, and some servers would rather hear nothing.
+    if (options.toolChoice() == ToolChoice.REQUIRED) {
       // Sent even if there are no tools, so that OpenAI turns it away instead of nobody noticing.
-      case REQUIRED -> params.toolChoice(ChatCompletionToolChoiceOption.Auto.REQUIRED);
+      params.toolChoice(ChatCompletionToolChoiceOption.Auto.REQUIRED);
+    } else if (options.toolChoice() == ToolChoice.ANSWER && !context.tools().isEmpty()) {
+      params.toolChoice(ChatCompletionToolChoiceOption.Auto.NONE);
     }
     options.answer().filter(_ -> !stateShapes).ifPresent(shape -> enforce(params, shape));
     options.maxOutputTokens().ifPresent(params::maxCompletionTokens);

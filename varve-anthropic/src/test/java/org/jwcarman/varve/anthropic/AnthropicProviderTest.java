@@ -348,8 +348,15 @@ class AnthropicProviderTest {
             .withAmbient(List.of(new Section("clock", "Noon.")));
 
     private static final String KNOWN =
-        "<state kind=\"person\">\nAda.\n</state>\n\n"
-            + "<memory kind=\"notes\">\nTen yesterday.\n</memory>";
+        """
+        <state kind="person">
+        Ada.
+        </state>
+
+        <memory kind="notes">
+        Ten yesterday.
+        </memory>\
+        """;
     private static final String NOON = "<ambient kind=\"clock\">\nNoon.\n</ambient>";
 
     @Test
@@ -803,7 +810,7 @@ class AnthropicProviderTest {
               new FakeAnthropic(_ -> {
                 try {
                   release.await();
-                } catch (InterruptedException e) {
+                } catch (InterruptedException _) {
                   Thread.currentThread().interrupt();
                 }
               });

@@ -35,6 +35,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.OptionalInt;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 import org.junit.jupiter.api.DisplayNameGeneration;
@@ -386,8 +387,15 @@ class GeminiProviderTest {
             .withAmbient(clock("Noon."));
 
     private static final String KNOWN =
-        "<state kind=\"person\">\nAda.\n</state>\n\n"
-            + "<memory kind=\"notes\">\nTen yesterday.\n</memory>";
+        """
+        <state kind="person">
+        Ada.
+        </state>
+
+        <memory kind="notes">
+        Ten yesterday.
+        </memory>\
+        """;
     private static final String NOON = "<ambient kind=\"clock\">\nNoon.\n</ambient>";
 
     private static List<Section> clock(String time) {
@@ -781,21 +789,17 @@ class GeminiProviderTest {
               new FakeGemini(it -> {
                 try {
                   if (trickling) {
-                    for (int i = 0; i < 100; i++) {
-                      if (i == 0) {
-                        stream(it, start(0, text("Te")));
-                      } else {
-                        it.getResponseBody()
-                            .write(
-                                ("data: " + more(0, ".") + "\n\n")
-                                    .getBytes(StandardCharsets.UTF_8));
-                        it.getResponseBody().flush();
-                      }
-                      Thread.sleep(50);
+                    stream(it, start(0, text("Te")));
+                    while (!release.await(50, TimeUnit.MILLISECONDS)) {
+                      it.getResponseBody()
+                          .write(
+                              ("data: " + more(0, ".") + "\n\n").getBytes(StandardCharsets.UTF_8));
+                      it.getResponseBody().flush();
                     }
+                  } else {
+                    release.await();
                   }
-                  release.await();
-                } catch (InterruptedException e) {
+                } catch (InterruptedException _) {
                   Thread.currentThread().interrupt();
                 }
               });

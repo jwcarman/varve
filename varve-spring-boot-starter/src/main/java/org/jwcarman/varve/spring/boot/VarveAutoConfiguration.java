@@ -27,6 +27,8 @@ import org.springframework.core.io.ResourceLoader;
 @AutoConfiguration
 public class VarveAutoConfiguration {
 
+  VarveAutoConfiguration() {}
+
   @Bean
   static ProviderRegistrar varveProviderRegistrar(
       Environment environment, ResourceLoader resources) {

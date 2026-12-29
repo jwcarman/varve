@@ -211,7 +211,9 @@ class InferenceContextTest {
     assertThat(new VendorData("someone", "a secret thought").toString()).doesNotContain("secret");
     var picture = Media.of("image/png", new byte[] {1, 2, 3}).named("chair.png");
     assertThat(picture.toString()).contains("chair.png").doesNotContain(picture.data());
-    assertThatThrownBy(() -> new Media("image/png\"", picture.data(), picture.name()))
+    var data = picture.data();
+    var name = picture.name();
+    assertThatThrownBy(() -> new Media("image/png\"", data, name))
         .isInstanceOf(IllegalArgumentException.class);
   }
 }

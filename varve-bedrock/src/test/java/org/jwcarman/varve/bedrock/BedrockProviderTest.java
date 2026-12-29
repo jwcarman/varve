@@ -454,8 +454,15 @@ class BedrockProviderTest {
         OPTIONS.withProperty(BedrockProperties.CACHE_TTL, BedrockCacheTtl.FIVE_MINUTES);
 
     private static final String KNOWN =
-        "<state kind=\"person\">\nAda.\n</state>\n\n"
-            + "<memory kind=\"notes\">\nTen yesterday.\n</memory>";
+        """
+        <state kind="person">
+        Ada.
+        </state>
+
+        <memory kind="notes">
+        Ten yesterday.
+        </memory>\
+        """;
     private static final String NOON = "<ambient kind=\"clock\">\nNoon.\n</ambient>";
 
     private static List<Section> clock(String time) {
@@ -953,7 +960,7 @@ class BedrockProviderTest {
                   } else {
                     release.await();
                   }
-                } catch (InterruptedException e) {
+                } catch (InterruptedException _) {
                   Thread.currentThread().interrupt();
                 }
               });

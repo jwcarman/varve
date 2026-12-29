@@ -57,6 +57,7 @@ import org.jwcarman.varve.InferenceContext;
 import org.jwcarman.varve.InferenceOptions;
 import org.jwcarman.varve.Schema;
 import org.jwcarman.varve.Tool;
+import org.jwcarman.varve.ToolChoice;
 import org.jwcarman.varve.ToolResult;
 import org.jwcarman.varve.Turn;
 import org.jwcarman.varve.Turn.Result;
@@ -75,16 +76,11 @@ record ResponsesRequests(String vendor, OpenAiSettings settings) {
             // Without this the reasoning would be lost, as nothing is kept.
             .addInclude(ResponseIncludable.REASONING_ENCRYPTED_CONTENT);
     context.tools().forEach(tool -> params.addTool(offered(tool)));
-    switch (options.toolChoice()) {
-      case AUTO -> {
-        // It is what saying nothing means.
-      }
-      case ANSWER -> {
-        if (!context.tools().isEmpty()) {
-          params.toolChoice(ToolChoiceOptions.NONE);
-        }
-      }
-      case REQUIRED -> params.toolChoice(ToolChoiceOptions.REQUIRED);
+    // AUTO is what saying nothing means.
+    if (options.toolChoice() == ToolChoice.REQUIRED) {
+      params.toolChoice(ToolChoiceOptions.REQUIRED);
+    } else if (options.toolChoice() == ToolChoice.ANSWER && !context.tools().isEmpty()) {
+      params.toolChoice(ToolChoiceOptions.NONE);
     }
     options.answer().ifPresent(shape -> params.text(enforced(shape)));
     options.maxOutputTokens().ifPresent(params::maxOutputTokens);
@@ -176,12 +172,12 @@ record ResponsesRequests(String vendor, OpenAiSettings settings) {
       switch (block) {
         case Commentary(String text) -> items.add(message(EasyInputMessage.Role.ASSISTANT, text));
         case ToolCall call -> items.add(called(call));
-        case VendorData data -> {
-          if (active && data.vendor().equals(vendor)) {
+        case VendorData data when active && data.vendor().equals(vendor) ->
             ResponsesReasoning.read(data.payload())
                 .map(ResponseInputItem::ofReasoning)
                 .ifPresent(items::add);
-          }
+        case VendorData _ -> {
+          // Another vendor's, or no longer needed.
         }
       }
     }

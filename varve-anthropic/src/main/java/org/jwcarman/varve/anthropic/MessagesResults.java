@@ -20,6 +20,7 @@ import com.anthropic.models.messages.ContentBlock;
 import com.anthropic.models.messages.Message;
 import com.anthropic.models.messages.RefusalStopDetails;
 import com.anthropic.models.messages.StopReason;
+import com.anthropic.models.messages.TextBlock;
 import com.anthropic.models.messages.ToolUseBlock;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import java.util.ArrayList;
@@ -112,7 +113,7 @@ final class MessagesResults {
 
   /** Anthropic will not have blank ones back. */
   private static Optional<String> words(ContentBlock block) {
-    return block.text().map(it -> it.text()).filter(it -> !it.isBlank());
+    return block.text().map(TextBlock::text).filter(it -> !it.isBlank());
   }
 
   private static Optional<VendorData> thought(ContentBlock block) {

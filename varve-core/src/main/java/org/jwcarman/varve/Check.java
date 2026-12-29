@@ -16,6 +16,7 @@
 package org.jwcarman.varve;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 import org.jwcarman.varve.Block.AnswerContent;
 import org.jwcarman.varve.Block.Text;
@@ -29,6 +30,10 @@ final class Check {
     if (text == null || text.isBlank()) {
       throw new IllegalArgumentException(what + " is needed");
     }
+  }
+
+  static void present(Usage usage) {
+    Objects.requireNonNull(usage, "usage");
   }
 
   static String textOf(List<AnswerContent> content) {
