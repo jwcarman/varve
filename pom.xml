@@ -49,6 +49,7 @@
         <module>varve-core</module>
         <module>varve-tool</module>
         <module>varve-tool-mcp</module>
+        <module>varve-tool-annotation</module>
         <module>varve-openai</module>
         <module>varve-anthropic</module>
         <module>varve-gemini</module>
@@ -64,6 +65,9 @@
         <guava.version>33.8.0-jre</guava.version>
         <jackson.version>3.3.1</jackson.version>
         <mcp.version>2.2.1</mcp.version>
+        <methodical.version>0.15.0-SNAPSHOT</methodical.version>
+        <swagger-annotations.version>3.0.0</swagger-annotations.version>
+        <victools.version>5.0.0</victools.version>
         <openai.version>5.12.1</openai.version>
         <junit.version>6.1.3</junit.version>
         <assertj.version>3.27.7</assertj.version>

@@ -1,0 +1,84 @@
+/*
+ * Copyright © 2026 James Carman
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.jwcarman.varve.tool.annotation;
+
+import java.util.Collection;
+import java.util.List;
+import java.util.Optional;
+import org.jwcarman.methodical.MethodInvoker;
+import org.jwcarman.varve.Block.ToolCall;
+import org.jwcarman.varve.Block.ToolResultContent;
+import org.jwcarman.varve.ToolDescriptor;
+import org.jwcarman.varve.ToolResult;
+import org.jwcarman.varve.tool.Tool;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+
+/**
+ * A method, as a tool.
+ *
+ * @param required the arguments that have to be there
+ */
+record MethodTool(
+    ToolDescriptor descriptor,
+    MethodInvoker<Asked> invoker,
+    List<String> required,
+    ObjectMapper mapper)
+    implements Tool {
+
+  @Override
+  public ToolResult call(ToolCall call) {
+    var arguments = read(call);
+    if (!arguments.isObject()) {
+      return ToolResult.failed(call, "The arguments are not a JSON object.");
+    }
+    var missing = required.stream().filter(name -> !arguments.hasNonNull(name)).toList();
+    if (!missing.isEmpty()) {
+      return ToolResult.failed(call, "Missing: " + String.join(", ", missing) + ".");
+    }
+    try {
+      return result(call, invoker.invoke(new Asked(call, arguments)));
+    } catch (BadArgumentException e) {
+      return ToolResult.failed(call, e.getMessage());
+    }
+  }
+
+  private JsonNode read(ToolCall call) {
+    try {
+      return mapper.readTree(call.arguments());
+    } catch (JacksonException _) {
+      return mapper.missingNode();
+    }
+  }
+
+  private ToolResult result(ToolCall call, Object returned) {
+    return switch (returned) {
+      case null -> ToolResult.of(call, List.of());
+      case Optional<?> optional -> result(call, optional.orElse(null));
+      case ToolResult result -> result;
+      case CharSequence text -> ToolResult.of(call, text.toString());
+      case ToolResultContent content -> ToolResult.of(call, List.of(content));
+      case Collection<?> several when isContent(several) ->
+          ToolResult.of(call, several.stream().map(ToolResultContent.class::cast).toList());
+      default -> ToolResult.of(call, mapper.writeValueAsString(returned));
+    };
+  }
+
+  private static boolean isContent(Collection<?> several) {
+    return !several.isEmpty() && several.stream().allMatch(ToolResultContent.class::isInstance);
+  }
+}
