@@ -23,7 +23,7 @@ classPath:
 - {name: org.jwcarman.varve.InferenceResult$Refusal, hash: 1153614280, hierarchicalHash: 8ba67ce5}
 - {name: org.jwcarman.varve.InferenceResult$ToolCalls, hash: 4141502564, hierarchicalHash: 13dbe0b81}
 - {name: org.jwcarman.varve.InferenceResult$Truncated, hash: 3739325029, hierarchicalHash: 125c54d82}
-- {name: org.jwcarman.varve.Rendering, hash: 3391742150, hierarchicalHash: ca29e0c6}
+- {name: org.jwcarman.varve.Rendering, hash: 424595168, hierarchicalHash: 194ecee0}
 - {name: org.jwcarman.varve.Schema, hash: 3196473737, hierarchicalHash: be865189}
 - {name: org.jwcarman.varve.Section, hash: 2782682442, hierarchicalHash: a5dc5d4a}
 - {name: org.jwcarman.varve.Tool, hash: 328321092, hierarchicalHash: 1391c844}

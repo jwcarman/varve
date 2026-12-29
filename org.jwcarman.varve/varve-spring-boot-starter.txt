@@ -23,7 +23,7 @@ classPath:
 - {name: org.jwcarman.varve.InferenceResult$Refusal, hash: 1153614280, hierarchicalHash: 8ba67ce5}
 - {name: org.jwcarman.varve.InferenceResult$ToolCalls, hash: 4141502564, hierarchicalHash: 13dbe0b81}
 - {name: org.jwcarman.varve.InferenceResult$Truncated, hash: 3739325029, hierarchicalHash: 125c54d82}
-- {name: org.jwcarman.varve.Rendering, hash: 3391742150, hierarchicalHash: ca29e0c6}
+- {name: org.jwcarman.varve.Rendering, hash: 424595168, hierarchicalHash: 194ecee0}
 - {name: org.jwcarman.varve.Schema, hash: 3196473737, hierarchicalHash: be865189}
 - {name: org.jwcarman.varve.Section, hash: 2782682442, hierarchicalHash: a5dc5d4a}
 - {name: org.jwcarman.varve.Tool, hash: 328321092, hierarchicalHash: 1391c844}
@@ -133,11 +133,11 @@ classPath:
 - {name: org.jwcarman.varve.spring.boot.Preset, hash: 2070641774, hierarchicalHash: 7b6b7c6e}
 - {name: org.jwcarman.varve.spring.boot.ProviderCatalogue, hash: 1492888765, hierarchicalHash: 58fbacbd}
 - {name: org.jwcarman.varve.spring.boot.ProviderRegistrar, hash: 56147079, hierarchicalHash: 358bc87}
-- {name: org.jwcarman.varve.spring.boot.ProviderSettings, hash: 3586600038, hierarchicalHash: d5c72c66}
+- {name: org.jwcarman.varve.spring.boot.ProviderSettings, hash: 3071215733, hierarchicalHash: b70f0875}
 - {name: org.jwcarman.varve.spring.boot.ResolvedProvider, hash: 4088389373, hierarchicalHash: f3afdefd}
 - {name: org.jwcarman.varve.spring.boot.VarveAutoConfiguration, hash: 3328061709, hierarchicalHash: c65e310d}
-- {name: org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest, hash: 449894387,
-  hierarchicalHash: 1ad0d7f3}
+- {name: org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest, hash: 2457797534,
+  hierarchicalHash: 927f039e}
 - {name: org.jwcarman.varve.spring.boot.Wire, hash: 919417706, hierarchicalHash: 36cd336a}
 - {name: org.jwcarman.varve.spring.boot.WireProviders, hash: 3280570594, hierarchicalHash: c38988e2}
 - {name: org.jwcarman.varve.spring.boot.WireProviders$1, hash: 81320852, hierarchicalHash: c8626476}
@@ -568,7 +568,7 @@ files:
   classes:
   - name: org.jwcarman.varve.spring.boot.ProviderSettings
     mutants:
-    - line: 46
+    - line: 56
       method: lambda$new$0
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -577,14 +577,14 @@ files:
       killingTest: org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest]/[method:one_of_its_own_must_say_how_to_reach_it()]
       killingTestClass: org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest]
-    - line: 46
+    - line: 56
       method: lambda$new$0
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
       indexes: [13]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest]
-    - line: 47
+    - line: 57
       method: lambda$new$1
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -593,28 +593,28 @@ files:
       killingTest: org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest]/[method:what_was_measured_on_one_wire_is_not_assumed_of_another()]
       killingTestClass: org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest]
-    - line: 47
+    - line: 57
       method: lambda$new$1
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
       indexes: [13]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest]
-    - line: 49
+    - line: 58
       method: lambda$new$2
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [5]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 49
+    - line: 58
       method: lambda$new$2
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
       indexes: [13]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 50
+    - line: 59
       method: lambda$new$3
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -623,59 +623,14 @@ files:
       killingTest: org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest]/[method:every_preset_can_be_built()]
       killingTestClass: org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest]
-    - line: 50
+    - line: 59
       method: lambda$new$3
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
       indexes: [13]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest]
-    - line: 53
-      method: <init>
-      methodDesc: (Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Map;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [56]
-      status: KILLED
-      killingTest: org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest]/[method:off_is_off_even_with_a_key()]
-      killingTestClass: org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest
-      coveringTestClasses: [org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest]
-    - line: 53
-      method: <init>
-      methodDesc: (Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Map;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [56]
-      status: KILLED
-      killingTest: org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest]/[method:neither_a_key_nor_a_value_is_ever_in_the_log(org.springframework.boot.test.system.CapturedOutput)]
-      killingTestClass: org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest
-      coveringTestClasses: [org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest]
-    - line: 57
-      method: orEmpty
-      methodDesc: (Ljava/util/Optional;)Ljava/util/Optional;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [4]
-      status: KILLED
-      killingTest: org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest]/[method:what_was_measured_on_one_wire_is_not_assumed_of_another()]
-      killingTestClass: org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest
-      coveringTestClasses: [org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest]
-    - line: 57
-      method: orEmpty
-      methodDesc: (Ljava/util/Optional;)Ljava/util/Optional;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [4]
-      status: KILLED
-      killingTest: org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest]/[method:off_is_off_even_with_a_key()]
-      killingTestClass: org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest
-      coveringTestClasses: [org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest]
-    - line: 57
-      method: orEmpty
-      methodDesc: (Ljava/util/Optional;)Ljava/util/Optional;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [12]
-      status: KILLED
-      killingTest: org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest]/[method:off_is_off_even_with_a_key()]
-      killingTestClass: org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest
-      coveringTestClasses: [org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest]
-    - line: 61
+    - line: 64
       method: 'off'
       methodDesc: ()Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -684,7 +639,7 @@ files:
       killingTest: org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest]/[method:off_is_off_even_with_a_key()]
       killingTestClass: org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest]
-    - line: 61
+    - line: 64
       method: 'off'
       methodDesc: ()Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -693,14 +648,14 @@ files:
       killingTest: org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest]/[method:what_was_measured_on_one_wire_is_not_assumed_of_another()]
       killingTestClass: org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest]
-    - line: 67
+    - line: 70
       method: toString
       methodDesc: ()Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [56]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.spring.boot.VarveAutoConfigurationTest]
-    - line: 71
+    - line: 74
       method: lambda$toString$0
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
