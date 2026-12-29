@@ -49,13 +49,11 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.jwcarman.methodical.MethodInvocationException;
 import org.jwcarman.methodical.Named;
-import org.jwcarman.methodical.ParameterInfo;
 import org.jwcarman.methodical.ParameterResolutionException;
+import org.jwcarman.methodical.ParameterResolutionException.Reason;
 import org.jwcarman.methodical.ParameterResolver;
-import org.jwcarman.methodical.jackson3.Jackson3ParameterResolver;
 import org.jwcarman.methodical.schema.validation.SchemaViolation;
 import org.jwcarman.methodical.schema.validation.SchemaViolationException;
-import org.jwcarman.specular.TypeRef;
 import org.jwcarman.varve.Block.Media;
 import org.jwcarman.varve.Block.Text;
 import org.jwcarman.varve.Block.ToolCall;
@@ -622,31 +620,11 @@ class AnnotatedToolsTest {
         value = {
           "99999999999, 2027-01-01T10:00:00, The argument count cannot be used: Numeric value",
           "1, soon, The argument time cannot be used: Cannot deserialize value",
-          "1, ``, The argument time cannot be used: it is empty"
+          "1, ``, Argument 'time' requires a value"
         })
     void may_fit_the_schema_and_still_be_no_use(String count, String time, String reason) {
       var arguments = "{\"count\":%s,\"time\":\"%s\"}".formatted(count, time);
       assertThat(reason(result(new Timer(), "wait", arguments))).startsWith(reason);
-    }
-
-    @Test
-    void are_explained_even_when_jackson_does_not_say_why() {
-      var silent =
-          new Jackson3ParameterResolver(MAPPER) {
-            @Override
-            public Optional<Binding<JsonNode>> bind(ParameterInfo info) {
-              return Optional.of(_ -> {
-                throw new ParameterResolutionException("no reason");
-              });
-            }
-          };
-      var parameter = Shop.class.getDeclaredMethods()[0].getParameters()[0];
-      var info = ParameterInfo.of(parameter, 0, TypeRef.of(String.class));
-      var binding = new ArgumentResolver(silent).bind(info).orElseThrow();
-      var arguments = MAPPER.createObjectNode();
-      assertThatThrownBy(() -> binding.resolve(arguments))
-          .isInstanceOf(BadArgumentException.class)
-          .hasMessage("The argument " + parameter.getName() + " cannot be used: no reason");
     }
 
     @Test
@@ -783,6 +761,26 @@ class AnnotatedToolsTest {
               Hotel.class.getDeclaredMethods()[0], List.of(new SchemaViolation("/x", "wrong")));
       var tools = Toolbox.of(AnnotatedTools.of(new Agency(elsewhere)));
       var call = call("ask", "{}");
+      assertThatThrownBy(() -> tools.call(call))
+          .isInstanceOf(MethodInvocationException.class)
+          .hasCause(elsewhere);
+    }
+
+    @Test
+    void of_something_that_a_resolver_calls_are_not_the_models_business_either() {
+      var elsewhere =
+          new SchemaViolationException(
+              Hotel.class.getDeclaredMethods()[0], List.of(new SchemaViolation("/x", "wrong")));
+      ParameterResolver<ToolCall> keys =
+          info ->
+              info.hasAnnotation(Key.class)
+                  ? Optional.of(_ -> {
+                    throw elsewhere;
+                  })
+                  : Optional.empty();
+      var bank = new Values_the_model_never_sees.Bank();
+      var tools = Toolbox.of(AnnotatedTools.of(bank, config -> config.resolver(keys)));
+      var call = call("pay", "{\"amount\":5}");
       assertThatThrownBy(() -> tools.call(call)).isSameAs(elsewhere);
     }
   }
@@ -905,10 +903,12 @@ class AnnotatedToolsTest {
 
     @Test
     void that_look_like_a_bad_argument_are_still_thrown() {
-      var inner = new ParameterResolutionException("somebody else's");
+      var inner = new ParameterResolutionException(Reason.INVALID);
       var tools = Toolbox.of(AnnotatedTools.of(new Faulty(inner)));
       var call = call("go", "{}");
-      assertThatThrownBy(() -> tools.call(call)).isSameAs(inner);
+      assertThatThrownBy(() -> tools.call(call))
+          .isInstanceOf(MethodInvocationException.class)
+          .hasCause(inner);
     }
   }
 
