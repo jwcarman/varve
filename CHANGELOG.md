@@ -22,7 +22,8 @@ All notable changes to Varve are documented here. The format follows
 - **`varve-anthropic`**: Messages.
 - **`varve-gemini`**: Interactions.
 - **`varve-bedrock`**: Converse.
-- **`varve-spring-boot-starter`**: any number of providers, by name, from configuration.
+- **`varve-autoconfigure`**: any number of providers, by name, from a Spring Boot application's configuration.
+- **`varve-spring-boot-starter`**: brings that, and Spring Boot.
 - **`varve-bom`**: one version for every module.
 
 [Unreleased]: https://github.com/jwcarman/varve/commits/main

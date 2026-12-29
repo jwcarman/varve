@@ -20,9 +20,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletionStage;
 import java.util.concurrent.Future;
-import org.jwcarman.methodical.BoundMethod;
 import org.jwcarman.methodical.BoundParameter;
-import org.jwcarman.methodical.MethodInterceptor;
+import org.jwcarman.methodical.MethodConfigurationException;
 import org.jwcarman.methodical.MethodInvoker;
 import org.jwcarman.methodical.ParameterInfo;
 import org.jwcarman.methodical.ParameterResolver;
@@ -54,7 +53,7 @@ final class MethodTools {
     this.target = target;
     this.resolvers = resolvers;
     this.mapper = mapper;
-    this.json = new ArgumentResolver(new Jackson3ParameterResolver(mapper)).from(Asked::arguments);
+    this.json = new Jackson3ParameterResolver(mapper).from(Asked::arguments);
     this.schemas = MethodSchemas.builder(mapper).annotations(new OpenApiAnnotations()).build();
     this.validation = SchemaValidation.of(schemas, json);
   }
@@ -86,6 +85,7 @@ final class MethodTools {
     return new MethodTool(
         new ToolDescriptor(name, annotation.value(), new Schema(mapper.writeValueAsString(schema))),
         invoker,
+        json,
         arguments.stream()
             .filter(BoundParameter::required)
             .map(argument -> argument.info().name())
@@ -96,18 +96,14 @@ final class MethodTools {
   private MethodInvoker<Asked> invoker(Method method) {
     var builder = MethodInvoker.builder(method, target, Asked.class);
     resolvers.forEach(resolver -> builder.resolver(resolver.from(Asked::call)));
-    return builder
+    builder
         .resolver(MethodTools::call)
         .resolver(json)
         .requireValues()
-        .interceptorFactory(this::validating)
-        .build();
-  }
-
-  private MethodInterceptor<? super Asked> validating(BoundMethod bound) {
+        .interceptorFactory(validation);
     try {
-      return validation.create(bound);
-    } catch (IllegalStateException e) {
+      return builder.build();
+    } catch (MethodConfigurationException e) {
       throw new IllegalArgumentException(e.getMessage(), e);
     }
   }

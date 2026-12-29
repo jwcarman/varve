@@ -20,6 +20,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import org.jwcarman.methodical.MethodInvoker;
+import org.jwcarman.methodical.ParameterInfo;
+import org.jwcarman.methodical.ParameterResolutionException;
+import org.jwcarman.methodical.ParameterResolver;
 import org.jwcarman.methodical.schema.validation.SchemaViolationException;
 import org.jwcarman.varve.Block.ToolCall;
 import org.jwcarman.varve.Block.ToolResultContent;
@@ -33,11 +36,13 @@ import tools.jackson.databind.ObjectMapper;
 /**
  * A method, as a tool.
  *
+ * @param json takes what the model filled in
  * @param required the arguments that have to be there
  */
 record MethodTool(
     ToolDescriptor descriptor,
     MethodInvoker<Asked> invoker,
+    ParameterResolver<Asked> json,
     List<String> required,
     ObjectMapper mapper)
     implements Tool {
@@ -57,15 +62,30 @@ record MethodTool(
     }
     try {
       return result(call, invoker.invoke(new Asked(call, arguments)));
-    } catch (BadArgumentException e) {
-      return ToolResult.failed(call, e.getMessage());
+    } catch (ParameterResolutionException e) {
+      if (e.resolver().filter(json::equals).isEmpty()) {
+        // Of a value that the application supplies, which the model knows nothing about.
+        throw e;
+      }
+      return ToolResult.failed(call, reason(e));
     } catch (SchemaViolationException e) {
       if (!e.method().equals(invoker.method())) {
-        // Of something that the method called, which the model knows nothing about.
+        // Of something that a resolver called, which the model knows nothing about.
         throw e;
       }
       return ToolResult.failed(call, reason(e));
     }
+  }
+
+  /**
+   * With what Jackson says of it, but not where it was in the JSON, which is no help to a model.
+   */
+  private static String reason(ParameterResolutionException e) {
+    if (e.getCause() instanceof JacksonException cause) {
+      var name = e.parameter().map(ParameterInfo::name).orElse("");
+      return "The argument " + name + " cannot be used: " + cause.getOriginalMessage();
+    }
+    return e.getMessage();
   }
 
   private static String reason(SchemaViolationException e) {

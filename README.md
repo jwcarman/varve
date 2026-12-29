@@ -57,7 +57,8 @@ order, every year.
 | `varve-anthropic` | Anthropic's Messages API |
 | `varve-gemini` | Google's Interactions API |
 | `varve-bedrock` | Amazon Bedrock's Converse API |
-| `varve-spring-boot-starter` | Providers by name, from an application's configuration |
+| `varve-spring-boot-starter` | What a Spring Boot application adds. It has no code of its own. |
+| `varve-autoconfigure` | Providers by name, from an application's configuration. The starter brings it. |
 | `varve-bom` | One version for all of them |
 
 ## Start
