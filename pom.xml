@@ -69,7 +69,7 @@
         <logback.version>1.6.10</logback.version>
         <!-- Only what the vendors' own libraries bring, which do not agree among themselves. -->
         <jackson2.version>2.23.1</jackson2.version>
-        <kotlin.version>2.4.21</kotlin.version>
+        <kotlin.version>2.5.0</kotlin.version>
         <commons-codec.version>1.23.0</commons-codec.version>
         <gson.version>2.15.0</gson.version>
         <grpc.version>1.86.0</grpc.version>
