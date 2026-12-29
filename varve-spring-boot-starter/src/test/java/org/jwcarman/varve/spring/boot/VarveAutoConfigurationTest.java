@@ -299,10 +299,7 @@ class VarveAutoConfigurationTest {
         .contains("anthropic (anthropic, the vendor's own endpoint, vendor anthropic")
         .contains("[anthropic.effort]")
         .doesNotContain("sk-secret", "low]", "=low");
-    assertThat(
-            new ProviderSettings(
-                    null, null, Optional.of("sk-secret"), null, null, null, null, null, null)
-                .toString())
+    assertThat(said(Optional.empty(), Optional.of("sk-secret"), Optional.empty()).toString())
         .doesNotContain("sk-secret");
   }
 
@@ -364,18 +361,29 @@ class VarveAutoConfigurationTest {
     }
   }
 
+  private static ProviderSettings said(
+      Optional<Wire> wire, Optional<String> apiKey, Optional<Boolean> enabled) {
+    var none = ProviderSettings.NONE;
+    return new ProviderSettings(
+        wire,
+        none.baseUrl(),
+        apiKey,
+        enabled,
+        none.vendor(),
+        none.region(),
+        none.timeout(),
+        none.stateShapes(),
+        none.properties());
+  }
+
   private static ResolvedProvider lmstudio(Wire wire) {
-    var settings =
-        new ProviderSettings(
-            Optional.ofNullable(wire), null, null, Optional.of(true), null, null, null, null, null);
+    var settings = said(Optional.ofNullable(wire), Optional.empty(), Optional.of(true));
     return ProviderCatalogue.resolve(Map.of("lmstudio", settings), _ -> Optional.empty())
         .getFirst();
   }
 
   private static ResolvedProvider openai(Wire wire) {
-    var settings =
-        new ProviderSettings(
-            Optional.ofNullable(wire), null, Optional.of("k"), null, null, null, null, null, null);
+    var settings = said(Optional.ofNullable(wire), Optional.of("k"), Optional.empty());
     return ProviderCatalogue.resolve(Map.of("openai", settings), _ -> Optional.empty()).getFirst();
   }
 
