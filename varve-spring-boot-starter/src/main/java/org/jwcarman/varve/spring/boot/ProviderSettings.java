@@ -19,42 +19,45 @@ import java.time.Duration;
 import java.util.Map;
 import java.util.Optional;
 import java.util.TreeSet;
+import org.springframework.boot.context.properties.bind.DefaultValue;
 
 /**
  * What an application says under {@code varve.providers.<id>}. All of it is optional for a preset.
+ * Without {@link DefaultValue} Spring would give null for what was not said.
  *
  * @param region where in the world, for {@link Wire#BEDROCK}
  * @param properties the vendor's own, such as {@code anthropic.effort}
  */
 record ProviderSettings(
-    Optional<Wire> wire,
-    Optional<String> baseUrl,
-    Optional<String> apiKey,
-    Optional<Boolean> enabled,
-    Optional<String> vendor,
-    Optional<String> region,
-    Optional<Duration> timeout,
-    Optional<Boolean> stateShapes,
-    Map<String, String> properties) {
+    @DefaultValue Optional<Wire> wire,
+    @DefaultValue Optional<String> baseUrl,
+    @DefaultValue Optional<String> apiKey,
+    @DefaultValue Optional<Boolean> enabled,
+    @DefaultValue Optional<String> vendor,
+    @DefaultValue Optional<String> region,
+    @DefaultValue Optional<Duration> timeout,
+    @DefaultValue Optional<Boolean> stateShapes,
+    @DefaultValue Map<String, String> properties) {
 
   static final ProviderSettings NONE =
-      new ProviderSettings(null, null, null, null, null, null, null, null, null);
+      new ProviderSettings(
+          Optional.empty(),
+          Optional.empty(),
+          Optional.empty(),
+          Optional.empty(),
+          Optional.empty(),
+          Optional.empty(),
+          Optional.empty(),
+          Optional.empty(),
+          Map.of());
 
   /** Nothing is said by an empty value, as when a variable in a file was not set. */
   ProviderSettings {
-    wire = orEmpty(wire);
-    baseUrl = orEmpty(baseUrl).filter(it -> !it.isBlank());
-    apiKey = orEmpty(apiKey).filter(it -> !it.isBlank());
-    enabled = orEmpty(enabled);
-    vendor = orEmpty(vendor).filter(it -> !it.isBlank());
-    region = orEmpty(region).filter(it -> !it.isBlank());
-    timeout = orEmpty(timeout);
-    stateShapes = orEmpty(stateShapes);
-    properties = properties == null ? Map.of() : Map.copyOf(properties);
-  }
-
-  private static <T> Optional<T> orEmpty(Optional<T> value) {
-    return value == null ? Optional.empty() : value;
+    baseUrl = baseUrl.filter(it -> !it.isBlank());
+    apiKey = apiKey.filter(it -> !it.isBlank());
+    vendor = vendor.filter(it -> !it.isBlank());
+    region = region.filter(it -> !it.isBlank());
+    properties = Map.copyOf(properties);
   }
 
   boolean off() {

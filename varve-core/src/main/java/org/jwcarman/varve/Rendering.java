@@ -15,10 +15,13 @@
  */
 package org.jwcarman.varve;
 
+import static java.util.regex.Pattern.CASE_INSENSITIVE;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import org.jwcarman.varve.Block.Commentary;
@@ -37,14 +40,28 @@ public final class Rendering {
   public static final String REFUSED_TURN =
       "A previous message was withdrawn and is no longer available.";
 
+  /** The beginning of a tag that {@link #written} writes, however it is spelled. */
+  private static final Pattern TAG =
+      Pattern.compile(
+          "<(?=\\s*/?\\s*(?:summary|state|memory|ambient)(?![\\w-]))", CASE_INSENSITIVE);
+
   private Rendering() {}
 
-  /** Each section in a tag that says which stratum it is from, or nothing if there are none. */
+  /**
+   * Each section in a tag that says which stratum it is from, or nothing if there are none. Such a
+   * tag in the text itself is escaped, so that what was only recalled cannot pass for anything
+   * else.
+   */
   public static String written(String stratum, List<Section> sections) {
     return sections.stream()
         .map(it ->
-            "<%s kind=\"%s\">\n%s\n</%s>".formatted(stratum, it.kind(), it.text().strip(), stratum))
+            "<%s kind=\"%s\">\n%s\n</%s>"
+                .formatted(stratum, it.kind(), inert(it.text().strip()), stratum))
         .collect(Collectors.joining("\n\n"));
+  }
+
+  private static String inert(String text) {
+    return TAG.matcher(text).replaceAll("&lt;");
   }
 
   /** What is known, for the beginning of the active turn. */
