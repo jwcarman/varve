@@ -62,8 +62,19 @@ order, every year.
 
 ## Start
 
-Varve needs Java 25. It has not been released yet: build it with `./mvnw install`, then add the
-module for your vendor.
+Varve needs Java 25. It has not been released yet. Every change to `main` is published as a
+snapshot, which Maven finds in this repository:
+
+```xml
+<repository>
+  <id>central-portal-snapshots</id>
+  <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+  <releases><enabled>false</enabled></releases>
+  <snapshots><enabled>true</enabled></snapshots>
+</repository>
+```
+
+Then add the module for your vendor.
 
 ```xml
 <dependency>
