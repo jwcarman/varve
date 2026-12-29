@@ -28,7 +28,7 @@ import org.jwcarman.varve.InferenceOptions;
 import org.jwcarman.varve.InferenceResult.Answer;
 import org.jwcarman.varve.InferenceResult.ToolCalls;
 import org.jwcarman.varve.Schema;
-import org.jwcarman.varve.Tool;
+import org.jwcarman.varve.ToolDescriptor;
 import org.jwcarman.varve.ToolResult;
 
 /** Against LM Studio on this computer: {@code -Dlive.model=...}. */
@@ -46,7 +46,7 @@ class LiveTest {
                 .vendor("lmstudio")
                 .stateShapes());
     var read =
-        new Tool(
+        new ToolDescriptor(
             "read_order",
             "Reads what was ordered. You cannot know it without this.",
             new Schema("{\"type\":\"object\",\"properties\":{}}"));

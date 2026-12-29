@@ -50,8 +50,8 @@ import org.jwcarman.varve.Exchange;
 import org.jwcarman.varve.InferenceContext;
 import org.jwcarman.varve.InferenceOptions;
 import org.jwcarman.varve.Schema;
-import org.jwcarman.varve.Tool;
 import org.jwcarman.varve.ToolChoice;
+import org.jwcarman.varve.ToolDescriptor;
 import org.jwcarman.varve.ToolResult;
 import org.jwcarman.varve.Turn;
 import org.jwcarman.varve.Turn.Result;
@@ -94,7 +94,7 @@ final class ChatRequests {
     return params;
   }
 
-  private static FunctionDefinition offered(Tool tool, boolean strict) {
+  private static FunctionDefinition offered(ToolDescriptor tool, boolean strict) {
     var function = FunctionDefinition.builder().name(tool.name()).description(tool.description());
     if (strict) {
       var projected = OpenAiSchemas.strict(tool.arguments());

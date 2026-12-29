@@ -55,6 +55,7 @@ import org.jwcarman.varve.Exchange;
 import org.jwcarman.varve.InferenceContext;
 import org.jwcarman.varve.InferenceOptions;
 import org.jwcarman.varve.ToolChoice;
+import org.jwcarman.varve.ToolDescriptor;
 import org.jwcarman.varve.ToolResult;
 import org.jwcarman.varve.Turn;
 import org.jwcarman.varve.Turn.Result;
@@ -189,7 +190,7 @@ record MessagesRequests(AnthropicSettings settings) {
     return value.name().toLowerCase(Locale.ROOT);
   }
 
-  private static Tool offered(org.jwcarman.varve.Tool tool) {
+  private static Tool offered(ToolDescriptor tool) {
     return Tool.builder()
         .name(tool.name())
         .description(tool.description())

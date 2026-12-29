@@ -76,7 +76,7 @@ class InferenceContextTest {
   @Test
   void tools_are_told_apart_by_name() {
     var context = InferenceContext.of("Help.", "How many?");
-    var read = new Tool("read", "Reads.", new Schema("{}"));
+    var read = new ToolDescriptor("read", "Reads.", new Schema("{}"));
     var twice = List.of(read, read);
     assertThatThrownBy(() -> context.withTools(twice)).isInstanceOf(IllegalArgumentException.class);
   }

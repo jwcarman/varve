@@ -47,6 +47,7 @@
     <modules>
         <module>varve-bom</module>
         <module>varve-core</module>
+        <module>varve-tool</module>
         <module>varve-openai</module>
         <module>varve-anthropic</module>
         <module>varve-gemini</module>

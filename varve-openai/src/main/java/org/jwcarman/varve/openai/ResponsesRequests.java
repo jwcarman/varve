@@ -56,8 +56,8 @@ import org.jwcarman.varve.Exchange;
 import org.jwcarman.varve.InferenceContext;
 import org.jwcarman.varve.InferenceOptions;
 import org.jwcarman.varve.Schema;
-import org.jwcarman.varve.Tool;
 import org.jwcarman.varve.ToolChoice;
+import org.jwcarman.varve.ToolDescriptor;
 import org.jwcarman.varve.ToolResult;
 import org.jwcarman.varve.Turn;
 import org.jwcarman.varve.Turn.Result;
@@ -102,7 +102,7 @@ record ResponsesRequests(String vendor, OpenAiSettings settings) {
     return params.build();
   }
 
-  private static FunctionTool offered(Tool tool) {
+  private static FunctionTool offered(ToolDescriptor tool) {
     var projected = OpenAiSchemas.strict(tool.arguments());
     return FunctionTool.builder()
         .name(tool.name())

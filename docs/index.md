@@ -47,14 +47,15 @@ var result =
 
 ## What it leaves to you
 
-Varve makes one call each time it is asked. It does not run tools, try again, keep a conversation or
-trace calls.
+Varve makes one call each time it is asked. It does not run tools on its own, try again, keep a
+conversation or trace calls.
 
 ## Modules
 
 | Module | What it is for |
 |---|---|
 | `varve-core` | what an application writes against |
+| `varve-tool` | tools that can be called, found by name |
 | `varve-openai` | OpenAI's Chat Completions and Responses APIs |
 | `varve-anthropic` | Anthropic's Messages API |
 | `varve-gemini` | Google's Interactions API |

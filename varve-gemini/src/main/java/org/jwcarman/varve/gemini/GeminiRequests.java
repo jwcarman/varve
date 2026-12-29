@@ -37,6 +37,7 @@ import com.google.genai.gaos.models.interactions.TextResponseFormat;
 import com.google.genai.gaos.models.interactions.TextResponseFormatMimeType;
 import com.google.genai.gaos.models.interactions.ThinkingLevel;
 import com.google.genai.gaos.models.interactions.ThinkingSummaries;
+import com.google.genai.gaos.models.interactions.Tool;
 import com.google.genai.gaos.models.interactions.ToolChoiceType;
 import com.google.genai.gaos.models.interactions.UserInputStep;
 import java.util.ArrayList;
@@ -57,8 +58,8 @@ import org.jwcarman.varve.Exchange;
 import org.jwcarman.varve.InferenceContext;
 import org.jwcarman.varve.InferenceOptions;
 import org.jwcarman.varve.Schema;
-import org.jwcarman.varve.Tool;
 import org.jwcarman.varve.ToolChoice;
+import org.jwcarman.varve.ToolDescriptor;
 import org.jwcarman.varve.ToolResult;
 import org.jwcarman.varve.Turn;
 import org.jwcarman.varve.Turn.Result;
@@ -80,10 +81,7 @@ record GeminiRequests(GeminiSettings settings) {
             .input(InteractionsInput.ofStep(steps(context)));
     boolean hasTools = !context.tools().isEmpty();
     if (hasTools) {
-      request.tools(
-          context.tools().stream()
-              .<com.google.genai.gaos.models.interactions.Tool>map(GeminiRequests::declared)
-              .toList());
+      request.tools(context.tools().stream().<Tool>map(GeminiRequests::declared).toList());
     }
     options.answer().map(GeminiRequests::shaped).ifPresent(request::responseFormat);
     settings.serviceTier().map(it -> ServiceTier.of(sent(it))).ifPresent(request::serviceTier);
@@ -128,7 +126,7 @@ record GeminiRequests(GeminiSettings settings) {
     return value.name().toLowerCase(Locale.ROOT);
   }
 
-  private static Function declared(Tool tool) {
+  private static Function declared(ToolDescriptor tool) {
     return Function.builder()
         .name(tool.name())
         .description(tool.description())
