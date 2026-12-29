@@ -348,8 +348,15 @@ class AnthropicProviderTest {
             .withAmbient(List.of(new Section("clock", "Noon.")));
 
     private static final String KNOWN =
-        "<state kind=\"person\">\nAda.\n</state>\n\n"
-            + "<memory kind=\"notes\">\nTen yesterday.\n</memory>";
+        """
+        <state kind="person">
+        Ada.
+        </state>
+
+        <memory kind="notes">
+        Ten yesterday.
+        </memory>\
+        """;
     private static final String NOON = "<ambient kind=\"clock\">\nNoon.\n</ambient>";
 
     @Test
@@ -530,6 +537,24 @@ class AnthropicProviderTest {
           .isEqualTo("{\"unreadable\":\"not json\"}");
       assertThat(body.at("/messages/2/content/0/content").findValuesAsText("type"))
           .containsExactlyInAnyOrder("document", "base64");
+    }
+
+    @Test
+    void is_remembered_up_to_a_picture_or_a_document_that_comes_last() throws Exception {
+      var picture = Media.of("image/png", new byte[] {1});
+      var order = Media.of("application/pdf", new byte[] {2});
+      var context =
+          HOW_MANY
+              .withHistory(
+                  List.of(Turn.of(List.of(new Text("Look."), order)).ended(new Result.Failed())))
+              .withActiveTurn(Turn.of(List.of(new Text("Count."), picture)));
+      assertThat(messages(sent(context)))
+          .containsExactly(
+              "user: Look. | document",
+              "assistant: (The previous attempt to answer did not complete.)*",
+              "user: Count. | image*");
+      assertThat(messages(sent(HOW_MANY.withActiveTurn(Turn.of(List.of(order))))))
+          .containsExactly("user: document*");
     }
 
     @Test
@@ -803,7 +828,7 @@ class AnthropicProviderTest {
               new FakeAnthropic(_ -> {
                 try {
                   release.await();
-                } catch (InterruptedException e) {
+                } catch (InterruptedException _) {
                   Thread.currentThread().interrupt();
                 }
               });

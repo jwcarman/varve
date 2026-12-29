@@ -256,8 +256,17 @@ class OpenAiResponsesProviderTest {
             "call: c1",
             "result: 10",
             "assistant: Nine.",
-            "user: <state kind=\"person\">\nAda.\n</state>\n\nHow many?\n\n"
-                + "<ambient kind=\"clock\">\nNoon.\n</ambient>",
+            """
+            user: <state kind="person">
+            Ada.
+            </state>
+
+            How many?
+
+            <ambient kind="clock">
+            Noon.
+            </ambient>\
+            """,
             "reasoning: secret",
             "call: c1",
             "result: 10",
@@ -265,8 +274,8 @@ class OpenAiResponsesProviderTest {
             "assistant: Again.",
             "call: c2",
             "result: Error: gone",
-            "user: <ambient kind=\"clock\">\nOne.\n</ambient>");
-    assertThat(after).startsWith(before.toArray(String[]::new));
+            "user: <ambient kind=\"clock\">\nOne.\n</ambient>")
+        .startsWith(before.toArray(String[]::new));
   }
 
   @Test
@@ -277,6 +286,17 @@ class OpenAiResponsesProviderTest {
         .hasToString(
             "{\"id\":\"r1\",\"summary\":[{\"text\":\"It counted.\",\"type\":\"summary_text\"}],"
                 + "\"type\":\"reasoning\",\"encrypted_content\":\"secret\"}");
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"not json", "{\"encrypted\":\"secret\"}", "{\"id\":\"r1\"}"})
+  void reasoning_that_cannot_be_read_is_left_out(String payload) throws Exception {
+    var call = new ToolCall("c1", "read", "{}");
+    var strange = new VendorData(KEPT.vendor(), payload);
+    var exchange =
+        new ToolCalls(List.of(strange, call), USAGE).with(List.of(ToolResult.of(call, "10")));
+    assertThat(items(sent(HOW_MANY.with(exchange), OPTIONS)))
+        .containsExactly("user: How many?", "call: c1", "result: 10");
   }
 
   @Test
@@ -528,9 +548,9 @@ class OpenAiResponsesProviderTest {
       var loose = vendor.received.getFirst().at("/tools/0/function");
       var strict = vendor.received.getLast().at("/tools/0/function");
       assertThat(loose.has("strict")).isFalse();
-      assertThat(loose.at("/parameters/required").toString()).isEqualTo("[\"name\"]");
+      assertThat(loose.at("/parameters/required")).hasToString("[\"name\"]");
       assertThat(strict.get("strict").asBoolean()).isTrue();
-      assertThat(strict.at("/parameters/required").toString()).isEqualTo("[\"name\",\"page\"]");
+      assertThat(strict.at("/parameters/required")).hasToString("[\"name\",\"page\"]");
     }
   }
 

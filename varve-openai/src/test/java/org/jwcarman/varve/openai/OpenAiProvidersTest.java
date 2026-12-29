@@ -211,7 +211,7 @@ class OpenAiProvidersTest {
             new FakeOpenAi(_ -> {
               try {
                 release.await();
-              } catch (InterruptedException e) {
+              } catch (InterruptedException _) {
                 Thread.currentThread().interrupt();
               }
             });

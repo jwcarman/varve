@@ -22,6 +22,8 @@ import com.anthropic.models.messages.Message;
 import com.anthropic.models.messages.MessageCreateParams;
 import com.anthropic.models.messages.RawContentBlockDelta;
 import com.anthropic.models.messages.RawMessageStreamEvent;
+import com.anthropic.models.messages.TextDelta;
+import com.anthropic.models.messages.ThinkingDelta;
 import com.anthropic.services.blocking.MessageService;
 import java.util.List;
 import java.util.Map;
@@ -150,10 +152,10 @@ public final class AnthropicProvider implements InferenceProvider, AutoCloseable
     }
 
     private void tell(RawContentBlockDelta delta) {
-      delta.text().map(it -> it.text()).filter(it -> !it.isEmpty()).ifPresent(narrator::text);
+      delta.text().map(TextDelta::text).filter(it -> !it.isEmpty()).ifPresent(narrator::text);
       delta
           .thinking()
-          .map(it -> it.thinking())
+          .map(ThinkingDelta::thinking)
           .filter(it -> !it.isEmpty())
           .ifPresent(narrator::thinking);
     }

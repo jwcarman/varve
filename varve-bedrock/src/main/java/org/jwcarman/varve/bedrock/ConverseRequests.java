@@ -46,7 +46,6 @@ import org.jwcarman.varve.ToolResult;
 import org.jwcarman.varve.Turn;
 import org.jwcarman.varve.Turn.Result;
 import software.amazon.awssdk.core.document.Document;
-import software.amazon.awssdk.services.bedrockruntime.model.AnyToolChoice;
 import software.amazon.awssdk.services.bedrockruntime.model.CachePointBlock;
 import software.amazon.awssdk.services.bedrockruntime.model.CachePointType;
 import software.amazon.awssdk.services.bedrockruntime.model.CacheTTL;
@@ -170,7 +169,7 @@ final class ConverseRequests {
     if (!tools.isEmpty()) {
       var configuration = ToolConfiguration.builder().tools(tools);
       if (options.toolChoice() == ToolChoice.REQUIRED && !mustAnswer) {
-        configuration.toolChoice(it -> it.any(AnyToolChoice.builder().build()));
+        configuration.toolChoice(it -> it.any(_ -> {}));
       }
       request.toolConfig(configuration.build());
     }

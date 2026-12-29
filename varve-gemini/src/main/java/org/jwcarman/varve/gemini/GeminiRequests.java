@@ -273,11 +273,10 @@ record GeminiRequests(GeminiSettings settings) {
     List<FunctionResultSubcontent> found = new ArrayList<>();
     for (var block : content) {
       switch (block) {
-        case Text(String text) -> {
-          if (!text.isBlank()) {
-            found.add(GeminiMedia.words(text));
-          }
+        case Text(String text) when text.isBlank() -> {
+          // It says nothing.
         }
+        case Text(String text) -> found.add(GeminiMedia.words(text));
         case Media media ->
             found.add(
                 switch (GeminiMedia.shown(media)) {

@@ -272,10 +272,21 @@ class OpenAiChatProviderTest {
               "system: A previous message was withdrawn and is no longer available.",
               "user: Still there?",
               "system: The previous attempt to answer did not complete.",
-              "user: <state kind=\"person\">\nAda likes teal.\n</state>\n\n"
-                  + "<memory kind=\"notes\">\nTen yesterday.\n</memory>\n\n"
-                  + "And today?\n\n"
-                  + "<ambient kind=\"clock\">\nNoon.\n</ambient>");
+              """
+              user: <state kind="person">
+              Ada likes teal.
+              </state>
+
+              <memory kind="notes">
+              Ten yesterday.
+              </memory>
+
+              And today?
+
+              <ambient kind="clock">
+              Noon.
+              </ambient>\
+              """);
     }
 
     @Test
@@ -490,7 +501,7 @@ class OpenAiChatProviderTest {
             asked.countDown();
             try {
               release.await();
-            } catch (InterruptedException e) {
+            } catch (InterruptedException _) {
               Thread.currentThread().interrupt();
             }
           })) {
