@@ -44,7 +44,7 @@ classPath:
 - {name: org.jwcarman.varve.anthropic.AnthropicProperties, hash: 4092811130, hierarchicalHash: f3f3577a}
 - {name: org.jwcarman.varve.anthropic.AnthropicProvider, hash: 2639463224, hierarchicalHash: 9d530338}
 - {name: org.jwcarman.varve.anthropic.AnthropicProvider$Heard, hash: 324798536, hierarchicalHash: b0af0b80}
-- {name: org.jwcarman.varve.anthropic.AnthropicProviderConfig, hash: 879887676, hierarchicalHash: 3472053c}
+- {name: org.jwcarman.varve.anthropic.AnthropicProviderConfig, hash: 2833623203, hierarchicalHash: a8e5a8a3}
 - {name: org.jwcarman.varve.anthropic.AnthropicSchemas, hash: 75846453, hierarchicalHash: '4855335'}
 - {name: org.jwcarman.varve.anthropic.AnthropicSchemas$1, hash: 4058954019, hierarchicalHash: 12ade9199}
 - {name: org.jwcarman.varve.anthropic.AnthropicServiceTier, hash: 1612388677, hierarchicalHash: 601b1945}
@@ -56,6 +56,7 @@ classPath:
 - {name: org.jwcarman.varve.anthropic.MessagesRequests$2, hash: 1824021522, hierarchicalHash: 1222013a5}
 - {name: org.jwcarman.varve.anthropic.MessagesRequests$Draft, hash: 3270046855, hierarchicalHash: 17850ac1a}
 - {name: org.jwcarman.varve.anthropic.MessagesResults, hash: 3378961125, hierarchicalHash: c966dae5}
+- {name: org.jwcarman.varve.anthropic.Surroundings, hash: 3327517195, hierarchicalHash: c655e20b}
 - {name: org.jwcarman.varve.anthropic.Thoughts, hash: 2137545428, hierarchicalHash: 7f685ad4}
 - {name: org.jwcarman.varve.bedrock.BedrockCacheTtl, hash: 1527975199, hierarchicalHash: 5b130d1f}
 - {name: org.jwcarman.varve.bedrock.BedrockEffort, hash: 3570340796, hierarchicalHash: d4cf13bc}

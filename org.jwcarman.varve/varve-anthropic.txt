@@ -44,7 +44,7 @@ classPath:
 - {name: org.jwcarman.varve.anthropic.AnthropicProperties, hash: 4092811130, hierarchicalHash: f3f3577a}
 - {name: org.jwcarman.varve.anthropic.AnthropicProvider, hash: 2639463224, hierarchicalHash: 9d530338}
 - {name: org.jwcarman.varve.anthropic.AnthropicProvider$Heard, hash: 324798536, hierarchicalHash: b0af0b80}
-- {name: org.jwcarman.varve.anthropic.AnthropicProviderConfig, hash: 879887676, hierarchicalHash: 3472053c}
+- {name: org.jwcarman.varve.anthropic.AnthropicProviderConfig, hash: 2833623203, hierarchicalHash: a8e5a8a3}
 - {name: org.jwcarman.varve.anthropic.AnthropicProviderTest, hash: 670593678, hierarchicalHash: 27f8728e}
 - {name: org.jwcarman.varve.anthropic.AnthropicProviderTest$A_reply_that_makes_no_sense,
   hash: 2039808468, hierarchicalHash: a18d7462}
@@ -71,6 +71,8 @@ classPath:
 - {name: org.jwcarman.varve.anthropic.MessagesRequests$2, hash: 1824021522, hierarchicalHash: 1222013a5}
 - {name: org.jwcarman.varve.anthropic.MessagesRequests$Draft, hash: 3270046855, hierarchicalHash: 17850ac1a}
 - {name: org.jwcarman.varve.anthropic.MessagesResults, hash: 3378961125, hierarchicalHash: c966dae5}
+- {name: org.jwcarman.varve.anthropic.Surroundings, hash: 3327517195, hierarchicalHash: c655e20b}
+- {name: org.jwcarman.varve.anthropic.SurroundingsTest, hash: 1494456612, hierarchicalHash: '59139924'}
 - {name: org.jwcarman.varve.anthropic.Thoughts, hash: 2137545428, hierarchicalHash: 7f685ad4}
 files:
 - name: AnthropicFailures.java
@@ -364,7 +366,7 @@ files:
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [5]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
     - line: 85
       method: close
       methodDesc: ()V
@@ -373,14 +375,14 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:What_came_back]/[method:leaves_open_a_client_that_somebody_else_made()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
     - line: 86
       method: close
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [10]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
     - line: 94
       method: infer
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lorg/jwcarman/varve/InferenceResult;
@@ -638,14 +640,16 @@ files:
   classes:
   - name: org.jwcarman.varve.anthropic.AnthropicProviderConfig
     mutants:
-    - line: 43
+    - line: 50
       method: fromEnv
       methodDesc: ()Lorg/jwcarman/varve/anthropic/AnthropicProviderConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [9]
-      status: NO_COVERAGE
-      coveringTestClasses: []
-    - line: 48
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.SurroundingsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.SurroundingsTest]/[method:with_no_credentials_are_found_out_at_once()]
+      killingTestClass: org.jwcarman.varve.anthropic.SurroundingsTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 55
       method: apiKey
       methodDesc: (Ljava/lang/String;)Lorg/jwcarman/varve/anthropic/AnthropicProviderConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -653,8 +657,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:What_came_back]/[method:is_no_different_when_a_great_deal_was_allowed()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 53
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 60
       method: baseUrl
       methodDesc: (Ljava/lang/String;)Lorg/jwcarman/varve/anthropic/AnthropicProviderConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -663,14 +667,14 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:What_came_back]/[method:is_not_waited_for_longer_than_allowed_nor_asked_for_twice()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 58
+    - line: 65
       method: timeout
       methodDesc: (Ljava/time/Duration;)Lorg/jwcarman/varve/anthropic/AnthropicProviderConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [5]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 58
+    - line: 65
       method: timeout
       methodDesc: (Ljava/time/Duration;)Lorg/jwcarman/varve/anthropic/AnthropicProviderConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -679,14 +683,14 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:What_came_back]/[method:is_not_waited_for_longer_than_allowed_nor_asked_for_twice()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 62
+    - line: 69
       method: timeout
       methodDesc: (Ljava/time/Duration;)Lorg/jwcarman/varve/anthropic/AnthropicProviderConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [24]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 68
+    - line: 75
       method: client
       methodDesc: (Lcom/anthropic/client/AnthropicClient;)Lorg/jwcarman/varve/anthropic/AnthropicProviderConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -695,21 +699,21 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[method:that_make_no_sense_are_found_before_anybody_is_asked()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 73
+    - line: 80
       method: property
       methodDesc: (Lorg/jwcarman/varve/VendorProperty;Ljava/lang/Object;)Lorg/jwcarman/varve/anthropic/AnthropicProviderConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [10]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 79
+    - line: 86
       method: property
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Lorg/jwcarman/varve/anthropic/AnthropicProviderConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [18]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 83
+    - line: 90
       method: build
       methodDesc: ()Lorg/jwcarman/varve/anthropic/AnthropicProvider;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -717,8 +721,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[method:that_make_no_sense_are_found_before_anybody_is_asked()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 85
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 92
       method: build
       methodDesc: ()Lorg/jwcarman/varve/anthropic/AnthropicProvider;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -726,8 +730,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[method:that_make_no_sense_are_found_before_anybody_is_asked()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 85
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 92
       method: build
       methodDesc: ()Lorg/jwcarman/varve/anthropic/AnthropicProvider;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -735,8 +739,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:What_came_back]/[method:leaves_open_a_client_that_somebody_else_made()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 88
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 95
       method: build
       methodDesc: ()Lorg/jwcarman/varve/anthropic/AnthropicProvider;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -744,8 +748,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[method:that_make_no_sense_are_found_before_anybody_is_asked()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 88
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 95
       method: build
       methodDesc: ()Lorg/jwcarman/varve/anthropic/AnthropicProvider;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -753,8 +757,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:What_came_back]/[method:leaves_open_a_client_that_somebody_else_made()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 91
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 98
       method: build
       methodDesc: ()Lorg/jwcarman/varve/anthropic/AnthropicProvider;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -762,8 +766,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[method:that_nobody_knows_are_mentioned_once_and_never_sent()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 92
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 99
       method: build
       methodDesc: ()Lorg/jwcarman/varve/anthropic/AnthropicProvider;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -771,124 +775,124 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:What_came_back]/[method:leaves_open_a_client_that_somebody_else_made()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 96
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 103
       method: newClient
       methodDesc: ()Lcom/anthropic/client/AnthropicClient;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [5]
       status: KILLED
-      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[method:that_make_no_sense_are_found_before_anybody_is_asked()]
-      killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 96
-      method: newClient
-      methodDesc: ()Lcom/anthropic/client/AnthropicClient;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [5]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 96
-      method: newClient
-      methodDesc: ()Lcom/anthropic/client/AnthropicClient;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [8]
-      status: KILLED
-      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:What_came_back]/[method:is_no_different_when_a_great_deal_was_allowed()]
-      killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 96
-      method: newClient
-      methodDesc: ()Lcom/anthropic/client/AnthropicClient;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [8]
-      status: KILLED
-      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[method:that_make_no_sense_are_found_before_anybody_is_asked()]
-      killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 96
-      method: newClient
-      methodDesc: ()Lcom/anthropic/client/AnthropicClient;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [12]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 96
-      method: newClient
-      methodDesc: ()Lcom/anthropic/client/AnthropicClient;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [12]
-      status: KILLED
-      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:What_came_back]/[method:is_no_different_when_a_great_deal_was_allowed()]
-      killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 100
-      method: newClient
-      methodDesc: ()Lcom/anthropic/client/AnthropicClient;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [30]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 100
-      method: newClient
-      methodDesc: ()Lcom/anthropic/client/AnthropicClient;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [30]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
+      killingTest: org.jwcarman.varve.anthropic.SurroundingsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.SurroundingsTest]/[method:do_not_matter_when_a_key_is_given()]
+      killingTestClass: org.jwcarman.varve.anthropic.SurroundingsTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
     - line: 103
       method: newClient
       methodDesc: ()Lcom/anthropic/client/AnthropicClient;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [41]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 103
-      method: newClient
-      methodDesc: ()Lcom/anthropic/client/AnthropicClient;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [41]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 106
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.SurroundingsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.SurroundingsTest]/[method:do_not_matter_when_a_key_is_given()]
+      killingTestClass: org.jwcarman.varve.anthropic.SurroundingsTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 104
       method: newClient
       methodDesc: ()Lcom/anthropic/client/AnthropicClient;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [54]
+      indexes: [22]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 104
+      method: newClient
+      methodDesc: ()Lcom/anthropic/client/AnthropicClient;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [24]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
+    - line: 107
+      method: newClient
+      methodDesc: ()Lcom/anthropic/client/AnthropicClient;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [36]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.SurroundingsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.SurroundingsTest]/[method:with_no_credentials_are_found_out_at_once()]
+      killingTestClass: org.jwcarman.varve.anthropic.SurroundingsTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 107
+      method: newClient
+      methodDesc: ()Lcom/anthropic/client/AnthropicClient;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [40]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.SurroundingsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.SurroundingsTest]/[method:with_no_credentials_are_found_out_at_once()]
+      killingTestClass: org.jwcarman.varve.anthropic.SurroundingsTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 113
+      method: newClient
+      methodDesc: ()Lcom/anthropic/client/AnthropicClient;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [57]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 113
+      method: newClient
+      methodDesc: ()Lcom/anthropic/client/AnthropicClient;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [57]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 116
+      method: newClient
+      methodDesc: ()Lcom/anthropic/client/AnthropicClient;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [68]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 116
+      method: newClient
+      methodDesc: ()Lcom/anthropic/client/AnthropicClient;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [68]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 119
+      method: newClient
+      methodDesc: ()Lcom/anthropic/client/AnthropicClient;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [81]
       status: KILLED
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:What_came_back]/[method:is_no_different_when_a_great_deal_was_allowed()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 106
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 119
       method: newClient
       methodDesc: ()Lcom/anthropic/client/AnthropicClient;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [54]
+      indexes: [81]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 109
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 122
       method: newClient
       methodDesc: ()Lcom/anthropic/client/AnthropicClient;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [67]
+      indexes: [94]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 109
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 122
       method: newClient
       methodDesc: ()Lcom/anthropic/client/AnthropicClient;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [67]
+      indexes: [94]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
-    - line: 112
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 125
       method: newClient
       methodDesc: ()Lcom/anthropic/client/AnthropicClient;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [85]
+      indexes: [112]
       status: KILLED
-      killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:What_came_back]/[method:is_no_different_when_a_great_deal_was_allowed()]
-      killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
+      killingTest: org.jwcarman.varve.anthropic.SurroundingsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.SurroundingsTest]/[method:do_not_matter_when_a_key_is_given()]
+      killingTestClass: org.jwcarman.varve.anthropic.SurroundingsTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
 - name: AnthropicSchemas.java
   classes:
   - name: org.jwcarman.varve.anthropic.AnthropicSchemas
@@ -1186,7 +1190,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[method:that_make_no_sense_are_found_before_anybody_is_asked()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
     - line: 48
       method: read
       methodDesc: (Ljava/util/Map;)Lorg/jwcarman/varve/anthropic/AnthropicSettings;
@@ -1195,7 +1199,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[method:that_make_no_sense_are_found_before_anybody_is_asked()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
     - line: 51
       method: lambda$read$1
       methodDesc: (Ljava/util/Optional;)Ljava/util/Optional;
@@ -1204,7 +1208,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[method:that_make_no_sense_are_found_before_anybody_is_asked()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
     - line: 51
       method: lambda$read$2
       methodDesc: (Ljava/lang/Integer;)Lorg/jwcarman/varve/anthropic/AnthropicThinkingType;
@@ -1346,7 +1350,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Settings]/[method:that_nobody_knows_are_mentioned_once_and_never_sent()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
-      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest, org.jwcarman.varve.anthropic.SurroundingsTest]
 - name: Count.java
   classes:
   - name: org.jwcarman.varve.anthropic.Count
@@ -3116,6 +3120,154 @@ files:
       killingTest: org.jwcarman.varve.anthropic.AnthropicProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.AnthropicProviderTest]/[nested-class:Listening]/[method:puts_a_tool_call_back_together()]
       killingTestClass: org.jwcarman.varve.anthropic.AnthropicProviderTest
       coveringTestClasses: [org.jwcarman.varve.anthropic.AnthropicProviderTest]
+- name: Surroundings.java
+  classes:
+  - name: org.jwcarman.varve.anthropic.Surroundings
+    mutants:
+    - line: 37
+      method: mayHaveCredentials
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [108]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.SurroundingsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.SurroundingsTest]/[method:with_no_credentials_are_found_out_at_once()]
+      killingTestClass: org.jwcarman.varve.anthropic.SurroundingsTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 43
+      method: lambda$mayHaveCredentials$0
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.SurroundingsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.SurroundingsTest]/[test-template:may_have_them_in_a_variable(java.lang.String)]/[test-template-invocation:#4]
+      killingTestClass: org.jwcarman.varve.anthropic.SurroundingsTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 43
+      method: lambda$mayHaveCredentials$0
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.SurroundingsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.SurroundingsTest]/[method:with_no_credentials_are_found_out_at_once()]
+      killingTestClass: org.jwcarman.varve.anthropic.SurroundingsTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 43
+      method: mayHaveCredentials
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [31]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.SurroundingsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.SurroundingsTest]/[method:with_no_credentials_are_found_out_at_once()]
+      killingTestClass: org.jwcarman.varve.anthropic.SurroundingsTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 45
+      method: lambda$mayHaveCredentials$1
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.SurroundingsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.SurroundingsTest]/[test-template:may_have_them_in_a_property(java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.varve.anthropic.SurroundingsTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 45
+      method: lambda$mayHaveCredentials$1
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.SurroundingsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.SurroundingsTest]/[method:with_no_credentials_are_found_out_at_once()]
+      killingTestClass: org.jwcarman.varve.anthropic.SurroundingsTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 45
+      method: mayHaveCredentials
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [50]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.SurroundingsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.SurroundingsTest]/[method:with_no_credentials_are_found_out_at_once()]
+      killingTestClass: org.jwcarman.varve.anthropic.SurroundingsTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 47
+      method: lambda$mayHaveCredentials$2
+      methodDesc: (Ljava/lang/String;)Ljava/nio/file/Path;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.SurroundingsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.SurroundingsTest]/[method:may_have_them_in_the_files_of_somebody_who_has_signed_in()]
+      killingTestClass: org.jwcarman.varve.anthropic.SurroundingsTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 48
+      method: lambda$mayHaveCredentials$3
+      methodDesc: (Ljava/lang/String;)Ljava/nio/file/Path;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [15]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.SurroundingsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.SurroundingsTest]/[method:may_have_them_in_the_files_of_somebody_who_has_signed_in()]
+      killingTestClass: org.jwcarman.varve.anthropic.SurroundingsTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 49
+      method: lambda$mayHaveCredentials$4
+      methodDesc: (Ljava/lang/String;)Ljava/nio/file/Path;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.SurroundingsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.SurroundingsTest]/[method:may_have_them_in_the_files_of_somebody_who_has_signed_in()]
+      killingTestClass: org.jwcarman.varve.anthropic.SurroundingsTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 51
+      method: lambda$mayHaveCredentials$5
+      methodDesc: (Ljava/nio/file/Path;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.SurroundingsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.SurroundingsTest]/[method:may_have_them_in_the_files_of_somebody_who_has_signed_in()]
+      killingTestClass: org.jwcarman.varve.anthropic.SurroundingsTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 51
+      method: lambda$mayHaveCredentials$5
+      methodDesc: (Ljava/nio/file/Path;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.SurroundingsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.SurroundingsTest]/[method:have_none_where_nobody_has_signed_in()]
+      killingTestClass: org.jwcarman.varve.anthropic.SurroundingsTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 51
+      method: mayHaveCredentials
+      methodDesc: ()Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [97]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.SurroundingsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.SurroundingsTest]/[method:may_have_them_in_the_files_of_somebody_who_has_signed_in()]
+      killingTestClass: org.jwcarman.varve.anthropic.SurroundingsTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 55
+      method: lambda$said$0
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [5]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.SurroundingsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.SurroundingsTest]/[test-template:may_have_them_in_a_variable(java.lang.String)]/[test-template-invocation:#4]
+      killingTestClass: org.jwcarman.varve.anthropic.SurroundingsTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 55
+      method: lambda$said$0
+      methodDesc: (Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [13]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.SurroundingsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.SurroundingsTest]/[method:with_no_credentials_are_found_out_at_once()]
+      killingTestClass: org.jwcarman.varve.anthropic.SurroundingsTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.SurroundingsTest]
+    - line: 55
+      method: said
+      methodDesc: (Ljava/util/function/UnaryOperator;Ljava/lang/String;)Ljava/util/Optional;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.varve.anthropic.SurroundingsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.anthropic.SurroundingsTest]/[test-template:may_have_them_in_a_variable(java.lang.String)]/[test-template-invocation:#4]
+      killingTestClass: org.jwcarman.varve.anthropic.SurroundingsTest
+      coveringTestClasses: [org.jwcarman.varve.anthropic.SurroundingsTest]
 - name: Thoughts.java
   classes:
   - name: org.jwcarman.varve.anthropic.Thoughts
