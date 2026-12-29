@@ -38,7 +38,11 @@ classPath:
 - {name: org.jwcarman.varve.VendorProperties, hash: 13959815, hierarchicalHash: d50287}
 - {name: org.jwcarman.varve.VendorProperty, hash: 297605356, hierarchicalHash: 11bd18ec}
 - {name: org.jwcarman.varve.tool.Tool, hash: 2284832473, hierarchicalHash: 882fc6d9}
-- {name: org.jwcarman.varve.tool.ToolSource, hash: 3714012710, hierarchicalHash: dd5f5626}
+- {name: org.jwcarman.varve.tool.ToolSource, hash: 248453688, hierarchicalHash: ecf1a38}
+- {name: org.jwcarman.varve.tool.ToolSourceTest, hash: 1295753011, hierarchicalHash: 4d3b9f33}
+- {name: org.jwcarman.varve.tool.ToolSourceTest$Fake, hash: 1379771073, hierarchicalHash: 9f7941f4}
+- {name: org.jwcarman.varve.tool.ToolSourceTest$Filtered, hash: 4053495433, hierarchicalHash: 13ed70dbc}
+- {name: org.jwcarman.varve.tool.ToolSourceTest$Only_some_names, hash: 609066690, hierarchicalHash: 71893df5}
 - {name: org.jwcarman.varve.tool.Toolbox, hash: 25594130, hierarchicalHash: '1868912'}
 - {name: org.jwcarman.varve.tool.ToolboxTest, hash: 3841362565, hierarchicalHash: e4f68a85}
 - {name: org.jwcarman.varve.tool.ToolboxTest$Fake, hash: 2719110776, hierarchicalHash: 18708e0fd}
@@ -55,7 +59,110 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:has_one_tool_of_each_name()]
       killingTestClass: org.jwcarman.varve.tool.ToolboxTest
-      coveringTestClasses: [org.jwcarman.varve.tool.ToolboxTest]
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest, org.jwcarman.varve.tool.ToolboxTest]
+- name: ToolSource.java
+  classes:
+  - name: org.jwcarman.varve.tool.ToolSource
+    mutants:
+    - line: 37
+      method: only
+      methodDesc: ([Ljava/lang/String;)Lorg/jwcarman/varve/tool/ToolSource;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [11]
+      status: KILLED
+      killingTest: org.jwcarman.varve.tool.ToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolSourceTest]/[nested-class:Only_some_names]/[method:keeps_those_in_the_order_of_the_source()]
+      killingTestClass: org.jwcarman.varve.tool.ToolSourceTest
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest]
+    - line: 39
+      method: lambda$only$1
+      methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/tool/Tool;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.varve.tool.ToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolSourceTest]/[nested-class:Only_some_names]/[method:keeps_those_in_the_order_of_the_source()]
+      killingTestClass: org.jwcarman.varve.tool.ToolSourceTest
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest]
+    - line: 39
+      method: lambda$only$1
+      methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/tool/Tool;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [8]
+      status: KILLED
+      killingTest: org.jwcarman.varve.tool.ToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolSourceTest]/[nested-class:Only_some_names]/[method:keeps_those_in_the_order_of_the_source()]
+      killingTestClass: org.jwcarman.varve.tool.ToolSourceTest
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest]
+    - line: 41
+      method: lambda$only$2
+      methodDesc: (Lorg/jwcarman/varve/tool/Tool;)Ljava/lang/String;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.varve.tool.ToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolSourceTest]/[nested-class:Only_some_names]/[method:keeps_those_in_the_order_of_the_source()]
+      killingTestClass: org.jwcarman.varve.tool.ToolSourceTest
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest]
+    - line: 42
+      method: lambda$only$0
+      methodDesc: (Ljava/util/List;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [34]
+      status: KILLED
+      killingTest: org.jwcarman.varve.tool.ToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolSourceTest]/[nested-class:Only_some_names]/[method:says_which_ones_there_are_not()]
+      killingTestClass: org.jwcarman.varve.tool.ToolSourceTest
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest]
+    - line: 42
+      method: lambda$only$0
+      methodDesc: (Ljava/util/List;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [34]
+      status: KILLED
+      killingTest: org.jwcarman.varve.tool.ToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolSourceTest]/[nested-class:Only_some_names]/[method:keeps_those_in_the_order_of_the_source()]
+      killingTestClass: org.jwcarman.varve.tool.ToolSourceTest
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest]
+    - line: 45
+      method: lambda$only$0
+      methodDesc: (Ljava/util/List;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [49]
+      status: KILLED
+      killingTest: org.jwcarman.varve.tool.ToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolSourceTest]/[nested-class:Only_some_names]/[method:keeps_those_in_the_order_of_the_source()]
+      killingTestClass: org.jwcarman.varve.tool.ToolSourceTest
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest]
+    - line: 52
+      method: filtered
+      methodDesc: (Ljava/util/function/Predicate;)Lorg/jwcarman/varve/tool/ToolSource;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.varve.tool.ToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolSourceTest]/[nested-class:Filtered]/[method:keeps_what_it_is_told_to()]
+      killingTestClass: org.jwcarman.varve.tool.ToolSourceTest
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest]
+    - line: 52
+      method: lambda$filtered$0
+      methodDesc: (Ljava/util/function/Predicate;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [10]
+      status: KILLED
+      killingTest: org.jwcarman.varve.tool.ToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolSourceTest]/[nested-class:Filtered]/[method:keeps_what_it_is_told_to()]
+      killingTestClass: org.jwcarman.varve.tool.ToolSourceTest
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest]
+    - line: 52
+      method: lambda$filtered$1
+      methodDesc: (Ljava/util/function/Predicate;Lorg/jwcarman/varve/tool/Tool;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.varve.tool.ToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolSourceTest]/[nested-class:Filtered]/[method:keeps_what_it_is_told_to()]
+      killingTestClass: org.jwcarman.varve.tool.ToolSourceTest
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest]
+    - line: 52
+      method: lambda$filtered$1
+      methodDesc: (Ljava/util/function/Predicate;Lorg/jwcarman/varve/tool/Tool;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.varve.tool.ToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolSourceTest]/[nested-class:Filtered]/[method:keeps_what_it_is_told_to()]
+      killingTestClass: org.jwcarman.varve.tool.ToolSourceTest
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest]
 - name: Toolbox.java
   classes:
   - name: org.jwcarman.varve.tool.Toolbox
@@ -68,7 +175,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:has_one_tool_of_each_name()]
       killingTestClass: org.jwcarman.varve.tool.ToolboxTest
-      coveringTestClasses: [org.jwcarman.varve.tool.ToolboxTest]
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest, org.jwcarman.varve.tool.ToolboxTest]
     - line: 39
       method: <init>
       methodDesc: (Ljava/util/List;)V
@@ -77,7 +184,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:has_one_tool_of_each_name()]
       killingTestClass: org.jwcarman.varve.tool.ToolboxTest
-      coveringTestClasses: [org.jwcarman.varve.tool.ToolboxTest]
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest, org.jwcarman.varve.tool.ToolboxTest]
     - line: 41
       method: <init>
       methodDesc: (Ljava/util/List;)V
@@ -86,7 +193,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:has_one_tool_of_each_name()]
       killingTestClass: org.jwcarman.varve.tool.ToolboxTest
-      coveringTestClasses: [org.jwcarman.varve.tool.ToolboxTest]
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest, org.jwcarman.varve.tool.ToolboxTest]
     - line: 41
       method: <init>
       methodDesc: (Ljava/util/List;)V
@@ -95,7 +202,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:has_one_tool_of_each_name()]
       killingTestClass: org.jwcarman.varve.tool.ToolboxTest
-      coveringTestClasses: [org.jwcarman.varve.tool.ToolboxTest]
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest, org.jwcarman.varve.tool.ToolboxTest]
     - line: 52
       method: of
       methodDesc: ([Lorg/jwcarman/varve/tool/ToolSource;)Lorg/jwcarman/varve/tool/Toolbox;
@@ -104,7 +211,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:tells_the_model_when_it_made_a_name_up()]
       killingTestClass: org.jwcarman.varve.tool.ToolboxTest
-      coveringTestClasses: [org.jwcarman.varve.tool.ToolboxTest]
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest, org.jwcarman.varve.tool.ToolboxTest]
     - line: 60
       method: lambda$of$0
       methodDesc: (Lorg/jwcarman/varve/tool/ToolSource;)Ljava/util/stream/Stream;
@@ -113,7 +220,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:has_one_tool_of_each_name()]
       killingTestClass: org.jwcarman.varve.tool.ToolboxTest
-      coveringTestClasses: [org.jwcarman.varve.tool.ToolboxTest]
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest, org.jwcarman.varve.tool.ToolboxTest]
     - line: 60
       method: of
       methodDesc: (Ljava/util/List;)Lorg/jwcarman/varve/tool/Toolbox;
@@ -122,7 +229,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:tells_the_model_when_it_made_a_name_up()]
       killingTestClass: org.jwcarman.varve.tool.ToolboxTest
-      coveringTestClasses: [org.jwcarman.varve.tool.ToolboxTest]
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest, org.jwcarman.varve.tool.ToolboxTest]
     - line: 65
       method: descriptors
       methodDesc: ()Ljava/util/List;
@@ -140,7 +247,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:tells_the_model_when_it_made_a_name_up()]
       killingTestClass: org.jwcarman.varve.tool.ToolboxTest
-      coveringTestClasses: [org.jwcarman.varve.tool.ToolboxTest]
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest, org.jwcarman.varve.tool.ToolboxTest]
     - line: 74
       method: call
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;)Lorg/jwcarman/varve/ToolResult;
@@ -149,7 +256,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:does_not_hide_that_something_broke()]
       killingTestClass: org.jwcarman.varve.tool.ToolboxTest
-      coveringTestClasses: [org.jwcarman.varve.tool.ToolboxTest]
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest, org.jwcarman.varve.tool.ToolboxTest]
     - line: 74
       method: call
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;)Lorg/jwcarman/varve/ToolResult;
@@ -158,4 +265,4 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:tells_the_model_when_it_made_a_name_up()]
       killingTestClass: org.jwcarman.varve.tool.ToolboxTest
-      coveringTestClasses: [org.jwcarman.varve.tool.ToolboxTest]
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest, org.jwcarman.varve.tool.ToolboxTest]
