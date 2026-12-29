@@ -324,6 +324,25 @@ class OpenAiChatProviderTest {
   @Nested
   class Content {
 
+    @Test
+    void of_a_turn_that_is_over_has_the_calls_it_made() throws Exception {
+      var call = new ToolCall("c0", "read", "{}");
+      var earlier =
+          Turn.of("Who are you?")
+              .with(new ToolCalls(List.of(call), USAGE).with(List.of(ToolResult.of(call, "Badge"))))
+              .ended(new Result.Answered(List.of(new Text("A clerk."))));
+      var body = sent(HOW_MANY.withHistory(List.of(earlier)));
+      assertThat(messages(body))
+          .containsExactly(
+              "system: Count things.",
+              "user: Who are you?",
+              "assistant: ",
+              "tool: Badge",
+              "assistant: A clerk.",
+              "user: How many?");
+      assertThat(body.at("/messages/2/tool_calls/0/id").asText()).isEqualTo("c0");
+    }
+
     private final Media picture = Media.of("image/png", new byte[] {1, 2, 3});
     private final Media paper =
         Media.of("application/pdf", new byte[] {4, 5, 6}).named("order.pdf");
@@ -516,7 +535,8 @@ class OpenAiChatProviderTest {
           """;
       assertThat(asked(it -> respond(it, 400, body)))
           .isInstanceOfSatisfying(
-              Refusal.class, it -> assertThat(it.reason()).contains("modify your prompt"));
+              Refusal.class,
+              it -> assertThat(it.reason()).contains("modify your prompt").doesNotContain("null"));
     }
 
     @Test

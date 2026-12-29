@@ -102,9 +102,9 @@ class InferenceContextTest {
 
     @Test
     void stays_in_the_list_it_came_from() {
-      var record = new ArrayList<>(List.of(who, refused));
-      InferenceContext.of("Help.", "How many?").withHistory(record);
-      assertThat(record).containsExactly(who, refused);
+      var turns = new ArrayList<>(List.of(who, refused));
+      InferenceContext.of("Help.", "How many?").withHistory(turns);
+      assertThat(turns).containsExactly(who, refused);
     }
 
     @Test
