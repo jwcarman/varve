@@ -28,6 +28,7 @@ import org.jwcarman.varve.VendorProperty;
 /** What there is to say about one provider that speaks Anthropic's Messages API. */
 public final class AnthropicProviderConfig {
 
+  private final Surroundings surroundings;
   private AnthropicClient client;
   private boolean fromEnv;
   private String apiKey;
@@ -35,7 +36,13 @@ public final class AnthropicProviderConfig {
   private Duration timeout;
   private final Map<String, String> properties = new LinkedHashMap<>();
 
-  AnthropicProviderConfig() {}
+  AnthropicProviderConfig() {
+    this(Surroundings.REAL);
+  }
+
+  AnthropicProviderConfig(Surroundings surroundings) {
+    this.surroundings = surroundings;
+  }
 
   /** Uses whatever the SDK finds in the environment, except where this says otherwise. */
   public AnthropicProviderConfig fromEnv() {
@@ -93,8 +100,14 @@ public final class AnthropicProviderConfig {
   }
 
   private AnthropicClient newClient() {
-    if (!fromEnv && (apiKey == null || apiKey.isBlank())) {
+    boolean keyed = apiKey != null && !apiKey.isBlank();
+    if (!fromEnv && !keyed) {
       throw new IllegalStateException("say apiKey(...), fromEnv() or client(...)");
+    }
+    if (!keyed && !surroundings.mayHaveCredentials()) {
+      throw new IllegalStateException(
+          "there are no credentials for Anthropic: set ANTHROPIC_API_KEY or ANTHROPIC_AUTH_TOKEN,"
+              + " sign in with a profile, or say apiKey(...) or client(...)");
     }
     var builder = AnthropicOkHttpClient.builder();
     if (fromEnv) {
