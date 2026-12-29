@@ -269,7 +269,6 @@ class OpenAiChatProviderTest {
               "user: <summary kind=\"spring\">\nThey sell chairs.\n</summary>",
               "user: Who are you?",
               "assistant: A clerk.",
-              "system: A previous message was withdrawn and is no longer available.",
               "user: Still there?",
               "system: The previous attempt to answer did not complete.",
               """
@@ -316,7 +315,7 @@ class OpenAiChatProviderTest {
     void shows_the_model_its_own_calls_as_calls() throws Exception {
       var context =
           full.with(new ToolCalls(List.of(call), USAGE).with(List.of(ToolResult.of(call, "10"))));
-      var asked = sent(context).get("messages").get(8);
+      var asked = sent(context).get("messages").get(7);
       assertThat(asked.at("/tool_calls/0/id").asText()).isEqualTo("c1");
       assertThat(asked.at("/tool_calls/0/function/arguments").asText()).isEqualTo("{\"count\":1}");
     }
@@ -324,6 +323,25 @@ class OpenAiChatProviderTest {
 
   @Nested
   class Content {
+
+    @Test
+    void of_a_turn_that_is_over_has_the_calls_it_made() throws Exception {
+      var call = new ToolCall("c0", "read", "{}");
+      var earlier =
+          Turn.of("Who are you?")
+              .with(new ToolCalls(List.of(call), USAGE).with(List.of(ToolResult.of(call, "Badge"))))
+              .ended(new Result.Answered(List.of(new Text("A clerk."))));
+      var body = sent(HOW_MANY.withHistory(List.of(earlier)));
+      assertThat(messages(body))
+          .containsExactly(
+              "system: Count things.",
+              "user: Who are you?",
+              "assistant: ",
+              "tool: Badge",
+              "assistant: A clerk.",
+              "user: How many?");
+      assertThat(body.at("/messages/2/tool_calls/0/id").asText()).isEqualTo("c0");
+    }
 
     private final Media picture = Media.of("image/png", new byte[] {1, 2, 3});
     private final Media paper =
@@ -482,6 +500,43 @@ class OpenAiChatProviderTest {
       String no = "{\"role\":\"assistant\",\"content\":null,\"refusal\":\"I will not.\"}";
       assertThat(asked(it -> respond(it, 200, whole(no, "stop"))))
           .isEqualTo(new Refusal("I will not.", USAGE));
+    }
+
+    @ParameterizedTest
+    @ValueSource(
+        strings = {
+          "{\"role\":\"assistant\",\"content\":\"To make one, first\"}",
+          "{\"role\":\"assistant\",\"content\":null}",
+          """
+          {"role":"assistant","content":null,"tool_calls":[{"index":0,"id":"c1","type":"function",\
+          "function":{"name":"read","arguments":"{}"}}]}\
+          """
+        })
+    void includes_being_stopped_by_a_filter_however_far_it_got(String message) throws Exception {
+      var refused = new Refusal("content_filter", USAGE);
+      assertThat(asked(it -> respond(it, 200, whole(message, "content_filter"))))
+          .isEqualTo(refused);
+      try (var vendor =
+          new FakeOpenAi(it -> stream(it, piece(message, "\"content_filter\""), USED, "[DONE]"))) {
+        assertThat(
+                OpenAiChatProvider.of(it -> it.client(vendor.client))
+                    .infer(HOW_MANY, OPTIONS, new Page()))
+            .isEqualTo(refused);
+      }
+    }
+
+    /** Azure's way of saying so before the model has seen it. */
+    @Test
+    void includes_a_question_that_a_filter_did_not_let_through() throws Exception {
+      String body =
+          """
+          {"error":{"message":"Please modify your prompt.","type":null,"param":"prompt",\
+          "code":"content_filter","status":400}}\
+          """;
+      assertThat(asked(it -> respond(it, 400, body)))
+          .isInstanceOfSatisfying(
+              Refusal.class,
+              it -> assertThat(it.reason()).contains("modify your prompt").doesNotContain("null"));
     }
 
     @Test

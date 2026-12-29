@@ -10,7 +10,7 @@ description: What each kind of result means, and which failures are worth anothe
 | `Answer` | the model is finished |
 | `ToolCalls` | it wants something done first |
 | `Truncated` | the answer ran out of room. Raise `withMaxOutputTokens`. |
-| `Refusal` | the model or its vendor will not answer this |
+| `Refusal` | the model or its vendor will not answer this. [End the turn as refused](context.md#when-a-turn-is-refused). |
 | `Failure` | there is no answer |
 
 ## Failures

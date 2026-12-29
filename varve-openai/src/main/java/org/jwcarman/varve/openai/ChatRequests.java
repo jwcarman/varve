@@ -16,7 +16,6 @@
 package org.jwcarman.varve.openai;
 
 import static org.jwcarman.varve.Rendering.FAILED_TURN;
-import static org.jwcarman.varve.Rendering.REFUSED_TURN;
 import static org.jwcarman.varve.Rendering.ambient;
 import static org.jwcarman.varve.Rendering.joined;
 import static org.jwcarman.varve.Rendering.known;
@@ -128,18 +127,12 @@ final class ChatRequests {
   }
 
   private static void over(ChatCompletionCreateParams.Builder params, Turn turn) {
-    switch (turn.result().orElseThrow()) {
-      case Result.Answered(var content) -> {
-        params.addMessage(user("", turn.input(), ""));
-        turn.exchanges().forEach(exchange -> exchange(params, exchange));
-        params.addAssistantMessage(said(content));
-      }
-      case Result.Failed() -> {
-        params.addMessage(user("", turn.input(), ""));
-        turn.exchanges().forEach(exchange -> exchange(params, exchange));
-        params.addSystemMessage(FAILED_TURN);
-      }
-      case Result.Refused() -> params.addSystemMessage(REFUSED_TURN);
+    params.addMessage(user("", turn.input(), ""));
+    turn.exchanges().forEach(exchange -> exchange(params, exchange));
+    if (turn.result().orElseThrow() instanceof Result.Answered(var content)) {
+      params.addAssistantMessage(said(content));
+    } else {
+      params.addSystemMessage(FAILED_TURN);
     }
   }
 

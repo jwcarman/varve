@@ -286,9 +286,6 @@ record MessagesRequests(AnthropicSettings settings) {
 
   private static void over(List<Draft> drafts, Turn turn) {
     var result = turn.result().orElseThrow();
-    if (result instanceof Result.Refused) {
-      return;
-    }
     var opening = Draft.user();
     turn.input().forEach(it -> add(opening, it));
     drafts.add(opening);

@@ -15,8 +15,11 @@
  */
 package org.jwcarman.varve;
 
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 import java.util.List;
 import java.util.Objects;
+import org.jwcarman.varve.Turn.Result.Refused;
 
 /**
  * Everything the model gets to know, in strata. What changes least comes first.
@@ -28,7 +31,8 @@ import java.util.Objects;
  * @param instructions what it is for, and how to behave
  * @param tools what it may ask for
  * @param summaries stand in for turns too old to include
- * @param history turns that are over, oldest first
+ * @param history turns that are over, oldest first. One that was {@link Refused} is left out whole,
+ *     since the vendor would refuse whatever it is sent with, so keep the record somewhere else.
  * @param state how things stand, whatever the input is
  * @param memory what was recalled because it bears on the input
  * @param activeTurn the turn that needs a result. It comes last because it is all that grows: from
@@ -44,6 +48,8 @@ public record InferenceContext(
     List<Section> memory,
     Turn activeTurn) {
 
+  private static final Logger LOG = System.getLogger(InferenceContext.class.getName());
+
   public InferenceContext {
     Check.required(instructions, "instructions");
     tools = List.copyOf(tools);
@@ -58,9 +64,28 @@ public record InferenceContext(
     if (history.stream().anyMatch(turn -> turn.result().isEmpty())) {
       throw new IllegalArgumentException("a turn in the history is not over");
     }
+    history = withoutRefused(history);
     if (activeTurn.result().isPresent()) {
       throw new IllegalArgumentException("the active turn is already over");
     }
+  }
+
+  /** Here, so that it is the same for every vendor, and nobody can forget it. */
+  private static List<Turn> withoutRefused(List<Turn> history) {
+    var kept =
+        history.stream()
+            .filter(turn -> turn.result().filter(Refused.class::isInstance).isEmpty())
+            .toList();
+    int refused = history.size() - kept.size();
+    if (refused > 0) {
+      // Not a warning: it is as it should be, and is so again on every call from now on.
+      LOG.log(
+          Level.DEBUG,
+          "Left {0} of {1} turns out of the history, since they were refused",
+          refused,
+          history.size());
+    }
+    return kept;
   }
 
   /** The least a model can be given. */

@@ -23,11 +23,14 @@ import com.openai.errors.OpenAIRetryableException;
 import com.openai.errors.OpenAIServiceException;
 import com.openai.errors.RateLimitException;
 import com.openai.errors.SseException;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Supplier;
+import org.jwcarman.varve.InferenceResult;
 import org.jwcarman.varve.InferenceResult.Failure;
 import org.jwcarman.varve.InferenceResult.Failure.Kind;
+import org.jwcarman.varve.InferenceResult.Refusal;
 import org.jwcarman.varve.Usage;
 
 /** What it means when OpenAI's client, or the server behind it, says that something went wrong. */
@@ -39,14 +42,32 @@ final class OpenAiFailures {
   /** Comes as if it were a rate limit, but waiting does not help. */
   private static final String NO_MONEY = "insufficient_quota";
 
+  /** It is what was asked that is not allowed, and it would not be next time. */
+  private static final Set<String> REFUSED =
+      Set.of(
+          "bio_policy",
+          "content_policy_violation",
+          "image_content_policy_violation",
+          // Azure's, for what was asked. What was answered ends with it instead.
+          "content_filter");
+
+  /** Either it is not allowed, or it makes no sense. Only the message says which. */
+  private static final String EITHER = "invalid_prompt";
+
   private static final Set<Integer> TRY_AGAIN = Set.of(408, 409);
 
   private OpenAiFailures() {}
 
-  static Failure of(OpenAIException e, Usage usage) {
+  static InferenceResult of(OpenAIException e, Usage usage) {
     // The SDK says only that a request failed, and leaves why to the cause.
-    String reason = e.getCause() == null ? e.getMessage() : e.getMessage() + ": " + e.getCause();
-    return new Failure(kind(e), String.valueOf(reason), usage);
+    String reason =
+        e.getCause() == null
+            ? String.valueOf(e.getMessage())
+            : e.getMessage() + ": " + e.getCause();
+    if (e instanceof OpenAIServiceException it && refused(code(it), reason)) {
+      return new Refusal(reason, usage);
+    }
+    return new Failure(kind(e), reason, usage);
   }
 
   private static Kind kind(OpenAIException e) {
@@ -78,8 +99,16 @@ final class OpenAiFailures {
   }
 
   /** For an error that arrives as if it were an answer. */
-  static Failure of(String code, String message, Usage usage) {
-    return new Failure(kind(code), code + ": " + message, usage);
+  static InferenceResult of(String code, String message, Usage usage) {
+    String reason = code + ": " + message;
+    return refused(code, message)
+        ? new Refusal(reason, usage)
+        : new Failure(kind(code), reason, usage);
+  }
+
+  private static boolean refused(String code, String message) {
+    return REFUSED.contains(code)
+        || code.equals(EITHER) && message.toLowerCase(Locale.ROOT).contains("policy");
   }
 
   private static Kind kind(String code) {

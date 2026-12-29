@@ -94,10 +94,13 @@ public record Turn(
       }
     }
 
-    /** There was never an answer. */
+    /** There was never an answer. The input is still sent, and the model is told. */
     record Failed() implements Result {}
 
-    /** The vendor would not have the input, and would not again, so it is left out. */
+    /**
+     * The vendor would not have it, and would not again. The whole turn is left out of what is sent
+     * from now on, what its tools did included.
+     */
     record Refused() implements Result {}
   }
 }

@@ -20,9 +20,16 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
 
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Handler;
+import java.util.logging.Level;
+import java.util.logging.LogRecord;
+import java.util.logging.Logger;
+import java.util.logging.SimpleFormatter;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.jwcarman.varve.Block.Commentary;
 import org.jwcarman.varve.Block.Media;
@@ -37,6 +44,8 @@ import org.jwcarman.varve.InferenceResult.Refusal;
 import org.jwcarman.varve.InferenceResult.ToolCalls;
 import org.jwcarman.varve.InferenceResult.Truncated;
 import org.jwcarman.varve.Turn.Result.Answered;
+import org.jwcarman.varve.Turn.Result.Failed;
+import org.jwcarman.varve.Turn.Result.Refused;
 
 /** What cannot be asked is found out before a vendor is. */
 @DisplayNameGeneration(ReplaceUnderscores.class)
@@ -71,6 +80,82 @@ class InferenceContextTest {
     assertThat(context.withHistory(List.of(ended)).history()).containsExactly(ended);
     assertThatThrownBy(() -> context.withActiveTurn(ended))
         .isInstanceOf(IllegalArgumentException.class);
+  }
+
+  @Nested
+  class A_refused_turn {
+
+    private final Turn who = Turn.of("Who?").ended(new Answered(List.of(new Text("Ada"))));
+    private final Turn failed = Turn.of("Where?").ended(new Failed());
+    private final Turn refused =
+        Turn.of("Something awful")
+            .with(CALLS.with(List.of(ToolResult.of(ORDER, "10"), ToolResult.of(RECEIPT, "11"))))
+            .ended(new Refused());
+
+    @Test
+    void is_left_out_whole_and_the_others_keep_their_order() {
+      var context =
+          InferenceContext.of("Help.", "How many?")
+              .withHistory(List.of(refused, who, refused, failed, refused));
+      assertThat(context.history()).containsExactly(who, failed);
+    }
+
+    @Test
+    void stays_in_the_list_it_came_from() {
+      var turns = new ArrayList<>(List.of(who, refused));
+      InferenceContext.of("Help.", "How many?").withHistory(turns);
+      assertThat(turns).containsExactly(who, refused);
+    }
+
+    @Test
+    void is_mentioned_once_without_what_was_said() {
+      var log = Logger.getLogger(InferenceContext.class.getName());
+      var heard = new ArrayList<LogRecord>();
+      var handler = new Listening(heard);
+      var before = log.getLevel();
+      log.setLevel(Level.FINE);
+      log.addHandler(handler);
+      try {
+        InferenceContext.of("Help.", "How many?")
+            .withHistory(List.of(who, failed))
+            .withHistory(List.of(refused, who, refused))
+            .withState(List.of(new Section("clock", "Noon.")));
+      } finally {
+        log.removeHandler(handler);
+        log.setLevel(before);
+      }
+      assertThat(heard)
+          .singleElement()
+          .satisfies(it -> {
+            assertThat(it.getLevel()).isEqualTo(Level.FINE);
+            assertThat(new SimpleFormatter().formatMessage(it))
+                .isEqualTo("Left 2 of 3 turns out of the history, since they were refused");
+          });
+    }
+  }
+
+  private static final class Listening extends Handler {
+
+    private final List<LogRecord> heard;
+
+    Listening(List<LogRecord> heard) {
+      this.heard = heard;
+    }
+
+    @Override
+    public void publish(LogRecord entry) {
+      heard.add(entry);
+    }
+
+    @Override
+    public void flush() {
+      // Nothing is held back.
+    }
+
+    @Override
+    public void close() {
+      // Nothing is open.
+    }
   }
 
   @Test

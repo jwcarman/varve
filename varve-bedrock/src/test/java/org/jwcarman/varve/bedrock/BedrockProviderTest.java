@@ -562,6 +562,16 @@ class BedrockProviderTest {
           .isTrue();
     }
 
+    @Test
+    void does_not_mention_tools_that_only_a_refused_turn_called() throws Exception {
+      var refused =
+          Turn.of("Something awful").with(exchange("c0", "a recipe")).ended(new Result.Refused());
+      var body =
+          sent(InferenceContext.of("Count things.", "How many?").withHistory(List.of(refused)));
+      assertThat(body.has("toolConfig")).isFalse();
+      assertThat(body.toString()).doesNotContain("awful", "recipe");
+    }
+
     /** Bedrock turns away calls in the history if no tool is there now. */
     @Test
     void still_mentions_tools_that_were_called_when_there_are_none_any_more() throws Exception {

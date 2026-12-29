@@ -58,8 +58,29 @@ End it, and add it to the history:
 var finished = context.activeTurn().ended(new Answered(answer.content()));
 ```
 
-Use `new Failed()` for a turn that never had an answer, and `new Refused()` for one the vendor would
-not accept.
+Use `new Failed()` for a turn that never had an answer. Its input is still sent, and the model is told
+that the attempt did not complete.
+
+### When a turn is refused
+
+If the result is a `Refusal`, end the turn with `new Refused()`:
+
+```java
+case Refusal refusal -> turns.add(context.activeTurn().ended(new Refused()));
+```
+
+A model that is shown something it has refused may go on refusing, whatever it is asked next. So an
+`InferenceContext` leaves a refused turn out of its history: the input, the tool calls and their
+results. This is the same for every vendor. How many were left out is logged at debug level.
+
+- **Do not end it as `Failed`.** Its input would be sent again with every call.
+- **Keep your own list of turns.** `withHistory` does not change it, but `context.history()` no longer
+  has the refused ones.
+- **The model forgets what the tools did.** If one of them changed something before the refusal, say so
+  another way, for example in `state`.
+- **If every turn is refused, the turns may not be the reason.** It could be the instructions, a tool,
+  a summary, `state` or `memory`, which are sent with each of them. Try the same instructions and tools
+  with a harmless question.
 
 Keep the blocks of an answer as they came. Some are `VendorData`, such as a model's private reasoning,
 which only its own vendor can read. The others leave it out, so one history works with all of them.

@@ -16,7 +16,6 @@
 package org.jwcarman.varve.openai;
 
 import static org.jwcarman.varve.Rendering.FAILED_TURN;
-import static org.jwcarman.varve.Rendering.REFUSED_TURN;
 import static org.jwcarman.varve.Rendering.ambient;
 import static org.jwcarman.varve.Rendering.joined;
 import static org.jwcarman.varve.Rendering.known;
@@ -151,10 +150,6 @@ record ResponsesRequests(String vendor, OpenAiSettings settings) {
 
   private void over(List<ResponseInputItem> items, Turn turn) {
     var result = turn.result().orElseThrow();
-    if (result instanceof Result.Refused) {
-      items.add(message(EasyInputMessage.Role.SYSTEM, REFUSED_TURN));
-      return;
-    }
     items.add(user("", turn.input(), ""));
     turn.exchanges().forEach(exchange -> exchange(items, exchange, false));
     items.add(
