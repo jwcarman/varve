@@ -12,8 +12,10 @@ classPath:
 - {name: org.jwcarman.varve.Check, hash: 3478959123, hierarchicalHash: cf5cb413}
 - {name: org.jwcarman.varve.Customizer, hash: 2195674281, hierarchicalHash: 82df54a9}
 - {name: org.jwcarman.varve.Exchange, hash: 4112124572, hierarchicalHash: f51a0a9c}
-- {name: org.jwcarman.varve.InferenceContext, hash: 634071699, hierarchicalHash: 25cb2a93}
-- {name: org.jwcarman.varve.InferenceContextTest, hash: 722831627, hierarchicalHash: 2b15890b}
+- {name: org.jwcarman.varve.InferenceContext, hash: 1157171327, hierarchicalHash: 44f9087f}
+- {name: org.jwcarman.varve.InferenceContextTest, hash: 3477125640, hierarchicalHash: cf40ba08}
+- {name: org.jwcarman.varve.InferenceContextTest$A_refused_turn, hash: 2328473865, hierarchicalHash: 15a0a6b11}
+- {name: org.jwcarman.varve.InferenceContextTest$Listening, hash: 3273650323, hierarchicalHash: 19260aa9b}
 - {name: org.jwcarman.varve.InferenceNarrator, hash: 2082233032, hierarchicalHash: 7c1c5ac8}
 - {name: org.jwcarman.varve.InferenceOptions, hash: 2534885853, hierarchicalHash: 971749dd}
 - {name: org.jwcarman.varve.InferenceProvider, hash: 1769318561, hierarchicalHash: 6975a8a1}
@@ -24,7 +26,7 @@ classPath:
 - {name: org.jwcarman.varve.InferenceResult$Refusal, hash: 2723994295, hierarchicalHash: e94095d4}
 - {name: org.jwcarman.varve.InferenceResult$ToolCalls, hash: 2162378081, hierarchicalHash: c7c7007e}
 - {name: org.jwcarman.varve.InferenceResult$Truncated, hash: 2355264779, hierarchicalHash: d3463828}
-- {name: org.jwcarman.varve.Rendering, hash: 424595168, hierarchicalHash: 194ecee0}
+- {name: org.jwcarman.varve.Rendering, hash: 3940200531, hierarchicalHash: eadab053}
 - {name: org.jwcarman.varve.Schema, hash: 3196473737, hierarchicalHash: be865189}
 - {name: org.jwcarman.varve.Section, hash: 3709886658, hierarchicalHash: dd2060c2}
 - {name: org.jwcarman.varve.ToolChoice, hash: 354544280, hierarchicalHash: 1521ea98}
@@ -34,7 +36,7 @@ classPath:
 - {name: org.jwcarman.varve.Turn$Result, hash: 1128885912, hierarchicalHash: 599df967}
 - {name: org.jwcarman.varve.Turn$Result$Answered, hash: 2232356777, hierarchicalHash: c8587e41}
 - {name: org.jwcarman.varve.Turn$Result$Failed, hash: 3625011192, hierarchicalHash: 11b5ab690}
-- {name: org.jwcarman.varve.Turn$Result$Refused, hash: 3615443776, hierarchicalHash: 11ac8b9d8}
+- {name: org.jwcarman.varve.Turn$Result$Refused, hash: 3771353932, hierarchicalHash: 12413b9e4}
 - {name: org.jwcarman.varve.Usage, hash: 4068621485, hierarchicalHash: f2823cad}
 - {name: org.jwcarman.varve.VendorProperties, hash: 13959815, hierarchicalHash: d50287}
 - {name: org.jwcarman.varve.VendorProperty, hash: 297605356, hierarchicalHash: 11bd18ec}
@@ -335,14 +337,14 @@ files:
   classes:
   - name: org.jwcarman.varve.InferenceContext
     mutants:
-    - line: 48
+    - line: 54
       method: <init>
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lorg/jwcarman/varve/Turn;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [9]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
-    - line: 55
+    - line: 61
       method: <init>
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lorg/jwcarman/varve/Turn;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
@@ -351,7 +353,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:tools_are_told_apart_by_name()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
-    - line: 55
+    - line: 61
       method: <init>
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lorg/jwcarman/varve/Turn;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
@@ -360,7 +362,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:tools_are_told_apart_by_name()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
-    - line: 58
+    - line: 64
       method: <init>
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lorg/jwcarman/varve/Turn;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -369,7 +371,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:only_the_active_turn_is_still_going()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
-    - line: 58
+    - line: 64
       method: lambda$new$0
       methodDesc: (Lorg/jwcarman/varve/Turn;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -378,7 +380,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:only_the_active_turn_is_still_going()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
-    - line: 58
+    - line: 64
       method: lambda$new$0
       methodDesc: (Lorg/jwcarman/varve/Turn;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -387,25 +389,88 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:only_the_active_turn_is_still_going()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
-    - line: 61
+    - line: 68
       method: <init>
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lorg/jwcarman/varve/Turn;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [82]
+      indexes: [87]
       status: KILLED
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:only_the_active_turn_is_still_going()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
-    - line: 61
+    - line: 68
       method: <init>
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lorg/jwcarman/varve/Turn;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [82]
+      indexes: [87]
       status: KILLED
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:tools_are_told_apart_by_name()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
-    - line: 68
+    - line: 77
+      method: lambda$withoutRefused$0
+      methodDesc: (Lorg/jwcarman/varve/Turn;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:only_the_active_turn_is_still_going()]
+      killingTestClass: org.jwcarman.varve.InferenceContextTest
+      coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
+    - line: 77
+      method: lambda$withoutRefused$0
+      methodDesc: (Lorg/jwcarman/varve/Turn;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[nested-class:A_refused_turn]/[method:is_left_out_whole_and_the_others_keep_their_order()]
+      killingTestClass: org.jwcarman.varve.InferenceContextTest
+      coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
+    - line: 79
+      method: withoutRefused
+      methodDesc: (Ljava/util/List;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+      indexes: [21]
+      status: KILLED
+      killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[nested-class:A_refused_turn]/[method:is_mentioned_once_without_what_was_said()]
+      killingTestClass: org.jwcarman.varve.InferenceContextTest
+      coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
+    - line: 80
+      method: withoutRefused
+      methodDesc: (Ljava/util/List;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [26]
+      status: KILLED
+      killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[nested-class:A_refused_turn]/[method:is_mentioned_once_without_what_was_said()]
+      killingTestClass: org.jwcarman.varve.InferenceContextTest
+      coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
+    - line: 80
+      method: withoutRefused
+      methodDesc: (Ljava/util/List;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [26]
+      status: KILLED
+      killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[nested-class:A_refused_turn]/[method:is_mentioned_once_without_what_was_said()]
+      killingTestClass: org.jwcarman.varve.InferenceContextTest
+      coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
+    - line: 82
+      method: withoutRefused
+      methodDesc: (Ljava/util/List;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [51]
+      status: KILLED
+      killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[nested-class:A_refused_turn]/[method:is_mentioned_once_without_what_was_said()]
+      killingTestClass: org.jwcarman.varve.InferenceContextTest
+      coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
+    - line: 88
+      method: withoutRefused
+      methodDesc: (Ljava/util/List;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [56]
+      status: KILLED
+      killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:only_the_active_turn_is_still_going()]
+      killingTestClass: org.jwcarman.varve.InferenceContextTest
+      coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
+    - line: 93
       method: of
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Lorg/jwcarman/varve/InferenceContext;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -414,7 +479,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:tools_are_told_apart_by_name()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
-    - line: 74
+    - line: 99
       method: with
       methodDesc: (Lorg/jwcarman/varve/Exchange;)Lorg/jwcarman/varve/InferenceContext;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -423,21 +488,21 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:what_the_model_said_while_asking_keeps_its_order()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
-    - line: 78
+    - line: 103
       method: withTools
       methodDesc: (Ljava/util/List;)Lorg/jwcarman/varve/InferenceContext;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [19]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 82
+    - line: 107
       method: withSummaries
       methodDesc: (Ljava/util/List;)Lorg/jwcarman/varve/InferenceContext;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [19]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 86
+    - line: 111
       method: withHistory
       methodDesc: (Ljava/util/List;)Lorg/jwcarman/varve/InferenceContext;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -446,21 +511,21 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:only_the_active_turn_is_still_going()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
-    - line: 90
+    - line: 115
       method: withState
       methodDesc: (Ljava/util/List;)Lorg/jwcarman/varve/InferenceContext;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [19]
-      status: NO_COVERAGE
-      coveringTestClasses: []
-    - line: 94
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
+    - line: 119
       method: withMemory
       methodDesc: (Ljava/util/List;)Lorg/jwcarman/varve/InferenceContext;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [19]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 98
+    - line: 123
       method: withActiveTurn
       methodDesc: (Lorg/jwcarman/varve/Turn;)Lorg/jwcarman/varve/InferenceContext;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -469,7 +534,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:what_the_model_said_while_asking_keeps_its_order()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
-    - line: 103
+    - line: 128
       method: withAmbient
       methodDesc: (Ljava/util/List;)Lorg/jwcarman/varve/InferenceContext;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -675,7 +740,7 @@ files:
   classes:
   - name: org.jwcarman.varve.Rendering
     mutants:
-    - line: 63
+    - line: 59
       method: written
       methodDesc: (Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -684,7 +749,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:a_text_cannot_break_out_of_its_tag()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
-    - line: 65
+    - line: 61
       method: lambda$written$0
       methodDesc: (Ljava/lang/String;Lorg/jwcarman/varve/Section;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -693,7 +758,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:a_text_cannot_break_out_of_its_tag()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
-    - line: 71
+    - line: 67
       method: inert
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -702,14 +767,14 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:a_text_cannot_break_out_of_its_tag()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
-    - line: 76
+    - line: 72
       method: known
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [20]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 86
+    - line: 82
       method: ambient
       methodDesc: (Lorg/jwcarman/varve/Turn;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -718,7 +783,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:only_what_has_changed_is_said_again()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
-    - line: 88
+    - line: 84
       method: lambda$ambient$0
       methodDesc: (Ljava/util/Map;Ljava/util/List;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -727,7 +792,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:only_what_has_changed_is_said_again()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
-    - line: 96
+    - line: 92
       method: news
       methodDesc: (Ljava/util/List;Ljava/util/Map;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -736,7 +801,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:only_what_has_changed_is_said_again()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
-    - line: 96
+    - line: 92
       method: news
       methodDesc: (Ljava/util/List;Ljava/util/Map;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -745,7 +810,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:only_what_has_changed_is_said_again()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
-    - line: 100
+    - line: 96
       method: news
       methodDesc: (Ljava/util/List;Ljava/util/Map;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -754,98 +819,98 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:only_what_has_changed_is_said_again()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
-    - line: 105
+    - line: 101
       method: joined
       methodDesc: ([Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [11]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 105
+    - line: 101
       method: lambda$joined$0
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [5]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 105
+    - line: 101
       method: lambda$joined$0
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
       indexes: [13]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 110
+    - line: 106
       method: omitted
       methodDesc: (Lorg/jwcarman/varve/Block$Media;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [17]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 119
+    - line: 115
       method: said
       methodDesc: (Ljava/util/List;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [16]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 121
+    - line: 117
       method: lambda$said$0
       methodDesc: (Lorg/jwcarman/varve/Block;Ljava/util/function/Consumer;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
       indexes: [16]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 122
+    - line: 118
       method: lambda$said$0
       methodDesc: (Lorg/jwcarman/varve/Block;Ljava/util/function/Consumer;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [43]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 123
+    - line: 119
       method: lambda$said$0
       methodDesc: (Lorg/jwcarman/varve/Block;Ljava/util/function/Consumer;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [63]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 124
+    - line: 120
       method: lambda$said$0
       methodDesc: (Lorg/jwcarman/varve/Block;Ljava/util/function/Consumer;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [75]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 125
+    - line: 121
       method: lambda$said$0
       methodDesc: (Lorg/jwcarman/varve/Block;Ljava/util/function/Consumer;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [82]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 125
+    - line: 121
       method: lambda$said$0
       methodDesc: (Lorg/jwcarman/varve/Block;Ljava/util/function/Consumer;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [88]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 135
+    - line: 131
       method: said
       methodDesc: (Lorg/jwcarman/varve/ToolResult;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [5]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 135
+    - line: 131
       method: said
       methodDesc: (Lorg/jwcarman/varve/ToolResult;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [5]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 135
+    - line: 131
       method: said
       methodDesc: (Lorg/jwcarman/varve/ToolResult;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator

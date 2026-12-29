@@ -12,7 +12,7 @@ classPath:
 - {name: org.jwcarman.varve.Check, hash: 3478959123, hierarchicalHash: cf5cb413}
 - {name: org.jwcarman.varve.Customizer, hash: 2195674281, hierarchicalHash: 82df54a9}
 - {name: org.jwcarman.varve.Exchange, hash: 4112124572, hierarchicalHash: f51a0a9c}
-- {name: org.jwcarman.varve.InferenceContext, hash: 634071699, hierarchicalHash: 25cb2a93}
+- {name: org.jwcarman.varve.InferenceContext, hash: 1157171327, hierarchicalHash: 44f9087f}
 - {name: org.jwcarman.varve.InferenceNarrator, hash: 2082233032, hierarchicalHash: 7c1c5ac8}
 - {name: org.jwcarman.varve.InferenceOptions, hash: 2534885853, hierarchicalHash: 971749dd}
 - {name: org.jwcarman.varve.InferenceProvider, hash: 1769318561, hierarchicalHash: 6975a8a1}
@@ -23,7 +23,7 @@ classPath:
 - {name: org.jwcarman.varve.InferenceResult$Refusal, hash: 2723994295, hierarchicalHash: e94095d4}
 - {name: org.jwcarman.varve.InferenceResult$ToolCalls, hash: 2162378081, hierarchicalHash: c7c7007e}
 - {name: org.jwcarman.varve.InferenceResult$Truncated, hash: 2355264779, hierarchicalHash: d3463828}
-- {name: org.jwcarman.varve.Rendering, hash: 424595168, hierarchicalHash: 194ecee0}
+- {name: org.jwcarman.varve.Rendering, hash: 3940200531, hierarchicalHash: eadab053}
 - {name: org.jwcarman.varve.Schema, hash: 3196473737, hierarchicalHash: be865189}
 - {name: org.jwcarman.varve.Section, hash: 3709886658, hierarchicalHash: dd2060c2}
 - {name: org.jwcarman.varve.ToolChoice, hash: 354544280, hierarchicalHash: 1521ea98}
@@ -33,33 +33,33 @@ classPath:
 - {name: org.jwcarman.varve.Turn$Result, hash: 1128885912, hierarchicalHash: 599df967}
 - {name: org.jwcarman.varve.Turn$Result$Answered, hash: 2232356777, hierarchicalHash: c8587e41}
 - {name: org.jwcarman.varve.Turn$Result$Failed, hash: 3625011192, hierarchicalHash: 11b5ab690}
-- {name: org.jwcarman.varve.Turn$Result$Refused, hash: 3615443776, hierarchicalHash: 11ac8b9d8}
+- {name: org.jwcarman.varve.Turn$Result$Refused, hash: 3771353932, hierarchicalHash: 12413b9e4}
 - {name: org.jwcarman.varve.Usage, hash: 4068621485, hierarchicalHash: f2823cad}
 - {name: org.jwcarman.varve.VendorProperties, hash: 13959815, hierarchicalHash: d50287}
 - {name: org.jwcarman.varve.VendorProperty, hash: 297605356, hierarchicalHash: 11bd18ec}
-- {name: org.jwcarman.varve.openai.ChatRequests, hash: 1357548602, hierarchicalHash: 50ea8c3a}
-- {name: org.jwcarman.varve.openai.ChatResults, hash: 3636706008, hierarchicalHash: d8c3bad8}
+- {name: org.jwcarman.varve.openai.ChatRequests, hash: 1406404611, hierarchicalHash: 53d40803}
+- {name: org.jwcarman.varve.openai.ChatResults, hash: 2028393798, hierarchicalHash: 78e6d546}
 - {name: org.jwcarman.varve.openai.FakeOpenAi, hash: 2300262020, hierarchicalHash: 891b3684}
 - {name: org.jwcarman.varve.openai.FakeOpenAi$Reply, hash: 752119255, hierarchicalHash: b5efa45b}
 - {name: org.jwcarman.varve.openai.LiveTest, hash: 1090256515, hierarchicalHash: 40fbfe83}
-- {name: org.jwcarman.varve.openai.OpenAiChatProvider, hash: 1843308188, hierarchicalHash: 6ddea69c}
-- {name: org.jwcarman.varve.openai.OpenAiChatProvider$Heard, hash: 2447807164, hierarchicalHash: ffc53958}
+- {name: org.jwcarman.varve.openai.OpenAiChatProvider, hash: 1739957160, hierarchicalHash: 67b5a3a8}
+- {name: org.jwcarman.varve.openai.OpenAiChatProvider$Heard, hash: 2447807164, hierarchicalHash: f99c3664}
 - {name: org.jwcarman.varve.openai.OpenAiChatProviderConfig, hash: 3412163618, hierarchicalHash: 1b6300c13}
 - {name: org.jwcarman.varve.openai.OpenAiChatProviderTest, hash: 2181878660, hierarchicalHash: 820cd384}
-- {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$A_careless_server, hash: 2834176343,
-  hierarchicalHash: 12afaecdb}
-- {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$Content, hash: 3784363008,
-  hierarchicalHash: 1639d9f84}
+- {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$A_careless_server, hash: 2852201383,
+  hierarchicalHash: 12c0df72b}
+- {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$Content, hash: 1309569006,
+  hierarchicalHash: d01b4372}
 - {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$Listening, hash: 3676689851,
   hierarchicalHash: 15d32a93f}
 - {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$Page, hash: 1345412868, hierarchicalHash: d23e3288}
-- {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$The_context, hash: 457399612,
-  hierarchicalHash: 9d5030c0}
-- {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$What_it_may_do, hash: 4179012847,
-  hierarchicalHash: 17b238073}
-- {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$What_went_wrong, hash: 1513784493,
-  hierarchicalHash: dc475831}
-- {name: org.jwcarman.varve.openai.OpenAiFailures, hash: 914439260, hierarchicalHash: 36813c5c}
+- {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$The_context, hash: 419184975,
+  hierarchicalHash: 9b0914d3}
+- {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$What_it_may_do, hash: 798928633,
+  hierarchicalHash: b1ab827d}
+- {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$What_went_wrong, hash: 1318195979,
+  hierarchicalHash: d09ee68f}
+- {name: org.jwcarman.varve.openai.OpenAiFailures, hash: 3651871951, hierarchicalHash: d9ab24cf}
 - {name: org.jwcarman.varve.openai.OpenAiMedia, hash: 2853673929, hierarchicalHash: aa179bc9}
 - {name: org.jwcarman.varve.openai.OpenAiProperties, hash: 414120747, hierarchicalHash: 18aefb2b}
 - {name: org.jwcarman.varve.openai.OpenAiProviderConfig, hash: 3939405809, hierarchicalHash: eace8ff1}
@@ -68,14 +68,14 @@ classPath:
 - {name: org.jwcarman.varve.openai.OpenAiProvidersTest, hash: 4276579623, hierarchicalHash: fee76d27}
 - {name: org.jwcarman.varve.openai.OpenAiReasoningEffort, hash: 4031134035, hierarchicalHash: f0463953}
 - {name: org.jwcarman.varve.openai.OpenAiReasoningSummary, hash: 3466534274, hierarchicalHash: ce9f1d82}
-- {name: org.jwcarman.varve.openai.OpenAiResponsesProvider, hash: 3156278632, hierarchicalHash: bc20fd68}
-- {name: org.jwcarman.varve.openai.OpenAiResponsesProvider$Heard, hash: 1811532195,
-  hierarchicalHash: 1281ac70b}
+- {name: org.jwcarman.varve.openai.OpenAiResponsesProvider, hash: 3960201915, hierarchicalHash: ec0be2bb}
+- {name: org.jwcarman.varve.openai.OpenAiResponsesProvider$Heard, hash: 3339697165,
+  hierarchicalHash: 1b31b9ec8}
 - {name: org.jwcarman.varve.openai.OpenAiResponsesProviderConfig, hash: 3208348302,
   hierarchicalHash: 1aa0a127f}
-- {name: org.jwcarman.varve.openai.OpenAiResponsesProviderTest, hash: 535864288, hierarchicalHash: 1ff0a3e0}
+- {name: org.jwcarman.varve.openai.OpenAiResponsesProviderTest, hash: 898923641, hierarchicalHash: 35947c79}
 - {name: org.jwcarman.varve.openai.OpenAiResponsesProviderTest$Page, hash: 273770636,
-  hierarchicalHash: 30420c6c}
+  hierarchicalHash: 45e5e505}
 - {name: org.jwcarman.varve.openai.OpenAiSchemas, hash: 3483861262, hierarchicalHash: cfa7810e}
 - {name: org.jwcarman.varve.openai.OpenAiSchemas$1, hash: 4286951303, hierarchicalHash: 20397b5d6}
 - {name: org.jwcarman.varve.openai.OpenAiSchemas$Projected, hash: 655506001, hierarchicalHash: f6b9bb5f}
@@ -83,15 +83,15 @@ classPath:
 - {name: org.jwcarman.varve.openai.OpenAiSettings, hash: 308263377, hierarchicalHash: 125fb9d1}
 - {name: org.jwcarman.varve.openai.ResponsesReasoning, hash: 532122517, hierarchicalHash: 1fb78b95}
 - {name: org.jwcarman.varve.openai.ResponsesReasoning$Kept, hash: 1697182968, hierarchicalHash: 84e0808d}
-- {name: org.jwcarman.varve.openai.ResponsesRequests, hash: 3684050554, hierarchicalHash: db96267a}
-- {name: org.jwcarman.varve.openai.ResponsesResults, hash: 1365881688, hierarchicalHash: 5169b358}
+- {name: org.jwcarman.varve.openai.ResponsesRequests, hash: 3910265100, hierarchicalHash: e911e90c}
+- {name: org.jwcarman.varve.openai.ResponsesResults, hash: 1606004836, hierarchicalHash: 5fb9b064}
 - {name: org.jwcarman.varve.openai.UsageTest, hash: 3372081459, hierarchicalHash: c8fde133}
 files:
 - name: ChatRequests.java
   classes:
   - name: org.jwcarman.varve.openai.ChatRequests
     mutants:
-    - line: 73
+    - line: 72
       method: lambda$params$0
       methodDesc: (ZLorg/jwcarman/varve/Schema;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -100,7 +100,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:What_it_may_do]/[method:or_in_one_it_is_only_told_of()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 73
+    - line: 72
       method: lambda$params$0
       methodDesc: (ZLorg/jwcarman/varve/Schema;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -109,7 +109,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:What_it_may_do]/[method:includes_answering_in_a_shape_the_vendor_enforces()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 74
+    - line: 73
       method: lambda$params$1
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/Schema;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -118,7 +118,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:What_it_may_do]/[method:or_in_one_it_is_only_told_of()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 76
+    - line: 75
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;ZLorg/jwcarman/varve/openai/OpenAiSettings;)Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -128,7 +128,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 77
+    - line: 76
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;ZLorg/jwcarman/varve/openai/OpenAiSettings;)Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -139,7 +139,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 79
+    - line: 78
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;ZLorg/jwcarman/varve/openai/OpenAiSettings;)Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -150,7 +150,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 79
+    - line: 78
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;ZLorg/jwcarman/varve/openai/OpenAiSettings;)Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -160,7 +160,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiProvidersTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 82
+    - line: 81
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;ZLorg/jwcarman/varve/openai/OpenAiSettings;)Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -171,7 +171,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 82
+    - line: 81
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;ZLorg/jwcarman/varve/openai/OpenAiSettings;)Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -181,7 +181,7 @@ files:
         java.lang.String)]/[test-template-invocation:#1]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 85
+    - line: 84
       method: lambda$params$3
       methodDesc: (ZLorg/jwcarman/varve/Schema;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -190,7 +190,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:What_it_may_do]/[method:includes_answering_in_a_shape_the_vendor_enforces()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 85
+    - line: 84
       method: lambda$params$3
       methodDesc: (ZLorg/jwcarman/varve/Schema;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -199,7 +199,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:What_it_may_do]/[method:or_in_one_it_is_only_told_of()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 85
+    - line: 84
       method: lambda$params$4
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;Lorg/jwcarman/varve/Schema;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -208,7 +208,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:What_it_may_do]/[method:includes_answering_in_a_shape_the_vendor_enforces()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 85
+    - line: 84
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;ZLorg/jwcarman/varve/openai/OpenAiSettings;)Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -218,7 +218,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 86
+    - line: 85
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;ZLorg/jwcarman/varve/openai/OpenAiSettings;)Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -228,7 +228,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 89
+    - line: 88
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;ZLorg/jwcarman/varve/openai/OpenAiSettings;)Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -238,7 +238,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiProvidersTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 92
+    - line: 91
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;ZLorg/jwcarman/varve/openai/OpenAiSettings;)Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -248,7 +248,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiProvidersTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 94
+    - line: 93
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;ZLorg/jwcarman/varve/openai/OpenAiSettings;)Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -258,7 +258,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 99
+    - line: 98
       method: offered
       methodDesc: (Lorg/jwcarman/varve/ToolDescriptor;Z)Lcom/openai/models/FunctionDefinition;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -267,7 +267,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:chat_enforces_the_shape_of_arguments_only_if_asked()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 99
+    - line: 98
       method: offered
       methodDesc: (Lorg/jwcarman/varve/ToolDescriptor;Z)Lcom/openai/models/FunctionDefinition;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -276,7 +276,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:chat_enforces_the_shape_of_arguments_only_if_asked()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 101
+    - line: 100
       method: offered
       methodDesc: (Lorg/jwcarman/varve/ToolDescriptor;Z)Lcom/openai/models/FunctionDefinition;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -285,7 +285,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:chat_enforces_the_shape_of_arguments_only_if_asked()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 103
+    - line: 102
       method: offered
       methodDesc: (Lorg/jwcarman/varve/ToolDescriptor;Z)Lcom/openai/models/FunctionDefinition;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -295,7 +295,7 @@ files:
         java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 107
+    - line: 106
       method: parameters
       methodDesc: (Ljava/util/Map;)Lcom/openai/models/FunctionParameters;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -305,7 +305,7 @@ files:
         java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 113
+    - line: 112
       method: messages
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;Lorg/jwcarman/varve/InferenceContext;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -315,7 +315,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 113
+    - line: 112
       method: messages
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;Lorg/jwcarman/varve/InferenceContext;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -325,7 +325,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 116
+    - line: 115
       method: lambda$messages$0
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;Lorg/jwcarman/varve/Turn;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -334,7 +334,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 116
+    - line: 115
       method: messages
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;Lorg/jwcarman/varve/InferenceContext;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -344,7 +344,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 122
+    - line: 121
       method: messages
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;Lorg/jwcarman/varve/InferenceContext;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -353,7 +353,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:Content]/[method:from_a_tool_that_cannot_be_sent_is_at_least_mentioned()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 124
+    - line: 123
       method: messages
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;Lorg/jwcarman/varve/InferenceContext;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -362,7 +362,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:The_context]/[method:begins_the_same_from_one_call_of_a_turn_to_the_next()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 124
+    - line: 123
       method: messages
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;Lorg/jwcarman/varve/InferenceContext;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -372,43 +372,42 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
     - line: 131
-      method: over
-      methodDesc: (Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;Lorg/jwcarman/varve/Turn;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
-      indexes: [18]
-      status: KILLED
-      killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first()]
-      killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 134
       method: lambda$over$0
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;Lorg/jwcarman/varve/Exchange;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [5]
-      status: NO_COVERAGE
-      coveringTestClasses: []
-    - line: 134
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:Content]/[method:of_a_turn_that_is_over_has_the_calls_it_made()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
+    - line: 131
       method: over
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;Lorg/jwcarman/varve/Turn;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [56]
-      status: SURVIVED
+      indexes: [17]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:Content]/[method:of_a_turn_that_is_over_has_the_calls_it_made()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 139
-      method: lambda$over$1
-      methodDesc: (Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;Lorg/jwcarman/varve/Exchange;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [5]
-      status: NO_COVERAGE
-      coveringTestClasses: []
-    - line: 139
+    - line: 132
       method: over
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;Lorg/jwcarman/varve/Turn;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [89]
-      status: SURVIVED
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [26]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 150
+    - line: 132
+      method: over
+      methodDesc: (Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;Lorg/jwcarman/varve/Turn;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [26]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:The_context]/[method:is_sent_with_what_changes_least_first()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
+    - line: 143
       method: user
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/openai/models/chat/completions/ChatCompletionUserMessageParam;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -418,7 +417,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 150
+    - line: 143
       method: user
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/openai/models/chat/completions/ChatCompletionUserMessageParam;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -428,7 +427,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 151
+    - line: 144
       method: lambda$user$0
       methodDesc: (Lorg/jwcarman/varve/Block$InputContent;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -438,7 +437,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 152
+    - line: 145
       method: user
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/openai/models/chat/completions/ChatCompletionUserMessageParam;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -448,7 +447,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 155
+    - line: 148
       method: user
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/openai/models/chat/completions/ChatCompletionUserMessageParam;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -457,14 +456,14 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:Content]/[method:that_is_not_words_goes_where_it_was_put()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 155
+    - line: 148
       method: user
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/openai/models/chat/completions/ChatCompletionUserMessageParam;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [58]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 158
+    - line: 151
       method: user
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/openai/models/chat/completions/ChatCompletionUserMessageParam;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -473,7 +472,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:Content]/[method:that_is_not_words_goes_where_it_was_put()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 159
+    - line: 152
       method: user
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/openai/models/chat/completions/ChatCompletionUserMessageParam;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -482,14 +481,14 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:Content]/[method:that_is_not_words_goes_where_it_was_put()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 159
+    - line: 152
       method: user
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/openai/models/chat/completions/ChatCompletionUserMessageParam;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [77]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 162
+    - line: 155
       method: user
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/openai/models/chat/completions/ChatCompletionUserMessageParam;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -498,7 +497,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:Content]/[method:that_is_not_words_goes_where_it_was_put()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 166
+    - line: 159
       method: part
       methodDesc: (Lorg/jwcarman/varve/Block$InputContent;)Lcom/openai/models/chat/completions/ChatCompletionContentPart;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
@@ -507,7 +506,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:Content]/[method:that_is_not_words_goes_where_it_was_put()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 166
+    - line: 159
       method: part
       methodDesc: (Lorg/jwcarman/varve/Block$InputContent;)Lcom/openai/models/chat/completions/ChatCompletionContentPart;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -516,7 +515,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:Content]/[method:that_is_not_words_goes_where_it_was_put()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 168
+    - line: 161
       method: part
       methodDesc: (Lorg/jwcarman/varve/Block$InputContent;)Lcom/openai/models/chat/completions/ChatCompletionContentPart;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -525,7 +524,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:Content]/[method:that_is_not_words_goes_where_it_was_put()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 168
+    - line: 161
       method: part
       methodDesc: (Lorg/jwcarman/varve/Block$InputContent;)Lcom/openai/models/chat/completions/ChatCompletionContentPart;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -534,7 +533,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:Content]/[method:that_is_not_words_goes_where_it_was_put()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 176
+    - line: 169
       method: part
       methodDesc: (Lorg/jwcarman/varve/Block$InputContent;)Lcom/openai/models/chat/completions/ChatCompletionContentPart;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -543,7 +542,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:Content]/[method:that_is_not_words_goes_where_it_was_put()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 176
+    - line: 169
       method: part
       methodDesc: (Lorg/jwcarman/varve/Block$InputContent;)Lcom/openai/models/chat/completions/ChatCompletionContentPart;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -552,7 +551,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:Content]/[method:that_is_not_words_goes_where_it_was_put()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 190
+    - line: 183
       method: text
       methodDesc: (Ljava/lang/String;)Lcom/openai/models/chat/completions/ChatCompletionContentPart;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -561,7 +560,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:Content]/[method:that_is_not_words_goes_where_it_was_put()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 198
+    - line: 191
       method: exchange
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;Lorg/jwcarman/varve/Exchange;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -570,14 +569,14 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:The_context]/[method:begins_the_same_from_one_call_of_a_turn_to_the_next()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 198
+    - line: 191
       method: exchange
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;Lorg/jwcarman/varve/Exchange;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [15]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 201
+    - line: 194
       method: exchange
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;Lorg/jwcarman/varve/Exchange;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -586,7 +585,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:The_context]/[method:shows_the_model_its_own_calls_as_calls()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 203
+    - line: 196
       method: exchange
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletionCreateParams$Builder;Lorg/jwcarman/varve/Exchange;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -595,7 +594,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:Content]/[method:from_a_tool_that_cannot_be_sent_is_at_least_mentioned()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 207
+    - line: 200
       method: called
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;)Lcom/openai/models/chat/completions/ChatCompletionMessageFunctionToolCall;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -604,7 +603,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:Content]/[method:from_a_tool_that_cannot_be_sent_is_at_least_mentioned()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 219
+    - line: 212
       method: answered
       methodDesc: (Lorg/jwcarman/varve/ToolResult;)Lcom/openai/models/chat/completions/ChatCompletionToolMessageParam;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -613,7 +612,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:Content]/[method:from_a_tool_that_cannot_be_sent_is_at_least_mentioned()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 242
+    - line: 235
       method: stated
       methodDesc: (Lorg/jwcarman/varve/Schema;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -698,7 +697,36 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:What_went_wrong]/[method:includes_saying_nothing_or_no()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 62
+    - line: 58
+      method: read
+      methodDesc: (Lcom/openai/models/chat/completions/ChatCompletion;Ljava/lang/String;)Lorg/jwcarman/varve/InferenceResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [77]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:What_went_wrong]/[test-template:includes_being_stopped_by_a_filter_however_far_it_got(java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
+        org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
+    - line: 58
+      method: read
+      methodDesc: (Lcom/openai/models/chat/completions/ChatCompletion;Ljava/lang/String;)Lorg/jwcarman/varve/InferenceResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [77]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:What_went_wrong]/[method:is_not_a_count_that_was_never_given()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
+        org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
+    - line: 59
+      method: read
+      methodDesc: (Lcom/openai/models/chat/completions/ChatCompletion;Ljava/lang/String;)Lorg/jwcarman/varve/InferenceResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [85]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:What_went_wrong]/[test-template:includes_being_stopped_by_a_filter_however_far_it_got(java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
+    - line: 66
       method: lambda$read$1
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletionMessageToolCall;)Ljava/util/stream/Stream;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -707,54 +735,54 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:A_careless_server]/[method:cannot_leave_out_which_tool()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 64
+    - line: 68
       method: read
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletion;Ljava/lang/String;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [108]
+      indexes: [129]
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:A_careless_server]/[method:cannot_leave_out_which_tool()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 64
+    - line: 68
       method: read
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletion;Ljava/lang/String;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [108]
+      indexes: [129]
       status: KILLED
-      killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:A_careless_server]/[test-template:may_miscount_without_costing_us_the_answer(java.lang.String)]/[test-template-invocation:#1]
+      killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:What_went_wrong]/[method:is_not_a_count_that_was_never_given()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 66
+    - line: 70
       method: read
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletion;Ljava/lang/String;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [112]
+      indexes: [133]
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:What_went_wrong]/[method:tells_running_out_of_room_from_being_done()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 66
+    - line: 70
       method: read
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletion;Ljava/lang/String;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [112]
+      indexes: [133]
       status: KILLED
-      killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:A_careless_server]/[method:cannot_leave_out_which_tool()]
+      killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:A_careless_server]/[test-template:may_leave_out_the_ids_of_its_calls(java.lang.String)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 67
+    - line: 71
       method: read
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletion;Ljava/lang/String;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [121]
+      indexes: [142]
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:What_went_wrong]/[method:tells_running_out_of_room_from_being_done()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 69
+    - line: 73
       method: lambda$read$2
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletionMessageFunctionToolCall;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -763,7 +791,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:A_careless_server]/[method:cannot_leave_out_which_tool()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 69
+    - line: 73
       method: lambda$read$2
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletionMessageFunctionToolCall;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -772,110 +800,108 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:A_careless_server]/[test-template:may_leave_out_the_ids_of_its_calls(java.lang.String)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 69
+    - line: 73
       method: read
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletion;Ljava/lang/String;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [129]
+      indexes: [150]
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:A_careless_server]/[method:cannot_leave_out_which_tool()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 70
+    - line: 74
       method: read
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletion;Ljava/lang/String;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [138]
+      indexes: [159]
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:A_careless_server]/[method:cannot_leave_out_which_tool()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
-    - line: 72
+    - line: 76
       method: read
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletion;Ljava/lang/String;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [153]
+      indexes: [174]
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:A_careless_server]/[test-template:may_leave_out_the_ids_of_its_calls(java.lang.String)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 74
+    - line: 78
       method: read
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletion;Ljava/lang/String;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [159]
+      indexes: [180]
       status: KILLED
-      killingTest: org.jwcarman.varve.openai.UsageTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.UsageTest]/[test-template:comes_with_whatever_came_of_it(java.lang.String,
-        java.lang.String, java.lang.String)]/[test-template-invocation:#4]
-      killingTestClass: org.jwcarman.varve.openai.UsageTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
-        org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 74
-      method: read
-      methodDesc: (Lcom/openai/models/chat/completions/ChatCompletion;Ljava/lang/String;)Lorg/jwcarman/varve/InferenceResult;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [159]
-      status: KILLED
-      killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:A_careless_server]/[test-template:may_miscount_without_costing_us_the_answer(java.lang.String)]/[test-template-invocation:#1]
+      killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:What_went_wrong]/[method:includes_saying_nothing_or_no()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 75
-      method: read
-      methodDesc: (Lcom/openai/models/chat/completions/ChatCompletion;Ljava/lang/String;)Lorg/jwcarman/varve/InferenceResult;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [180]
-      status: KILLED
-      killingTest: org.jwcarman.varve.openai.UsageTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.UsageTest]/[test-template:comes_with_whatever_came_of_it(java.lang.String,
-        java.lang.String, java.lang.String)]/[test-template-invocation:#4]
-      killingTestClass: org.jwcarman.varve.openai.UsageTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 77
-      method: read
-      methodDesc: (Lcom/openai/models/chat/completions/ChatCompletion;Ljava/lang/String;)Lorg/jwcarman/varve/InferenceResult;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [168]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 77
+    - line: 78
       method: read
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletion;Ljava/lang/String;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [168]
-      status: SURVIVED
+      indexes: [180]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:What_went_wrong]/[method:is_not_a_count_that_was_never_given()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
+        org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
+    - line: 79
+      method: read
+      methodDesc: (Lcom/openai/models/chat/completions/ChatCompletion;Ljava/lang/String;)Lorg/jwcarman/varve/InferenceResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [201]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:What_went_wrong]/[method:includes_saying_nothing_or_no()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 80
+    - line: 81
       method: read
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletion;Ljava/lang/String;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [185]
+      indexes: [189]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.UsageTest]
+    - line: 81
+      method: read
+      methodDesc: (Lcom/openai/models/chat/completions/ChatCompletion;Ljava/lang/String;)Lorg/jwcarman/varve/InferenceResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [189]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.UsageTest]
+    - line: 84
+      method: read
+      methodDesc: (Lcom/openai/models/chat/completions/ChatCompletion;Ljava/lang/String;)Lorg/jwcarman/varve/InferenceResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [206]
       status: KILLED
       killingTest: org.jwcarman.varve.openai.UsageTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.UsageTest]/[test-template:comes_with_whatever_came_of_it(java.lang.String,
         java.lang.String, java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.openai.UsageTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 80
+    - line: 84
       method: read
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletion;Ljava/lang/String;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [185]
+      indexes: [206]
       status: KILLED
-      killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:A_careless_server]/[test-template:may_miscount_without_costing_us_the_answer(java.lang.String)]/[test-template-invocation:#1]
+      killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:What_went_wrong]/[method:is_not_a_count_that_was_never_given()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 80
+    - line: 84
       method: read
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletion;Ljava/lang/String;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [213]
+      indexes: [234]
       status: KILLED
-      killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:A_careless_server]/[test-template:may_miscount_without_costing_us_the_answer(java.lang.String)]/[test-template-invocation:#1]
+      killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:What_went_wrong]/[method:is_not_a_count_that_was_never_given()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 88
+    - line: 92
       method: asking
       methodDesc: (Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -884,7 +910,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:A_careless_server]/[test-template:may_leave_out_the_ids_of_its_calls(java.lang.String)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 88
+    - line: 92
       method: asking
       methodDesc: (Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -893,7 +919,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:Listening]/[method:puts_a_tool_call_back_together()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 89
+    - line: 93
       method: asking
       methodDesc: (Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -902,7 +928,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:A_careless_server]/[test-template:may_leave_out_the_ids_of_its_calls(java.lang.String)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 94
+    - line: 98
       method: call
       methodDesc: (Lcom/openai/models/chat/completions/ChatCompletionMessageFunctionToolCall;)Lorg/jwcarman/varve/Block$ToolCall;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -911,7 +937,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:A_careless_server]/[test-template:may_leave_out_the_ids_of_its_calls(java.lang.String)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 102
+    - line: 106
       method: id
       methodDesc: (Lcom/openai/core/JsonField;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -921,7 +947,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
         org.jwcarman.varve.openai.UsageTest]
-    - line: 104
+    - line: 108
       method: lambda$id$0
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -931,7 +957,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
         org.jwcarman.varve.openai.UsageTest]
-    - line: 104
+    - line: 108
       method: lambda$id$0
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -941,7 +967,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
         org.jwcarman.varve.openai.UsageTest]
-    - line: 105
+    - line: 109
       method: lambda$id$1
       methodDesc: ()Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -950,7 +976,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:A_careless_server]/[test-template:may_leave_out_the_ids_of_its_calls(java.lang.String)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 110
+    - line: 114
       method: usage
       methodDesc: (Ljava/util/Optional;Ljava/lang/String;)Lorg/jwcarman/varve/Usage;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -960,7 +986,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 110
+    - line: 114
       method: usage
       methodDesc: (Ljava/util/Optional;Ljava/lang/String;)Lorg/jwcarman/varve/Usage;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -970,7 +996,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 111
+    - line: 115
       method: usage
       methodDesc: (Ljava/util/Optional;Ljava/lang/String;)Lorg/jwcarman/varve/Usage;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -981,7 +1007,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 116
+    - line: 120
       method: usage
       methodDesc: (Ljava/util/Optional;Ljava/lang/String;)Lorg/jwcarman/varve/Usage;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -990,7 +1016,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:A_careless_server]/[test-template:may_miscount_without_costing_us_the_answer(java.lang.String)]/[test-template-invocation:#1]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 120
+    - line: 124
       method: lambda$usage$0
       methodDesc: (Lcom/openai/models/completions/CompletionUsage$PromptTokensDetails;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -999,7 +1025,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:A_careless_server]/[method:cannot_leave_out_which_tool()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 121
+    - line: 125
       method: lambda$usage$1
       methodDesc: (Lcom/openai/models/completions/CompletionUsage$PromptTokensDetails;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -1009,7 +1035,7 @@ files:
         java.lang.String, java.lang.String)]/[test-template-invocation:#4]
       killingTestClass: org.jwcarman.varve.openai.UsageTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 122
+    - line: 126
       method: lambda$usage$2
       methodDesc: (Lcom/openai/models/completions/CompletionUsage$CompletionTokensDetails;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -1019,7 +1045,7 @@ files:
         java.lang.String, java.lang.String)]/[test-template-invocation:#4]
       killingTestClass: org.jwcarman.varve.openai.UsageTest
       coveringTestClasses: [org.jwcarman.varve.openai.UsageTest]
-    - line: 126
+    - line: 130
       method: count
       methodDesc: (Ljava/util/Optional;)Ljava/util/OptionalInt;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1029,7 +1055,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
         org.jwcarman.varve.openai.UsageTest]
-    - line: 127
+    - line: 131
       method: lambda$count$0
       methodDesc: (Ljava/lang/Long;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
@@ -1037,7 +1063,7 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
         org.jwcarman.varve.openai.UsageTest]
-    - line: 127
+    - line: 131
       method: lambda$count$0
       methodDesc: (Ljava/lang/Long;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
@@ -1047,7 +1073,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
         org.jwcarman.varve.openai.UsageTest]
-    - line: 127
+    - line: 131
       method: lambda$count$0
       methodDesc: (Ljava/lang/Long;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
@@ -1055,7 +1081,7 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
         org.jwcarman.varve.openai.UsageTest]
-    - line: 127
+    - line: 131
       method: lambda$count$0
       methodDesc: (Ljava/lang/Long;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
@@ -1065,7 +1091,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
         org.jwcarman.varve.openai.UsageTest]
-    - line: 127
+    - line: 131
       method: lambda$count$0
       methodDesc: (Ljava/lang/Long;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1480,17 +1506,19 @@ files:
   classes:
   - name: org.jwcarman.varve.openai.OpenAiFailures
     mutants:
-    - line: 48
+    - line: 64
       method: of
-      methodDesc: (Lcom/openai/errors/OpenAIException;Lorg/jwcarman/varve/Usage;)Lorg/jwcarman/varve/InferenceResult$Failure;
+      methodDesc: (Lcom/openai/errors/OpenAIException;Lorg/jwcarman/varve/Usage;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [5]
-      status: SURVIVED
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:What_went_wrong]/[method:includes_a_question_that_a_filter_did_not_let_through()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 48
+    - line: 64
       method: of
-      methodDesc: (Lcom/openai/errors/OpenAIException;Lorg/jwcarman/varve/Usage;)Lorg/jwcarman/varve/InferenceResult$Failure;
+      methodDesc: (Lcom/openai/errors/OpenAIException;Lorg/jwcarman/varve/Usage;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [5]
       status: KILLED
@@ -1498,17 +1526,46 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 49
+    - line: 67
       method: of
-      methodDesc: (Lcom/openai/errors/OpenAIException;Lorg/jwcarman/varve/Usage;)Lorg/jwcarman/varve/InferenceResult$Failure;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [30]
+      methodDesc: (Lcom/openai/errors/OpenAIException;Lorg/jwcarman/varve/Usage;)Lorg/jwcarman/varve/InferenceResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [28]
       status: KILLED
-      killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:A_careless_server]/[test-template:a_reply_that_makes_no_sense_does_not_say_the_model_never_answered(java.lang.String)]/[test-template-invocation:#2]
+      killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:What_went_wrong]/[method:includes_a_question_that_a_filter_did_not_let_through()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 53
+    - line: 67
+      method: of
+      methodDesc: (Lcom/openai/errors/OpenAIException;Lorg/jwcarman/varve/Usage;)Lorg/jwcarman/varve/InferenceResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [37]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:What_went_wrong]/[method:includes_a_question_that_a_filter_did_not_let_through()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
+        org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
+    - line: 68
+      method: of
+      methodDesc: (Lcom/openai/errors/OpenAIException;Lorg/jwcarman/varve/Usage;)Lorg/jwcarman/varve/InferenceResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [45]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:What_went_wrong]/[method:includes_a_question_that_a_filter_did_not_let_through()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+    - line: 70
+      method: of
+      methodDesc: (Lcom/openai/errors/OpenAIException;Lorg/jwcarman/varve/Usage;)Lorg/jwcarman/varve/InferenceResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [56]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:A_careless_server]/[test-template:a_reply_that_makes_no_sense_does_not_say_the_model_never_answered(java.lang.String)]/[test-template-invocation:#3]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
+        org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
+    - line: 74
       method: kind
       methodDesc: (Lcom/openai/errors/OpenAIException;)Lorg/jwcarman/varve/InferenceResult$Failure$Kind;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
@@ -1518,7 +1575,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 53
+    - line: 74
       method: kind
       methodDesc: (Lcom/openai/errors/OpenAIException;)Lorg/jwcarman/varve/InferenceResult$Failure$Kind;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1528,7 +1585,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 54
+    - line: 75
       method: kind
       methodDesc: (Lcom/openai/errors/OpenAIException;)Lorg/jwcarman/varve/InferenceResult$Failure$Kind;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1539,7 +1596,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 54
+    - line: 75
       method: kind
       methodDesc: (Lcom/openai/errors/OpenAIException;)Lorg/jwcarman/varve/InferenceResult$Failure$Kind;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1550,7 +1607,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 55
+    - line: 76
       method: kind
       methodDesc: (Lcom/openai/errors/OpenAIException;)Lorg/jwcarman/varve/InferenceResult$Failure$Kind;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1561,7 +1618,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 55
+    - line: 76
       method: kind
       methodDesc: (Lcom/openai/errors/OpenAIException;)Lorg/jwcarman/varve/InferenceResult$Failure$Kind;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1569,7 +1626,7 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 55
+    - line: 76
       method: kind
       methodDesc: (Lcom/openai/errors/OpenAIException;)Lorg/jwcarman/varve/InferenceResult$Failure$Kind;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1580,7 +1637,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 55
+    - line: 76
       method: kind
       methodDesc: (Lcom/openai/errors/OpenAIException;)Lorg/jwcarman/varve/InferenceResult$Failure$Kind;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1588,21 +1645,21 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 55
+    - line: 76
       method: kind
       methodDesc: (Lcom/openai/errors/OpenAIException;)Lorg/jwcarman/varve/InferenceResult$Failure$Kind;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [52]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 55
+    - line: 76
       method: kind
       methodDesc: (Lcom/openai/errors/OpenAIException;)Lorg/jwcarman/varve/InferenceResult$Failure$Kind;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [52]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 59
+    - line: 80
       method: kind
       methodDesc: (Lcom/openai/errors/OpenAIException;)Lorg/jwcarman/varve/InferenceResult$Failure$Kind;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1612,7 +1669,7 @@ files:
         java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#6]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 59
+    - line: 80
       method: kind
       methodDesc: (Lcom/openai/errors/OpenAIException;)Lorg/jwcarman/varve/InferenceResult$Failure$Kind;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1622,7 +1679,7 @@ files:
         java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#4]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 69
+    - line: 90
       method: code
       methodDesc: (Lcom/openai/errors/OpenAIServiceException;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -1633,7 +1690,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 69
+    - line: 90
       method: lambda$code$0
       methodDesc: (Lcom/openai/errors/OpenAIServiceException;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -1641,7 +1698,7 @@ files:
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.UsageTest]
-    - line: 74
+    - line: 95
       method: said
       methodDesc: (Ljava/util/function/Supplier;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -1652,17 +1709,80 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
-    - line: 82
+    - line: 104
       method: of
-      methodDesc: (Ljava/lang/String;Ljava/lang/String;Lorg/jwcarman/varve/Usage;)Lorg/jwcarman/varve/InferenceResult$Failure;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;Lorg/jwcarman/varve/Usage;)Lorg/jwcarman/varve/InferenceResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[test-template:what_a_policy_does_not_allow_is_refused(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#3]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+    - line: 104
+      method: of
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;Lorg/jwcarman/varve/Usage;)Lorg/jwcarman/varve/InferenceResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [12]
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[test-template:an_error_inside_an_answer_is_still_a_failure(java.lang.String,
-        org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#3]
+        org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 86
+    - line: 104
+      method: of
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;Lorg/jwcarman/varve/Usage;)Lorg/jwcarman/varve/InferenceResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [34]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[test-template:an_error_inside_an_answer_is_still_a_failure(java.lang.String,
+        org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+    - line: 110
+      method: refused
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[test-template:a_failure_says_whether_to_try_again(int,
+        java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
+        org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
+    - line: 110
+      method: refused
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+      indexes: [29]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[test-template:a_failure_says_whether_to_try_again(int,
+        java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
+        org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
+    - line: 111
+      method: refused
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[test-template:what_a_policy_does_not_allow_is_refused(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
+        org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
+    - line: 111
+      method: refused
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;)Z
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [18]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[test-template:what_a_policy_does_not_allow_is_refused(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+    - line: 115
       method: kind
       methodDesc: (Ljava/lang/String;)Lorg/jwcarman/varve/InferenceResult$Failure$Kind;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1673,7 +1793,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
         org.jwcarman.varve.openai.UsageTest]
-    - line: 86
+    - line: 115
       method: kind
       methodDesc: (Ljava/lang/String;)Lorg/jwcarman/varve/InferenceResult$Failure$Kind;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1684,7 +1804,7 @@ files:
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
         org.jwcarman.varve.openai.UsageTest]
-    - line: 86
+    - line: 115
       method: kind
       methodDesc: (Ljava/lang/String;)Lorg/jwcarman/varve/InferenceResult$Failure$Kind;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -2352,7 +2472,7 @@ files:
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 151
       method: cutOff
-      methodDesc: (Lorg/jwcarman/varve/Usage;)Lorg/jwcarman/varve/InferenceResult$Failure;
+      methodDesc: (Lorg/jwcarman/varve/Usage;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [18]
       status: KILLED
@@ -2361,14 +2481,17 @@ files:
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 152
       method: lambda$cutOff$0
-      methodDesc: (Lorg/jwcarman/varve/Usage;Lcom/openai/models/responses/ResponseErrorEvent;)Lorg/jwcarman/varve/InferenceResult$Failure;
+      methodDesc: (Lorg/jwcarman/varve/Usage;Lcom/openai/models/responses/ResponseErrorEvent;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [15]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[test-template:what_a_policy_does_not_allow_is_refused(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#3]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 154
       method: lambda$cutOff$1
-      methodDesc: (Lorg/jwcarman/varve/Usage;)Lorg/jwcarman/varve/InferenceResult$Failure;
+      methodDesc: (Lorg/jwcarman/varve/Usage;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [9]
       status: KILLED
@@ -3799,7 +3922,7 @@ files:
   classes:
   - name: org.jwcarman.varve.openai.ResponsesRequests
     mutants:
-    - line: 78
+    - line: 77
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/openai/models/responses/ResponseCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -3808,7 +3931,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:every_setting_arrives()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 80
+    - line: 79
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/openai/models/responses/ResponseCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -3817,7 +3940,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:every_setting_arrives()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 80
+    - line: 79
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/openai/models/responses/ResponseCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -3826,7 +3949,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:nothing_is_sent_that_nobody_set_and_nothing_is_kept()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 82
+    - line: 81
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/openai/models/responses/ResponseCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -3835,7 +3958,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:every_setting_arrives()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 82
+    - line: 81
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/openai/models/responses/ResponseCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -3844,7 +3967,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:every_setting_arrives()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 85
+    - line: 84
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/openai/models/responses/ResponseCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -3853,7 +3976,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_shape_that_cannot_be_enforced_goes_as_it_is()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 86
+    - line: 85
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/openai/models/responses/ResponseCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -3862,7 +3985,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:every_setting_arrives()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 88
+    - line: 87
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/openai/models/responses/ResponseCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -3871,14 +3994,14 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:nothing_is_sent_that_nobody_set_and_nothing_is_kept()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 88
+    - line: 87
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/openai/models/responses/ResponseCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [95]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 92
+    - line: 91
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/openai/models/responses/ResponseCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -3887,7 +4010,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:every_setting_arrives()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 95
+    - line: 94
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/openai/models/responses/ResponseCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -3896,7 +4019,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:every_setting_arrives()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 100
+    - line: 99
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/openai/models/responses/ResponseCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -3905,7 +4028,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:every_setting_arrives()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 102
+    - line: 101
       method: params
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;)Lcom/openai/models/responses/ResponseCreateParams;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -3914,7 +4037,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[test-template:a_reply_that_makes_no_sense_does_not_say_the_model_never_answered(java.lang.String)]/[test-template-invocation:#1]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 107
+    - line: 106
       method: offered
       methodDesc: (Lorg/jwcarman/varve/ToolDescriptor;)Lcom/openai/models/responses/FunctionTool;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -3923,7 +4046,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:every_setting_arrives()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 118
+    - line: 117
       method: enforced
       methodDesc: (Lorg/jwcarman/varve/Schema;)Lcom/openai/models/responses/ResponseTextConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -3932,16 +4055,16 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_shape_that_cannot_be_enforced_goes_as_it_is()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 134
+    - line: 133
       method: items
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [12]
       status: KILLED
-      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_turn_that_was_refused_or_failed_says_so()]
+      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_turn_that_failed_says_so_and_one_that_was_refused_is_gone()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 134
+    - line: 133
       method: items
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -3950,25 +4073,25 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:the_whole_reasoning_goes_back_as_it_was()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 137
+    - line: 136
       method: items
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [32]
       status: KILLED
-      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_turn_that_was_refused_or_failed_says_so()]
+      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_turn_that_failed_says_so_and_one_that_was_refused_is_gone()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 137
+    - line: 136
       method: lambda$items$0
       methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Turn;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [6]
       status: KILLED
-      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_turn_that_was_refused_or_failed_says_so()]
+      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_turn_that_failed_says_so_and_one_that_was_refused_is_gone()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 143
+    - line: 142
       method: items
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -3977,7 +4100,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:the_whole_reasoning_goes_back_as_it_was()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 145
+    - line: 144
       method: items
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -3986,7 +4109,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:private_reasoning_goes_back_for_as_long_as_the_turn_lasts()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 145
+    - line: 144
       method: items
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -3995,34 +4118,16 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:private_reasoning_goes_back_for_as_long_as_the_turn_lasts()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 149
+    - line: 148
       method: items
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [106]
       status: KILLED
-      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_turn_that_was_refused_or_failed_says_so()]
+      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_turn_that_failed_says_so_and_one_that_was_refused_is_gone()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 154
-      method: over
-      methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Turn;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [12]
-      status: KILLED
-      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_turn_that_was_refused_or_failed_says_so()]
-      killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 154
-      method: over
-      methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Turn;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [12]
-      status: KILLED
-      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_turn_that_was_refused_or_failed_says_so()]
-      killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 159
       method: lambda$over$0
       methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Exchange;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -4031,34 +4136,34 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:private_reasoning_goes_back_for_as_long_as_the_turn_lasts()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 159
+    - line: 154
       method: over
       methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Turn;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
-      indexes: [42]
+      indexes: [25]
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:private_reasoning_goes_back_for_as_long_as_the_turn_lasts()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 161
+    - line: 156
       method: over
       methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Turn;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [50]
+      indexes: [33]
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:private_reasoning_goes_back_for_as_long_as_the_turn_lasts()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 161
+    - line: 156
       method: over
       methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Turn;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [50]
+      indexes: [33]
       status: KILLED
-      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_turn_that_was_refused_or_failed_says_so()]
+      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_turn_that_failed_says_so_and_one_that_was_refused_is_gone()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 172
+    - line: 167
       method: exchange
       methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Exchange;Z)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
@@ -4067,7 +4172,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:the_whole_reasoning_goes_back_as_it_was()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 175
+    - line: 170
       method: exchange
       methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Exchange;Z)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -4076,7 +4181,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:the_whole_reasoning_goes_back_as_it_was()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 175
+    - line: 170
       method: exchange
       methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Exchange;Z)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -4085,7 +4190,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:private_reasoning_goes_back_for_as_long_as_the_turn_lasts()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 178
+    - line: 173
       method: exchange
       methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Exchange;Z)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -4094,7 +4199,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:the_whole_reasoning_goes_back_as_it_was()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 184
+    - line: 179
       method: exchange
       methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Exchange;Z)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -4103,7 +4208,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[test-template:reasoning_that_cannot_be_read_is_left_out(java.lang.String)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 188
+    - line: 183
       method: called
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;)Lcom/openai/models/responses/ResponseInputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -4112,7 +4217,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:private_reasoning_goes_back_for_as_long_as_the_turn_lasts()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 198
+    - line: 193
       method: answered
       methodDesc: (Lorg/jwcarman/varve/ToolResult;)Lcom/openai/models/responses/ResponseInputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -4121,7 +4226,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:private_reasoning_goes_back_for_as_long_as_the_turn_lasts()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 198
+    - line: 193
       method: answered
       methodDesc: (Lorg/jwcarman/varve/ToolResult;)Lcom/openai/models/responses/ResponseInputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -4130,7 +4235,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:pictures_and_documents_can_come_from_either_side()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 202
+    - line: 197
       method: answered
       methodDesc: (Lorg/jwcarman/varve/ToolResult;)Lcom/openai/models/responses/ResponseInputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -4139,14 +4244,14 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:pictures_and_documents_can_come_from_either_side()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 202
+    - line: 197
       method: answered
       methodDesc: (Lorg/jwcarman/varve/ToolResult;)Lcom/openai/models/responses/ResponseInputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [35]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 205
+    - line: 200
       method: answered
       methodDesc: (Lorg/jwcarman/varve/ToolResult;)Lcom/openai/models/responses/ResponseInputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -4155,7 +4260,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:pictures_and_documents_can_come_from_either_side()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 208
+    - line: 203
       method: answered
       methodDesc: (Lorg/jwcarman/varve/ToolResult;)Lcom/openai/models/responses/ResponseInputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -4164,16 +4269,16 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:private_reasoning_goes_back_for_as_long_as_the_turn_lasts()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 212
+    - line: 207
       method: canBeShown
       methodDesc: (Ljava/lang/Object;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
       indexes: [30]
       status: KILLED
-      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_turn_that_was_refused_or_failed_says_so()]
+      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_turn_that_failed_says_so_and_one_that_was_refused_is_gone()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 213
+    - line: 208
       method: canBeShown
       methodDesc: (Ljava/lang/Object;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -4182,7 +4287,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:pictures_and_documents_can_come_from_either_side()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 213
+    - line: 208
       method: canBeShown
       methodDesc: (Ljava/lang/Object;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -4191,14 +4296,14 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[test-template:a_reply_that_makes_no_sense_does_not_say_the_model_never_answered(java.lang.String)]/[test-template-invocation:#1]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 213
+    - line: 208
       method: canBeShown
       methodDesc: (Ljava/lang/Object;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [16]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 213
+    - line: 208
       method: canBeShown
       methodDesc: (Ljava/lang/Object;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -4207,21 +4312,21 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:pictures_and_documents_can_come_from_either_side()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 213
+    - line: 208
       method: canBeShown
       methodDesc: (Ljava/lang/Object;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [19]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 213
+    - line: 208
       method: canBeShown
       methodDesc: (Ljava/lang/Object;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [19]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 217
+    - line: 212
       method: output
       methodDesc: (Lorg/jwcarman/varve/Block$ToolResultContent;)Lcom/openai/models/responses/ResponseFunctionCallOutputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
@@ -4230,7 +4335,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:pictures_and_documents_can_come_from_either_side()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 217
+    - line: 212
       method: output
       methodDesc: (Lorg/jwcarman/varve/Block$ToolResultContent;)Lcom/openai/models/responses/ResponseFunctionCallOutputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -4239,14 +4344,14 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:pictures_and_documents_can_come_from_either_side()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 219
+    - line: 214
       method: output
       methodDesc: (Lorg/jwcarman/varve/Block$ToolResultContent;)Lcom/openai/models/responses/ResponseFunctionCallOutputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [50]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 219
+    - line: 214
       method: output
       methodDesc: (Lorg/jwcarman/varve/Block$ToolResultContent;)Lcom/openai/models/responses/ResponseFunctionCallOutputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -4255,21 +4360,21 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:pictures_and_documents_can_come_from_either_side()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 222
+    - line: 217
       method: output
       methodDesc: (Lorg/jwcarman/varve/Block$ToolResultContent;)Lcom/openai/models/responses/ResponseFunctionCallOutputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [75]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 222
+    - line: 217
       method: output
       methodDesc: (Lorg/jwcarman/varve/Block$ToolResultContent;)Lcom/openai/models/responses/ResponseFunctionCallOutputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [75]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 233
+    - line: 228
       method: output
       methodDesc: (Ljava/lang/String;)Lcom/openai/models/responses/ResponseFunctionCallOutputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -4278,16 +4383,16 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:pictures_and_documents_can_come_from_either_side()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 238
+    - line: 233
       method: user
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/openai/models/responses/ResponseInputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [7]
       status: KILLED
-      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_turn_that_was_refused_or_failed_says_so()]
+      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_turn_that_failed_says_so_and_one_that_was_refused_is_gone()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 238
+    - line: 233
       method: user
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/openai/models/responses/ResponseInputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -4296,23 +4401,23 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:pictures_and_documents_can_come_from_either_side()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 239
+    - line: 234
       method: user
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/openai/models/responses/ResponseInputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [28]
       status: KILLED
-      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_turn_that_was_refused_or_failed_says_so()]
+      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_turn_that_failed_says_so_and_one_that_was_refused_is_gone()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 242
+    - line: 237
       method: user
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/openai/models/responses/ResponseInputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [40]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 242
+    - line: 237
       method: user
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/openai/models/responses/ResponseInputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -4321,7 +4426,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:pictures_and_documents_can_come_from_either_side()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 245
+    - line: 240
       method: user
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/openai/models/responses/ResponseInputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -4330,14 +4435,14 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:pictures_and_documents_can_come_from_either_side()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 246
+    - line: 241
       method: user
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/openai/models/responses/ResponseInputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [59]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 246
+    - line: 241
       method: user
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/openai/models/responses/ResponseInputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -4346,7 +4451,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:pictures_and_documents_can_come_from_either_side()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 249
+    - line: 244
       method: user
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/openai/models/responses/ResponseInputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -4355,7 +4460,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:pictures_and_documents_can_come_from_either_side()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 257
+    - line: 252
       method: part
       methodDesc: (Lorg/jwcarman/varve/Block$InputContent;)Lcom/openai/models/responses/ResponseInputContent;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
@@ -4364,7 +4469,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:pictures_and_documents_can_come_from_either_side()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 257
+    - line: 252
       method: part
       methodDesc: (Lorg/jwcarman/varve/Block$InputContent;)Lcom/openai/models/responses/ResponseInputContent;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -4373,7 +4478,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:pictures_and_documents_can_come_from_either_side()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 259
+    - line: 254
       method: part
       methodDesc: (Lorg/jwcarman/varve/Block$InputContent;)Lcom/openai/models/responses/ResponseInputContent;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -4382,7 +4487,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:pictures_and_documents_can_come_from_either_side()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 259
+    - line: 254
       method: part
       methodDesc: (Lorg/jwcarman/varve/Block$InputContent;)Lcom/openai/models/responses/ResponseInputContent;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -4391,7 +4496,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:pictures_and_documents_can_come_from_either_side()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 265
+    - line: 260
       method: part
       methodDesc: (Lorg/jwcarman/varve/Block$InputContent;)Lcom/openai/models/responses/ResponseInputContent;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -4400,7 +4505,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:pictures_and_documents_can_come_from_either_side()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 265
+    - line: 260
       method: part
       methodDesc: (Lorg/jwcarman/varve/Block$InputContent;)Lcom/openai/models/responses/ResponseInputContent;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -4409,7 +4514,7 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:pictures_and_documents_can_come_from_either_side()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 276
+    - line: 271
       method: text
       methodDesc: (Ljava/lang/String;)Lcom/openai/models/responses/ResponseInputContent;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -4418,13 +4523,13 @@ files:
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:pictures_and_documents_can_come_from_either_side()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 280
+    - line: 275
       method: message
       methodDesc: (Lcom/openai/models/responses/EasyInputMessage$Role;Ljava/lang/String;)Lcom/openai/models/responses/ResponseInputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [12]
       status: KILLED
-      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_turn_that_was_refused_or_failed_says_so()]
+      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_turn_that_failed_says_so_and_one_that_was_refused_is_gone()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
 - name: ResponsesResults.java
