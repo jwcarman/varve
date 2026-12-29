@@ -79,6 +79,11 @@
             <artifactId>jackson-databind</artifactId>
             <version>${jackson.version}</version>
         </dependency>
+        <!-- What Jackson needs, whatever else an application has. -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-annotations</artifactId>
+        </dependency>
         <!-- For describing parameters. -->
         <dependency>
             <groupId>io.swagger.core.v3</groupId>
@@ -103,9 +108,8 @@
                     <execution>
                         <id>analyze-dependencies</id>
                         <configuration>
-                            <!-- What Jackson, Methodical and the test dependencies bring. -->
+                            <!-- What Methodical and the test dependencies bring. -->
                             <ignoredUsedUndeclaredDependencies combine.children="append">
-                                <ignoredUsedUndeclaredDependency>com.fasterxml.jackson.core:jackson-annotations</ignoredUsedUndeclaredDependency>
                                 <ignoredUsedUndeclaredDependency>org.junit.jupiter:junit-jupiter-params</ignoredUsedUndeclaredDependency>
                                 <ignoredUsedUndeclaredDependency>org.jwcarman:specular</ignoredUsedUndeclaredDependency>
                             </ignoredUsedUndeclaredDependencies>

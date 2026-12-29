@@ -66,6 +66,11 @@
             <version>${jackson.version}</version>
             <scope>runtime</scope>
         </dependency>
+        <!-- What Jackson needs. Otherwise an application gets the older one that the SDK asks for. -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-annotations</artifactId>
+        </dependency>
     </dependencies>
 
     <build>
@@ -85,6 +90,7 @@
                             <!-- Only the MCP client uses them, and only while it runs. -->
                             <ignoredUnusedDeclaredDependencies combine.children="append">
                                 <ignoredUnusedDeclaredDependency>io.modelcontextprotocol.sdk:mcp-json-jackson3</ignoredUnusedDeclaredDependency>
+                                <ignoredUnusedDeclaredDependency>com.fasterxml.jackson.core:jackson-annotations</ignoredUnusedDeclaredDependency>
                                 <ignoredUnusedDeclaredDependency>tools.jackson.core:jackson-databind</ignoredUnusedDeclaredDependency>
                             </ignoredUnusedDeclaredDependencies>
                             <!-- The tests' own transport uses it, but the MCP client needs it too. -->
