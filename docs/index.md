@@ -3,6 +3,11 @@ description: One way to call a large language model from Java, whoever serves it
 ---
 <div class="jw-hero" markdown>
 
+<p class="jw-hero__logo">
+  <img src="assets/logo/cut-v.svg#only-light" alt="" width="112" height="112">
+  <img src="assets/logo/cut-v-dark.svg#only-dark" alt="" width="112" height="112">
+</p>
+
 # varve
 
 <p class="jw-hero__tagline">One way to call a large language model, whoever serves it.</p>
