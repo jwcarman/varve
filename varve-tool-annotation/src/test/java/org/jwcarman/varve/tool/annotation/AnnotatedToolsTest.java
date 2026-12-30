@@ -18,6 +18,7 @@ package org.jwcarman.varve.tool.annotation;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -756,6 +757,9 @@ class AnnotatedToolsTest {
 
     record Room(String name, int beds, @Nullable String view) {}
 
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    record Sparse(int count, List<String> names) {}
+
     static class Shaped {
 
       @ToolMethod("Gives a room.")
@@ -771,6 +775,11 @@ class AnnotatedToolsTest {
       @ToolMethod("Gives rooms.")
       List<Room> rooms() {
         return List.of(room());
+      }
+
+      @ToolMethod("Gives names, if there are any.")
+      Sparse sparse() {
+        return new Sparse(0, List.of());
       }
 
       @ToolMethod("Gives names.")
@@ -861,13 +870,22 @@ class AnnotatedToolsTest {
     private static final String ROOM =
         """
         {"type":"object","properties":{"beds":{"type":"integer"},"name":{"type":"string"},\
-        "view":{"type":["string","null"]}}}\
+        "view":{"type":["string","null"]}},"required":["beds","name"]}\
         """;
 
     @ParameterizedTest
     @ValueSource(strings = {"room", "maybe"})
     void is_told_for_an_object(String name) {
       assertThat(output(name)).isEqualTo(MAPPER.readTree(ROOM));
+    }
+
+    @Test
+    void does_not_promise_what_may_be_left_out() {
+      assertThat(output("sparse").path("properties").propertyNames())
+          .containsExactlyInAnyOrder("count", "names");
+      assertThat(output("sparse").path("required").valueStream().map(JsonNode::asString))
+          .containsExactly("count");
+      assertThat(result(new Shaped(), "sparse", "{}")).isEqualTo(said("{\"count\":0}"));
     }
 
     @Test

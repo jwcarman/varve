@@ -46,7 +46,6 @@ final class MethodTools {
   private final ObjectMapper mapper;
   private final Adapted<Asked, JsonNode> json;
   private final MethodSchemas schemas;
-  private final MethodSchemas results;
   private final SchemaValidation<Asked> validation;
 
   MethodTools(
@@ -59,11 +58,6 @@ final class MethodTools {
         MethodSchemas.builder(mapper)
             .annotations(new OpenApiAnnotations())
             .requireProperties()
-            .build();
-    // What a method leaves out of its result is up to the mapper, so nothing is said to be there.
-    this.results =
-        MethodSchemas.builder(mapper)
-            .annotations(new OpenApiAnnotations())
             .returnType(MethodTool.WRITTEN)
             .build();
     this.validation = SchemaValidation.of(schemas, json);
@@ -106,7 +100,7 @@ final class MethodTools {
 
   /** None if it says nothing, as it does for something that can be any JSON at all. */
   private Optional<Schema> output(MethodInvoker<Asked> invoker) {
-    return results.returns(invoker).filter(shape -> !shape.isEmpty()).map(this::schema);
+    return schemas.returns(invoker).filter(shape -> !shape.isEmpty()).map(this::schema);
   }
 
   private Schema schema(JsonNode shape) {
