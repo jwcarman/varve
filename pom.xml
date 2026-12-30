@@ -54,6 +54,7 @@
         <module>varve-anthropic</module>
         <module>varve-gemini</module>
         <module>varve-bedrock</module>
+        <module>varve-live-tests</module>
         <module>varve-autoconfigure</module>
         <module>varve-spring-boot-starter</module>
     </modules>
