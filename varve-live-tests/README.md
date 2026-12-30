@@ -22,8 +22,19 @@ For one vendor, say `-Dtest='AnthropicLiveTest'`.
 | OpenAI Chat Completions | `OPENAI_API_KEY` | `gpt-6.1-terra`, or `-Dlive.openai-chat.model=...` |
 | Anthropic | `ANTHROPIC_API_KEY` | `claude-opus-5-6`, or `-Dlive.anthropic.model=...` |
 | Bedrock | `AWS_BEARER_TOKEN_BEDROCK` and `AWS_REGION` | `global.anthropic.claude-sonnet-5-5`, or `-Dlive.bedrock.model=...` |
+| Grok | `XAI_API_KEY` | `grok-4.7`, or `-Dlive.xai.model=...` |
+| Groq | `GROQ_API_KEY` | `openai/gpt-oss-120b`, or `-Dlive.groq.model=...` |
+| NVIDIA | `NVIDIA_API_KEY` | `nvidia/nemotron-3.5-super-vl-120b-a12b`, or `-Dlive.nvidia.model=...` |
+| Mistral | `MISTRAL_API_KEY` | `mistral-large-4-0`, or `-Dlive.mistral.model=...` |
+| Cerebras | `CEREBRAS_API_KEY` | `gpt-oss-120b`, or `-Dlive.cerebras.model=...` |
+| OpenRouter | `OPENROUTER_API_KEY` | Grok 4.7, Muse Spark 1.3, Mistral Large 4, Nemotron 3.5 Super and Command A+, or `-Dlive.openrouter.model=...` with commas between them |
 
-Chat Completions only allows tools with reasoning off, so its model must be one that can turn it off, and the
+From Grok on, each is set up by its Spring Boot preset. Groq and Cerebras say not to ask for a shape and offer tools
+in one request, so these two also set `state-shapes`. Only Grok and Groq are expected to read from a cache.
+
+OpenRouter chooses who serves a model. For a model that a company in China also serves, a request may go there.
+
+OpenAI's Chat Completions only allows tools with reasoning off, so its model must be one that can turn it off, and the
 check of reasoning is left out.
 
 Bedrock also takes AWS credentials: `AWS_ACCESS_KEY_ID` and what goes with it, or `AWS_PROFILE`. One of these has to

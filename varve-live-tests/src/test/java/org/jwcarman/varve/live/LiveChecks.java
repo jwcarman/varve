@@ -85,6 +85,11 @@ abstract class LiveChecks {
     return true;
   }
 
+  /** Whether the beginning of a conversation should be in a cache by the time it is over. */
+  boolean promisesToRemember() {
+    return true;
+  }
+
   @BeforeEach
   void open() {
     provider = connect();
@@ -231,7 +236,9 @@ abstract class LiveChecks {
           assertThat(usage.cacheRead().orElse(0)).isBetween(0, usage.input().orElseThrow());
         });
     assertThat(usages.getFirst().cacheRead().orElse(0)).isZero();
-    assertThat(remembered(usages)).as("read from a cache, by turn: %s", usages).isTrue();
+    if (promisesToRemember()) {
+      assertThat(remembered(usages)).as("read from a cache, by turn: %s", usages).isTrue();
+    }
   }
 
   private static boolean remembered(List<Usage> usages) {
