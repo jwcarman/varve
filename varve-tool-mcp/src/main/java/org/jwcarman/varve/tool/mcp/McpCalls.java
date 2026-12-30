@@ -46,14 +46,22 @@ final class McpCalls {
 
   /** A server need not describe a tool, but a model has to be told something. */
   static ToolDescriptor descriptor(
-      String name, String description, String title, Map<String, Object> inputSchema) {
+      String name,
+      String description,
+      String title,
+      Map<String, Object> inputSchema,
+      Map<String, Object> outputSchema) {
     var told =
         Stream.of(description, title)
             .flatMap(text -> Optional.ofNullable(text).stream())
             .filter(text -> !text.isBlank())
             .findFirst()
             .orElse(name);
-    return new ToolDescriptor(name, told, new Schema(Json.written(inputSchema)));
+    return new ToolDescriptor(
+        name,
+        told,
+        new Schema(Json.written(inputSchema)),
+        Optional.ofNullable(outputSchema).map(Json::written).map(Schema::new));
   }
 
   /** Asks the server, if the arguments are something it can be asked with. */

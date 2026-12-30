@@ -39,7 +39,12 @@ record ModernMcpTool(McpSyncClient client, McpSchema.Tool tool, ToolDescriptor d
     return new ModernMcpTool(
         client,
         tool,
-        McpCalls.descriptor(tool.name(), tool.description(), tool.title(), tool.inputSchema()));
+        McpCalls.descriptor(
+            tool.name(),
+            tool.description(),
+            tool.title(),
+            tool.inputSchema(),
+            tool.outputSchema()));
   }
 
   @Override

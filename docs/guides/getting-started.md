@@ -165,8 +165,7 @@ you set too, such as `@Schema(description = "How many nights.", minimum = "1")`.
 
 The descriptor says what shape a result has if it always goes back as JSON, as a record or a list of them does.
 For now only OpenAI's Responses API has a place for that. For a tool you write yourself, add it with
-`ToolDescriptor.withOutput`. The tools of an MCP server have none, because the shape that a server gives is
-not that of the text the model reads.
+`ToolDescriptor.withOutput`. The tools of an MCP server have the one that the server gives.
 
 A method that takes the `ToolCall` can return `ToolResult.failed(call, reason)` when it cannot do something.
 What it throws is thrown.
