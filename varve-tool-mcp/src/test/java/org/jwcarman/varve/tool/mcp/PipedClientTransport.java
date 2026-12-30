@@ -105,8 +105,9 @@ final class PipedClientTransport implements McpClientTransport {
         });
   }
 
+  /** One at a time, since the sink turns away a message that comes while another is being sent. */
   @Override
-  public Mono<Void> sendMessage(McpSchema.JSONRPCMessage message) {
+  public synchronized Mono<Void> sendMessage(McpSchema.JSONRPCMessage message) {
     if (closing) {
       return Mono.error(new IllegalStateException("transport is closed"));
     }
