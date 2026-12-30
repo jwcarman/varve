@@ -18,8 +18,6 @@ package org.jwcarman.varve.live;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.fail;
 
-import java.lang.System.Logger;
-import java.lang.System.Logger.Level;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -48,6 +46,8 @@ import org.jwcarman.varve.Turn.Result.Answered;
 import org.jwcarman.varve.Usage;
 import org.jwcarman.varve.tool.Toolbox;
 import org.jwcarman.varve.tool.annotation.AnnotatedTools;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
@@ -57,7 +57,7 @@ import tools.jackson.databind.json.JsonMapper;
 @DisplayNameGeneration(ReplaceUnderscores.class)
 abstract class LiveChecks {
 
-  private static final Logger LOG = System.getLogger(LiveChecks.class.getName());
+  private static final Logger LOG = LoggerFactory.getLogger(LiveChecks.class);
 
   /** More calls than any of this needs. */
   private static final int MOST_CALLS = 8;
@@ -114,7 +114,7 @@ abstract class LiveChecks {
   private InferenceResult ask(
       InferenceContext context, InferenceOptions options, List<String> heard) {
     var result = provider.infer(context, options, heard::add);
-    LOG.log(Level.INFO, "{0} {1}: {2}", provider.vendor(), model(), result);
+    LOG.info("{} {}: {}", provider.vendor(), model(), result);
     return result;
   }
 
