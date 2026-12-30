@@ -54,7 +54,11 @@ final class MethodTools {
     this.resolvers = resolvers;
     this.mapper = mapper;
     this.json = new Jackson3ParameterResolver(mapper).from(Asked::arguments);
-    this.schemas = MethodSchemas.builder(mapper).annotations(new OpenApiAnnotations()).build();
+    this.schemas =
+        MethodSchemas.builder(mapper)
+            .annotations(new OpenApiAnnotations())
+            .requireProperties()
+            .build();
     this.validation = SchemaValidation.of(schemas, json);
   }
 

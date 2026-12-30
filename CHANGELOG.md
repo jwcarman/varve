@@ -14,7 +14,8 @@ All notable changes to Varve are documented here. The format follows
 - **`varve-tool`**: `Tool`, something the model may ask for that can be called, `ToolSource`,
   tools that belong together, of which `only` and `filtered` keep some, and `Toolbox`, which finds the one a
   call names.
-- **`varve-tool-annotation`**: `AnnotatedTools`, which makes tools of the methods that are a `@ToolMethod`.
+- **`varve-tool-annotation`**: `AnnotatedTools`, which makes tools of the methods that are a `@ToolMethod`. The
+  model has to fill in every parameter, and every field of an object, that is not `Optional` or `@Nullable`.
 - **`varve-tool-mcp`**: `McpToolSource`, the tools of an MCP server, by way of either of the MCP Java SDK's sync
   clients: the one for servers up to 2025-11-25, and the one for 2026-07-28, an API the SDK says may still change
   until its 3.0.

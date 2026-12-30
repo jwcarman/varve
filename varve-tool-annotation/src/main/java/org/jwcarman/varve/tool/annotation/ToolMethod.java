@@ -24,6 +24,9 @@ import java.lang.annotation.Target;
 /**
  * Makes a tool of a method, for {@link AnnotatedTools}. What the model fills in are its parameters,
  * and each of them needs a description too.
+ *
+ * <p>It has to fill in every parameter, and every field of an object, that is not an {@code
+ * Optional} or a {@code @Nullable}.
  */
 @Documented
 @Target(ElementType.METHOD)
