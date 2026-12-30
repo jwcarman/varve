@@ -43,110 +43,112 @@ classPath:
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedTools, hash: 1042846681, hierarchicalHash: 3e2893d9}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsConfig, hash: 3255811013,
   hierarchicalHash: c20fbbc5}
-- {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest, hash: 730434366, hierarchicalHash: 2b898b3e}
-- {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Bad_arguments, hash: 2734488678,
-  hierarchicalHash: ce8687a4}
-- {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Bad_arguments$Shop, hash: 128346849,
-  hierarchicalHash: aaa36747}
+- {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest, hash: 631353705, hierarchicalHash: 25a1b169}
+- {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Bad_arguments, hash: 3524983933,
+  hierarchicalHash: f7bcade6}
+- {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Bad_arguments$Shop, hash: 177826532,
+  hierarchicalHash: dcb46761}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Bad_arguments$Timer,
-  hash: 2680995648, hierarchicalHash: 142c9bba6}
+  hash: 2706882370, hierarchicalHash: 17372bbbf}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Describing_arguments,
-  hash: 2050346272, hierarchicalHash: a5bf585e}
+  hash: 4193111368, hierarchicalHash: 11f8f7eb1}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Describing_arguments$Address,
-  hash: 2040262075, hierarchicalHash: f3d1badb}
+  hash: 2121199040, hierarchicalHash: 1785cbb08}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Describing_arguments$Everything,
-  hash: 4056802089, hierarchicalHash: 16c03b049}
+  hash: 4116833067, hierarchicalHash: 1ef4fb073}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Describing_arguments$NoArguments,
-  hash: 2624842734, hierarchicalHash: 116a9b90e}
+  hash: 2638932976, hierarchicalHash: 19738b938}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Describing_arguments$Snaky,
-  hash: 1894749369, hierarchicalHash: eb2561d9}
-- {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Exceptions, hash: 4080220614,
-  hierarchicalHash: 11ebcc504}
-- {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Exceptions$Faulty, hash: 1620506194,
-  hierarchicalHash: 153ca3018}
+  hash: 1914934459, hierarchicalHash: 16c116203}
+- {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Exceptions, hash: 3525524342,
+  hierarchicalHash: f7c4ecdf}
+- {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Exceptions$Faulty, hash: 2340091546,
+  hierarchicalHash: 15d9e3210}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Fields_of_an_object,
-  hash: 3533020071, hierarchicalHash: fe1f26e5}
+  hash: 805280711, hierarchicalHash: 55a14d30}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Fields_of_an_object$Line,
-  hash: 2500508947, hierarchicalHash: 167a058ba}
+  hash: 2761997596, hierarchicalHash: d4a058e3}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Fields_of_an_object$Parcel,
-  hash: 2648890076, hierarchicalHash: '170787683'}
+  hash: 2657147614, hierarchicalHash: ce6076a5}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Fields_of_an_object$Store,
-  hash: 2181050831, hierarchicalHash: 15495cd76}
-- {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Finding_methods, hash: 3031878791,
-  hierarchicalHash: e04057c5}
+  hash: 2338402774, hierarchicalHash: bb60cd9d}
+- {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Finding_methods, hash: 2066271416,
+  hierarchicalHash: a0ca7e21}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Finding_methods$BookLender,
-  hash: 521340545, hierarchicalHash: 1cdc5bd3f}
+  hash: 552339076, hierarchicalHash: 196e9bd75}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Finding_methods$Branch,
-  hash: 2259680309, hierarchicalHash: 1ee75d16b}
+  hash: 2295594041, hierarchicalHash: 1be02d1a7}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Finding_methods$Hidden,
-  hash: 2973214537, hierarchicalHash: 165ee73d0}
+  hash: 3014895436, hierarchicalHash: 12edc7404}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Finding_methods$ItemShelf,
-  hash: 1266555976, hierarchicalHash: 11275df44}
+  hash: 1272126537, hierarchicalHash: dafedf78}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Finding_methods$Lender,
-  hash: 4194036279, hierarchicalHash: 1aeb2b6be}
+  hash: 4208257593, hierarchicalHash: 175fdb6f1}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Finding_methods$LoudShelf,
-  hash: 548101541, hierarchicalHash: e7a320a1}
+  hash: 598367656, hierarchicalHash: b2d620d7}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Finding_methods$Office,
-  hash: 3004106927, hierarchicalHash: 167c5d536}
+  hash: 3120957622, hierarchicalHash: 1352ed56e}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Finding_methods$Open,
-  hash: 2312766078, hierarchicalHash: 1efc8764e}
+  hash: 2463629956, hierarchicalHash: 1c1b47688}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Finding_methods$Shelf,
-  hash: 306247285, hierarchicalHash: c6f7c2fc}
+  hash: 335738487, hierarchicalHash: 8f2bc32f}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Finding_methods$Twice,
-  hash: 4048101242, hierarchicalHash: 1a5ffec01}
-- {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Item, hash: 2007888691,
-  hierarchicalHash: a3377e71}
+  hash: 4084801405, hierarchicalHash: 16ea1ec35}
+- {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Item, hash: 2130506553,
+  hierarchicalHash: a49ea4a2}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Key, hash: 3709968304,
-  hierarchicalHash: 108ab2aee}
+  hierarchicalHash: 102c35119}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Limits_in_the_schema,
-  hash: 3143538636, hierarchicalHash: e6e8230a}
+  hash: 2852294054, hierarchicalHash: cfa43f0f}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Limits_in_the_schema$Agency,
-  hash: 947071249, hierarchicalHash: f3d1c0dd}
+  hash: 1619470681, hierarchicalHash: 10a89b6ff}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Limits_in_the_schema$Broken,
-  hash: 4254998906, hierarchicalHash: 1b8fcb946}
+  hash: 317268382, hierarchicalHash: bcebaf44}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Limits_in_the_schema$Guest,
-  hash: 3420004130, hierarchicalHash: 18737b6ee}
+  hash: 739778428, hierarchicalHash: d61aad22}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Limits_in_the_schema$Hotel,
-  hash: 3156856998, hierarchicalHash: '177886872'}
+  hash: 4232696028, hierarchicalHash: 1a64c5e82}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Refusing_what_cannot_be_a_tool,
-  hash: 617053052, hierarchicalHash: 505106ba}
+  hash: 2751495073, hierarchicalHash: c9a22d0a}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Refusing_what_cannot_be_a_tool$1,
-  hash: 2402179321, hierarchicalHash: b3f5d475}
+  hash: 2419546363, hierarchicalHash: 13437d49c}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Refusing_what_cannot_be_a_tool$BlankArgument,
-  hash: 1952396440, hierarchicalHash: 9926b014}
+  hash: 1971532954, hierarchicalHash: 11983b03b}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Refusing_what_cannot_be_a_tool$OldPromise,
-  hash: 4167778277, hierarchicalHash: 11d32bb61}
+  hash: 4183113703, hierarchicalHash: 19d55bb88}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Refusing_what_cannot_be_a_tool$Promise,
-  hash: 2670347605, hierarchicalHash: c3f1c0d1}
+  hash: 2685683031, hierarchicalHash: 14414c0f8}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Refusing_what_cannot_be_a_tool$Stage,
-  hash: 2635611906, hierarchicalHash: c1dfba7e}
+  hash: 2650947332, hierarchicalHash: 14202baa5}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Refusing_what_cannot_be_a_tool$Undescribed,
-  hash: 3270309290, hierarchicalHash: e7b47126}
+  hash: 3284399532, hierarchicalHash: 167c4714d}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Refusing_what_cannot_be_a_tool$UndescribedArgument,
-  hash: 3649617681, hierarchicalHash: fe503a8d}
-- {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Results, hash: 2230437430,
-  hierarchicalHash: b07b5174}
-- {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Results$Careful, hash: 2568151716,
-  hierarchicalHash: 11e04a8da}
-- {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Results$Gallery, hash: 4040372626,
-  hierarchicalHash: 175c4f7c8}
-- {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Size, hash: 554587917,
-  hierarchicalHash: 4c97e24b}
+  hash: 3674128147, hierarchicalHash: 17eff3ab4}
+- {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Results, hash: 1480968292,
+  hierarchicalHash: 7de779cd}
+- {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Results$Careful, hash: 3031753416,
+  hierarchicalHash: 10cfaab2c}
+- {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Results$Gallery, hash: 528495066,
+  hierarchicalHash: 77c5fa3e}
+- {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Size, hash: 627529492,
+  hierarchicalHash: 4b09087d}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$The_shape_of_the_result,
-  hash: 586594228, hierarchicalHash: 4e8042f2}
+  hash: 3754801175, hierarchicalHash: 1056f6980}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$The_shape_of_the_result$Room,
-  hash: 2751670869, hierarchicalHash: c6f9e209}
+  hash: 2912823900, hierarchicalHash: 18d6be273}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$The_shape_of_the_result$Shaped,
-  hash: 4184017589, hierarchicalHash: 11c59c269}
+  hash: 3140579348, hierarchicalHash: 19aff282b}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$The_shape_of_the_result$Shapeless,
-  hash: 2285135445, hierarchicalHash: ab2b1e09}
+  hash: 2654299850, hierarchicalHash: 17e031ee1}
+- {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$The_shape_of_the_result$Sparse,
+  hash: 3299910475, hierarchicalHash: 1a47e5b62}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Values_the_model_never_sees,
-  hash: 1597980474, hierarchicalHash: 8ac8ca78}
+  hash: 2244166388, hierarchicalHash: ab64f45d}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest$Values_the_model_never_sees$Bank,
-  hash: 3255622294, hierarchicalHash: 1214c19d0}
+  hash: 3943357132, hierarchicalHash: 170ce1dc0}
 - {name: org.jwcarman.varve.tool.annotation.Asked, hash: 1435875315, hierarchicalHash: 5595b7f3}
 - {name: org.jwcarman.varve.tool.annotation.MethodTool, hash: 182897446, hierarchicalHash: ae6cb26}
-- {name: org.jwcarman.varve.tool.annotation.MethodTools, hash: 585219196, hierarchicalHash: 22e1bc7c}
+- {name: org.jwcarman.varve.tool.annotation.MethodTools, hash: 356886805, hierarchicalHash: 1545a915}
 - {name: org.jwcarman.varve.tool.annotation.NamedAnyway, hash: 1356317955, hierarchicalHash: 50d7c503}
 - {name: org.jwcarman.varve.tool.annotation.Nameless, hash: 1991160541, hierarchicalHash: 76aeb2dd}
 - {name: org.jwcarman.varve.tool.annotation.ToolMethod, hash: 1259050232, hierarchicalHash: 4b0b94f8}
@@ -942,7 +944,7 @@ files:
   classes:
   - name: org.jwcarman.varve.tool.annotation.MethodTools
     mutants:
-    - line: 74
+    - line: 68
       method: tool
       methodDesc: (Ljava/lang/reflect/Method;)Lorg/jwcarman/varve/tool/Tool;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -951,7 +953,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:Refusing_what_cannot_be_a_tool]/[method:such_as_one_without_a_description()]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 74
+    - line: 68
       method: tool
       methodDesc: (Ljava/lang/reflect/Method;)Lorg/jwcarman/varve/tool/Tool;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -960,7 +962,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:Refusing_what_cannot_be_a_tool]/[method:such_as_one_that_does_not_wait_for_its_result()]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 77
+    - line: 71
       method: tool
       methodDesc: (Ljava/lang/reflect/Method;)Lorg/jwcarman/varve/tool/Tool;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -969,7 +971,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:Refusing_what_cannot_be_a_tool]/[method:such_as_one_that_does_not_wait_for_its_result()]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 77
+    - line: 71
       method: tool
       methodDesc: (Ljava/lang/reflect/Method;)Lorg/jwcarman/varve/tool/Tool;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -978,7 +980,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:Values_the_model_never_sees]/[method:are_noticed_when_their_resolver_was_forgotten()]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 81
+    - line: 75
       method: lambda$tool$0
       methodDesc: (Lorg/jwcarman/methodical/BoundParameter;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -987,7 +989,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:Values_the_model_never_sees]/[method:are_noticed_when_their_resolver_was_forgotten()]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 81
+    - line: 75
       method: lambda$tool$0
       methodDesc: (Lorg/jwcarman/methodical/BoundParameter;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -996,7 +998,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:Values_the_model_never_sees]/[method:are_no_fault_of_the_model_when_they_are_missing()]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 82
+    - line: 76
       method: lambda$tool$1
       methodDesc: (Ljava/lang/reflect/Method;Lorg/jwcarman/methodical/BoundParameter;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1005,7 +1007,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:Refusing_what_cannot_be_a_tool]/[method:such_as_one_whose_arguments_lost_their_names()]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 82
+    - line: 76
       method: tool
       methodDesc: (Ljava/lang/reflect/Method;)Lorg/jwcarman/varve/tool/Tool;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1014,7 +1016,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:Refusing_what_cannot_be_a_tool]/[method:such_as_one_whose_arguments_lost_their_names()]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 86
+    - line: 80
       method: tool
       methodDesc: (Ljava/lang/reflect/Method;)Lorg/jwcarman/varve/tool/Tool;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1023,7 +1025,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:Values_the_model_never_sees]/[method:are_noticed_when_their_resolver_was_forgotten()]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 86
+    - line: 80
       method: tool
       methodDesc: (Ljava/lang/reflect/Method;)Lorg/jwcarman/varve/tool/Tool;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1032,7 +1034,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:Refusing_what_cannot_be_a_tool]/[method:such_as_one_with_an_argument_without_a_description()]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 95
+    - line: 89
       method: tool
       methodDesc: (Ljava/lang/reflect/Method;)Lorg/jwcarman/varve/tool/Tool;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1041,7 +1043,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:Finding_methods]/[method:finds_every_annotated_method_in_the_order_of_their_names()]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 95
+    - line: 89
       method: tool
       methodDesc: (Ljava/lang/reflect/Method;)Lorg/jwcarman/varve/tool/Tool;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1050,7 +1052,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:Finding_methods]/[method:finds_every_annotated_method_in_the_order_of_their_names()]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 96
+    - line: 90
       method: tool
       methodDesc: (Ljava/lang/reflect/Method;)Lorg/jwcarman/varve/tool/Tool;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1059,7 +1061,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:Finding_methods]/[method:tells_the_model_what_the_annotation_says()]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 102
+    - line: 96
       method: lambda$tool$2
       methodDesc: (Lorg/jwcarman/methodical/BoundParameter;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -1068,7 +1070,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:Values_the_model_never_sees]/[method:are_no_fault_of_the_model_when_they_are_missing()]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 109
+    - line: 103
       method: lambda$output$0
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1077,7 +1079,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:The_shape_of_the_result]/[test-template:is_told_for_an_object(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 109
+    - line: 103
       method: lambda$output$0
       methodDesc: (Ltools/jackson/databind/node/ObjectNode;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1086,7 +1088,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:The_shape_of_the_result]/[test-template:is_not_told_if_it_may_be_something_else(java.lang.String)]/[test-template-invocation:#12]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 109
+    - line: 103
       method: output
       methodDesc: (Lorg/jwcarman/methodical/MethodInvoker;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -1095,7 +1097,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:The_shape_of_the_result]/[test-template:is_told_for_an_object(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 113
+    - line: 107
       method: schema
       methodDesc: (Ltools/jackson/databind/JsonNode;)Lorg/jwcarman/varve/Schema;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1104,7 +1106,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:Finding_methods]/[method:tells_the_model_what_the_annotation_says()]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 118
+    - line: 112
       method: invoker
       methodDesc: (Ljava/lang/reflect/Method;)Lorg/jwcarman/methodical/MethodInvoker;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1113,7 +1115,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:Values_the_model_never_sees]/[method:are_no_fault_of_the_model_when_they_are_missing()]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 125
+    - line: 119
       method: invoker
       methodDesc: (Ljava/lang/reflect/Method;)Lorg/jwcarman/methodical/MethodInvoker;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1122,7 +1124,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:Values_the_model_never_sees]/[method:are_noticed_when_their_resolver_was_forgotten()]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 132
+    - line: 126
       method: call
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1131,7 +1133,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:Results]/[method:may_be_made_by_the_method_itself()]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 132
+    - line: 126
       method: call
       methodDesc: (Lorg/jwcarman/methodical/ParameterInfo;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1140,7 +1142,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:Limits_in_the_schema]/[method:have_to_make_sense()]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 136
+    - line: 130
       method: isPromise
       methodDesc: (Ljava/lang/Class;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1149,7 +1151,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:Values_the_model_never_sees]/[method:are_noticed_when_their_resolver_was_forgotten()]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 136
+    - line: 130
       method: isPromise
       methodDesc: (Ljava/lang/Class;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1158,7 +1160,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:Refusing_what_cannot_be_a_tool]/[method:such_as_one_that_does_not_wait_for_its_result()]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 136
+    - line: 130
       method: isPromise
       methodDesc: (Ljava/lang/Class;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1167,7 +1169,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:Refusing_what_cannot_be_a_tool]/[method:such_as_one_that_does_not_wait_for_its_result()]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 136
+    - line: 130
       method: isPromise
       methodDesc: (Ljava/lang/Class;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1176,7 +1178,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:Values_the_model_never_sees]/[method:are_noticed_when_their_resolver_was_forgotten()]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 136
+    - line: 130
       method: isPromise
       methodDesc: (Ljava/lang/Class;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1185,7 +1187,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:Values_the_model_never_sees]/[method:are_noticed_when_their_resolver_was_forgotten()]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 141
+    - line: 135
       method: requireName
       methodDesc: (Ljava/lang/reflect/Method;Lorg/jwcarman/methodical/BoundParameter;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1194,7 +1196,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:Refusing_what_cannot_be_a_tool]/[method:such_as_one_whose_arguments_lost_their_names()]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 141
+    - line: 135
       method: requireName
       methodDesc: (Ljava/lang/reflect/Method;Lorg/jwcarman/methodical/BoundParameter;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1203,7 +1205,7 @@ files:
       killingTest: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]/[nested-class:Refusing_what_cannot_be_a_tool]/[method:such_as_one_whose_arguments_lost_their_names()]
       killingTestClass: org.jwcarman.varve.tool.annotation.AnnotatedToolsTest
       coveringTestClasses: [org.jwcarman.varve.tool.annotation.AnnotatedToolsTest]
-    - line: 147
+    - line: 141
       method: unusable
       methodDesc: (Ljava/lang/reflect/Method;Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
