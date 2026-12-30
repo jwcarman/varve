@@ -129,10 +129,11 @@ class GeminiProviderTest {
         .formatted(status, String.join(",", steps), USED);
   }
 
+  /** Without an id, as Google sends it when it was told not to keep anything. */
   private static final String CREATED =
       """
-      {"interaction":{"id":"v1_x","status":"in_progress","object":"interaction",\
-      "model":"some-model-v2"},"event_type":"interaction.created"}\
+      {"interaction":{"object":"interaction","model":"some-model-v2"},\
+      "event_type":"interaction.created"}\
       """;
 
   private static String start(int index, String step) {
@@ -153,7 +154,9 @@ class GeminiProviderTest {
 
   private static String completed(String status) {
     return """
-    {"interaction":{"id":"v1_x","status":"%s","usage":%s},"event_type":"interaction.completed"}\
+    {"interaction":{"status":"%s","usage":%s,"created":"2026-12-30T21:49:40Z",\
+    "updated":"2026-12-30T21:49:40Z","service_tier":"standard","object":"interaction",\
+    "model":"some-model-v2"},"event_type":"interaction.completed"}\
     """
         .formatted(status, USED);
   }
@@ -284,6 +287,43 @@ class GeminiProviderTest {
                 assertThat(it.text()).isEqualTo("Ten.");
                 assertThat(it.usage()).isEqualTo(USAGE);
               });
+    }
+
+    @Test
+    void ends_the_same_way_if_what_was_said_has_an_id() throws Exception {
+      var created =
+          """
+          {"interaction":{"id":"v1_x","status":"in_progress","object":"interaction",\
+          "model":"some-model-v2"},"event_type":"interaction.created"}\
+          """;
+      var end =
+          """
+          {"interaction":{"id":"v1_x","status":"completed","usage":%s},\
+          "event_type":"interaction.completed"}\
+          """
+              .formatted(USED);
+      assertThat(heard(new Page(), created, WORDS, more(1, "Ten."), end))
+          .isEqualTo(new Answer(List.of(new Text("Ten.")), USAGE));
+    }
+
+    @Test
+    void may_only_hear_at_the_end_which_model_it_was() throws Exception {
+      assertThat(heard(new Page(), WORDS, more(1, "Ten."), completed("completed")))
+          .isEqualTo(new Answer(List.of(new Text("Ten.")), USAGE));
+    }
+
+    @ParameterizedTest
+    @ValueSource(
+        strings = {
+          "{\"event_type\":\"interaction.completed\"}",
+          "{\"interaction\":{},\"event_type\":\"interaction.completed\"}",
+          "{\"interaction\":{\"status\":\"completed\"},\"event_type\":\"something.new\"}",
+          "not JSON"
+        })
+    void has_not_ended_if_nothing_says_how(String piece) throws Exception {
+      assertThat(heard(new Page(), CREATED, WORDS, more(1, "Ten."), piece))
+          .isInstanceOfSatisfying(
+              Failure.class, it -> assertThat(it.reason()).contains("connection ended"));
     }
 
     @Test

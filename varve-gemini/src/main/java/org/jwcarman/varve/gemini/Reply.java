@@ -15,6 +15,8 @@
  */
 package org.jwcarman.varve.gemini;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.google.genai.gaos.models.interactions.ArgumentsDelta;
 import com.google.genai.gaos.models.interactions.Error;
 import com.google.genai.gaos.models.interactions.ErrorEvent;
@@ -37,6 +39,8 @@ import com.google.genai.gaos.models.interactions.ThoughtSignatureDelta;
 import com.google.genai.gaos.models.interactions.ThoughtStep;
 import com.google.genai.gaos.models.interactions.ThoughtSummaryContent;
 import com.google.genai.gaos.models.interactions.ThoughtSummaryDelta;
+import com.google.genai.gaos.models.interactions.UnknownInteractionSSEEvent;
+import com.google.genai.gaos.utils.JSON;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -45,9 +49,13 @@ import java.util.TreeMap;
 import java.util.function.Function;
 import org.jwcarman.varve.InferenceNarrator;
 import org.jwcarman.varve.Usage;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /** What came back, whether all at once or in pieces that are put back together here. */
 final class Reply {
+
+  private static final Logger LOG = LoggerFactory.getLogger(Reply.class);
 
   private final Map<Integer, Step> steps = new TreeMap<>();
   private final Map<Integer, StringBuilder> arguments = new TreeMap<>();
@@ -80,10 +88,44 @@ final class Reply {
       case StepDelta it -> add(it.index().orElseThrow(), it.delta().orElseThrow(), narrator);
       case InteractionCompletedEvent it -> it.interaction().ifPresent(this::ended);
       case ErrorEvent it -> error = it.error().or(() -> Optional.of(new Error()));
+      case UnknownInteractionSSEEvent it -> unread(it.asJson());
       default -> {
-        // Google says to expect others.
+        // Nothing to learn from it.
       }
     }
+  }
+
+  /**
+   * What Google's own client could not read. Google gives no id to what it was told not to keep,
+   * and its client cannot read how that begins or ends without one. Others may be new, and Google
+   * says to expect them.
+   *
+   * @see <a href="https://github.com/googleapis/java-genai/issues/1281">What Google knows of it</a>
+   */
+  private void unread(JsonNode raw) {
+    var mapper = JSON.getMapper();
+    try {
+      var event = raw.isTextual() ? mapper.readTree(raw.textValue()) : raw;
+      var interaction = event.path("interaction");
+      switch (event.path("event_type").asText()) {
+        case "interaction.created" ->
+            named(Optional.ofNullable(interaction.path("model").textValue()));
+        case "interaction.completed" ->
+            Optional.ofNullable(mapper.treeToValue(interaction, Interaction.class))
+                .ifPresent(this::ended);
+        default -> {
+          // Nothing to learn from it.
+        }
+      }
+    } catch (JsonProcessingException e) {
+      LOG.debug("left out what cannot be read", e);
+    }
+  }
+
+  private void ended(Interaction end) {
+    named(end.model().map(Model::value));
+    status = end.status();
+    used = end.usage();
   }
 
   private void ended(InteractionSseEventInteraction end) {
