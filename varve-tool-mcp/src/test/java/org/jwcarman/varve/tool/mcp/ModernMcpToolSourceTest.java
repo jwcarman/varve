@@ -117,6 +117,15 @@ class ModernMcpToolSourceTest {
     }
 
     @Test
+    void passes_on_the_shape_of_a_result_if_the_server_tells_it() throws IOException {
+      server.offer(Tool.builder("greet", NAMED).outputSchema(NAMED).build(), _ -> said("hello"));
+      server.offer(Tool.builder("leave", NAMED).build(), _ -> said("bye"));
+      var descriptors = tools().descriptors();
+      assertThat(read(descriptors.getFirst().output().orElseThrow())).isEqualTo(NAMED);
+      assertThat(descriptors.getLast().output()).isEmpty();
+    }
+
+    @Test
     void follows_every_page() {
       for (var name : List.of("a", "b", "c", "d", "e")) {
         server.offer(Tool.builder(name, NAMED).build(), _ -> said(name));

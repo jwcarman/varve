@@ -114,6 +114,26 @@ class McpToolSourceTest {
   }
 
   @Test
+  void passes_on_the_shape_of_a_result_and_the_text_as_the_server_wrote_it() throws IOException {
+    offer(
+        McpSchema.Tool.builder("greet", NAMED).outputSchema(NAMED).build(),
+        _ ->
+            CallToolResult.builder()
+                .textContent(List.of("Hello, Ada"))
+                .structuredContent(Map.of("name", "Ada"))
+                .build());
+    var tools = Toolbox.of(source);
+    assertThat(read(tools.descriptors().getFirst().output().orElseThrow())).isEqualTo(NAMED);
+    assertThat(tools.call(GREET)).isEqualTo(ToolResult.of(GREET, "Hello, Ada"));
+  }
+
+  @Test
+  void says_nothing_of_the_shape_of_a_result_if_the_server_does_not() {
+    offerGreet(_ -> said("hello"));
+    assertThat(Toolbox.of(source).descriptors().getFirst().output()).isEmpty();
+  }
+
+  @Test
   void has_the_server_answer_a_call() {
     offerGreet(request -> said("Hello, " + request.arguments().get("name")));
     assertThat(Toolbox.of(source).call(GREET)).isEqualTo(ToolResult.of(GREET, "Hello, Ada"));

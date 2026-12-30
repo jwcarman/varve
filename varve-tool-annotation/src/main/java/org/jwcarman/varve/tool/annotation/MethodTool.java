@@ -18,12 +18,15 @@ package org.jwcarman.varve.tool.annotation;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.UnaryOperator;
 import java.util.stream.Collectors;
 import org.jwcarman.methodical.MethodInvoker;
 import org.jwcarman.methodical.ParameterInfo;
 import org.jwcarman.methodical.ParameterResolutionException;
 import org.jwcarman.methodical.ParameterResolver;
 import org.jwcarman.methodical.schema.validation.SchemaViolationException;
+import org.jwcarman.specular.TypeRef;
+import org.jwcarman.varve.Block.Text;
 import org.jwcarman.varve.Block.ToolCall;
 import org.jwcarman.varve.Block.ToolResultContent;
 import org.jwcarman.varve.ToolDescriptor;
@@ -49,6 +52,15 @@ record MethodTool(
 
   /** Enough to go on. A long list can have thousands. */
   private static final int MOST_VIOLATIONS = 20;
+
+  private static final TypeRef<?> ANYTHING = TypeRef.of(Object.class);
+  private static final TypeRef<?> NOTHING = TypeRef.of(Void.class);
+
+  /**
+   * What {@link #result} always writes as JSON for a method that returns this, or {@code Void} if
+   * it may do something else.
+   */
+  static final UnaryOperator<TypeRef<?>> WRITTEN = MethodTool::written;
 
   @Override
   public ToolResult call(ToolCall call) {
@@ -114,6 +126,26 @@ record MethodTool(
           ToolResult.of(call, several.stream().map(ToolResultContent.class::cast).toList());
       default -> ToolResult.of(call, mapper.writeValueAsString(returned));
     };
+  }
+
+  private static TypeRef<?> written(TypeRef<?> returned) {
+    var type = returned.erasure();
+    if (type == Optional.class) {
+      return written(returned.typeArgument(Optional.class, 0).orElse(ANYTHING));
+    }
+    if (Iterable.class.isAssignableFrom(type)) {
+      var each = returned.typeArgument(Iterable.class, 0).orElse(ANYTHING);
+      return mayBeContent(each.erasure()) ? NOTHING : returned;
+    }
+    return mayBeContent(type) || mayBeText(type) || type == ToolResult.class ? NOTHING : returned;
+  }
+
+  private static boolean mayBeContent(Class<?> type) {
+    return ToolResultContent.class.isAssignableFrom(type) || type.isAssignableFrom(Text.class);
+  }
+
+  private static boolean mayBeText(Class<?> type) {
+    return CharSequence.class.isAssignableFrom(type) || type.isAssignableFrom(String.class);
   }
 
   private static boolean isContent(Collection<?> several) {

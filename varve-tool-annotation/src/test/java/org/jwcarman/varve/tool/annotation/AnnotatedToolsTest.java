@@ -22,6 +22,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
+import java.io.Serializable;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -747,6 +748,155 @@ class AnnotatedToolsTest {
           .startsWith("The arguments do not fit:\n" + where + ": ")
           .hasLineCount(2);
       assertThat(store.orders).isZero();
+    }
+  }
+
+  @Nested
+  class The_shape_of_the_result {
+
+    record Room(String name, int beds, @Nullable String view) {}
+
+    static class Shaped {
+
+      @ToolMethod("Gives a room.")
+      Room room() {
+        return new Room("B12", 2, null);
+      }
+
+      @ToolMethod("Gives a room, if there is one.")
+      Optional<Room> maybe() {
+        return Optional.of(room());
+      }
+
+      @ToolMethod("Gives rooms.")
+      List<Room> rooms() {
+        return List.of(room());
+      }
+
+      @ToolMethod("Gives names.")
+      List<String> words() {
+        return List.of("B12");
+      }
+
+      @ToolMethod("Gives a number.")
+      int number() {
+        return 2;
+      }
+    }
+
+    static class Shapeless {
+
+      @ToolMethod("Gives nothing.")
+      void nothing() {
+        // There is nothing to give.
+      }
+
+      @ToolMethod("Gives text.")
+      String text() {
+        return "text";
+      }
+
+      @ToolMethod("Gives text, if there is any.")
+      Optional<String> maybeText() {
+        return Optional.of("text");
+      }
+
+      @ToolMethod("Gives text of some kind.")
+      StringBuilder builder() {
+        return new StringBuilder("text");
+      }
+
+      @ToolMethod("Gives a result.")
+      ToolResult result(ToolCall call) {
+        return ToolResult.of(call, "text");
+      }
+
+      @ToolMethod("Gives a picture.")
+      Media picture() {
+        return new Media("image/png", "AAEC", Optional.empty());
+      }
+
+      @ToolMethod("Gives pictures.")
+      List<Media> pictures() {
+        return List.of(picture());
+      }
+
+      @ToolMethod("Gives content.")
+      List<ToolResultContent> content() {
+        return List.of(picture());
+      }
+
+      @ToolMethod("Gives who knows what, several times.")
+      List<?> several() {
+        return List.of(picture());
+      }
+
+      @ToolMethod("Gives who knows what.")
+      Object anything() {
+        return "text";
+      }
+
+      @ToolMethod("Gives something that text is too.")
+      Serializable serializable() {
+        return "text";
+      }
+
+      @ToolMethod("Gives any JSON.")
+      JsonNode json() {
+        return MAPPER.createObjectNode();
+      }
+    }
+
+    private static Tool tool(Object target, String name) {
+      return AnnotatedTools.of(target).tools().stream()
+          .filter(it -> it.descriptor().name().equals(name))
+          .findFirst()
+          .orElseThrow();
+    }
+
+    private static JsonNode output(String name) {
+      return MAPPER.readTree(tool(new Shaped(), name).descriptor().output().orElseThrow().json());
+    }
+
+    private static final String ROOM =
+        """
+        {"type":"object","properties":{"beds":{"type":"integer"},"name":{"type":"string"},\
+        "view":{"type":["string","null"]}}}\
+        """;
+
+    @ParameterizedTest
+    @ValueSource(strings = {"room", "maybe"})
+    void is_told_for_an_object(String name) {
+      assertThat(output(name)).isEqualTo(MAPPER.readTree(ROOM));
+    }
+
+    @Test
+    void is_told_for_what_else_goes_back_as_json() {
+      assertThat(output("rooms"))
+          .isEqualTo(MAPPER.readTree("{\"type\":\"array\",\"items\":" + ROOM + "}"));
+      assertThat(output("words"))
+          .isEqualTo(MAPPER.readTree("{\"type\":\"array\",\"items\":{\"type\":\"string\"}}"));
+      assertThat(output("number")).isEqualTo(MAPPER.readTree("{\"type\":\"integer\"}"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(
+        strings = {
+          "nothing",
+          "text",
+          "maybeText",
+          "builder",
+          "result",
+          "picture",
+          "pictures",
+          "content",
+          "several",
+          "anything",
+          "serializable",
+          "json"
+        })
+    void is_not_told_if_it_may_be_something_else(String name) {
+      assertThat(tool(new Shapeless(), name).descriptor().output()).isEmpty();
     }
   }
 

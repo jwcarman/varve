@@ -31,7 +31,12 @@ record McpTool(McpSyncClient client, ToolDescriptor descriptor) implements Tool 
   static McpTool of(McpSyncClient client, McpSchema.Tool tool) {
     return new McpTool(
         client,
-        McpCalls.descriptor(tool.name(), tool.description(), tool.title(), tool.inputSchema()));
+        McpCalls.descriptor(
+            tool.name(),
+            tool.description(),
+            tool.title(),
+            tool.inputSchema(),
+            tool.outputSchema()));
   }
 
   @Override
