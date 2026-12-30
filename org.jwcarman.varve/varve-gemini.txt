@@ -27,7 +27,7 @@ classPath:
 - {name: org.jwcarman.varve.Schema, hash: 3196473737, hierarchicalHash: be865189}
 - {name: org.jwcarman.varve.Section, hash: 3709886658, hierarchicalHash: dd2060c2}
 - {name: org.jwcarman.varve.ToolChoice, hash: 354544280, hierarchicalHash: 1521ea98}
-- {name: org.jwcarman.varve.ToolDescriptor, hash: 1051386170, hierarchicalHash: 3eaae13a}
+- {name: org.jwcarman.varve.ToolDescriptor, hash: 353620593, hierarchicalHash: 1513d271}
 - {name: org.jwcarman.varve.ToolResult, hash: 4229178883, hierarchicalHash: fc142603}
 - {name: org.jwcarman.varve.Turn, hash: 374639311, hierarchicalHash: 16548acf}
 - {name: org.jwcarman.varve.Turn$Result, hash: 1128885912, hierarchicalHash: 599df967}

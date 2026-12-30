@@ -27,7 +27,7 @@ classPath:
 - {name: org.jwcarman.varve.Schema, hash: 3196473737, hierarchicalHash: be865189}
 - {name: org.jwcarman.varve.Section, hash: 3709886658, hierarchicalHash: dd2060c2}
 - {name: org.jwcarman.varve.ToolChoice, hash: 354544280, hierarchicalHash: 1521ea98}
-- {name: org.jwcarman.varve.ToolDescriptor, hash: 1051386170, hierarchicalHash: 3eaae13a}
+- {name: org.jwcarman.varve.ToolDescriptor, hash: 353620593, hierarchicalHash: 1513d271}
 - {name: org.jwcarman.varve.ToolResult, hash: 4229178883, hierarchicalHash: fc142603}
 - {name: org.jwcarman.varve.Turn, hash: 374639311, hierarchicalHash: 16548acf}
 - {name: org.jwcarman.varve.Turn$Result, hash: 1128885912, hierarchicalHash: 599df967}
@@ -44,34 +44,34 @@ classPath:
 - {name: org.jwcarman.varve.tool.mcp.InMemoryMcpTransport, hash: 2752648499, hierarchicalHash: a4121533}
 - {name: org.jwcarman.varve.tool.mcp.InMemoryMcpTransport$Pair, hash: 686688214, hierarchicalHash: cd001d09}
 - {name: org.jwcarman.varve.tool.mcp.Json, hash: 2438581156, hierarchicalHash: 9159cba4}
-- {name: org.jwcarman.varve.tool.mcp.McpCalls, hash: 1738664533, hierarchicalHash: 67a1ea55}
-- {name: org.jwcarman.varve.tool.mcp.McpCalls$1, hash: 1830850856, hierarchicalHash: df108b49}
+- {name: org.jwcarman.varve.tool.mcp.McpCalls, hash: 300172733, hierarchicalHash: 11e445bd}
+- {name: org.jwcarman.varve.tool.mcp.McpCalls$1, hash: 1830850856, hierarchicalHash: 8952e6b1}
 - {name: org.jwcarman.varve.tool.mcp.McpResults, hash: 1591376120, hierarchicalHash: 5eda78f8}
 - {name: org.jwcarman.varve.tool.mcp.McpResultsTest, hash: 3257795776, hierarchicalHash: c22e04c0}
 - {name: org.jwcarman.varve.tool.mcp.McpResultsTest$1, hash: 2746953890, hierarchicalHash: '165e93562'}
-- {name: org.jwcarman.varve.tool.mcp.McpTool, hash: 3815804418, hierarchicalHash: e3708e02}
+- {name: org.jwcarman.varve.tool.mcp.McpTool, hash: 2959122068, hierarchicalHash: b0609e94}
 - {name: org.jwcarman.varve.tool.mcp.McpToolSource, hash: 2947145555, hierarchicalHash: afa9df53}
-- {name: org.jwcarman.varve.tool.mcp.McpToolSourceTest, hash: 1089791648, hierarchicalHash: 40f4e6a0}
+- {name: org.jwcarman.varve.tool.mcp.McpToolSourceTest, hash: 4199948758, hierarchicalHash: fa5621d6}
 - {name: org.jwcarman.varve.tool.mcp.ModernMcpFixture, hash: 67610476, hierarchicalHash: 407a76c}
 - {name: org.jwcarman.varve.tool.mcp.ModernMcpFixture$Action, hash: 311023159, hierarchicalHash: 16917da3}
 - {name: org.jwcarman.varve.tool.mcp.ModernMcpResults, hash: 3610037347, hierarchicalHash: d72ccc63}
 - {name: org.jwcarman.varve.tool.mcp.ModernMcpResultsTest, hash: 3943680673, hierarchicalHash: eb0fcaa1}
 - {name: org.jwcarman.varve.tool.mcp.ModernMcpResultsTest$1, hash: 1155739531, hierarchicalHash: 12ff2fa2c}
 - {name: org.jwcarman.varve.tool.mcp.ModernMcpResultsTest$2, hash: 3467526430, hierarchicalHash: 1b9be0bbf}
-- {name: org.jwcarman.varve.tool.mcp.ModernMcpTool, hash: 4043009826, hierarchicalHash: f0fb6f22}
+- {name: org.jwcarman.varve.tool.mcp.ModernMcpTool, hash: 583237687, hierarchicalHash: 22c38037}
 - {name: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest, hash: 1549888838, hierarchicalHash: 5c616d46}
-- {name: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest$Calling, hash: 1215845797,
-  hierarchicalHash: a4d9c2eb}
-- {name: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest$Insistent, hash: 1321969466,
-  hierarchicalHash: ab2d1480}
-- {name: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest$Listing, hash: 4253387962,
-  hierarchicalHash: 159e6fa00}
+- {name: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest$Calling, hash: 2468566608,
+  hierarchicalHash: ef84c396}
+- {name: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest$Insistent, hash: 2348853167,
+  hierarchicalHash: e86214f5}
+- {name: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest$Listing, hash: 1693546268,
+  hierarchicalHash: c152e462}
 - {name: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest$When_a_tool_asks_the_user_something,
-  hash: 3798428086, hierarchicalHash: 13ec8d6fc}
+  hash: 2837408470, hierarchicalHash: 10580d81c}
 - {name: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest$When_nobody_knows_what_was_done,
-  hash: 3435145277, hierarchicalHash: '129219583'}
+  hash: 497165401, hierarchicalHash: 7a03919f}
 - {name: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest$When_the_server_turns_a_call_down,
-  hash: 2232957601, hierarchicalHash: e179a7e7}
+  hash: 1085094687, hierarchicalHash: 9d0ea865}
 - {name: org.jwcarman.varve.tool.mcp.PipedClientTransport, hash: 2842209584, hierarchicalHash: a968ad30}
 files:
 - name: Json.java
@@ -92,7 +92,7 @@ files:
   classes:
   - name: org.jwcarman.varve.tool.mcp.McpCalls
     mutants:
-    - line: 52
+    - line: 56
       method: lambda$descriptor$0
       methodDesc: (Ljava/lang/String;)Ljava/util/stream/Stream;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -101,7 +101,7 @@ files:
       killingTest: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]/[nested-class:Listing]/[method:offers_what_the_server_offers()]
       killingTestClass: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest
       coveringTestClasses: [org.jwcarman.varve.tool.mcp.McpToolSourceTest, org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]
-    - line: 53
+    - line: 57
       method: lambda$descriptor$1
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -110,7 +110,7 @@ files:
       killingTest: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]/[nested-class:Listing]/[method:offers_what_the_server_offers()]
       killingTestClass: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest
       coveringTestClasses: [org.jwcarman.varve.tool.mcp.McpToolSourceTest, org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]
-    - line: 53
+    - line: 57
       method: lambda$descriptor$1
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -119,16 +119,16 @@ files:
       killingTest: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]/[nested-class:Listing]/[method:offers_what_the_server_offers()]
       killingTestClass: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest
       coveringTestClasses: [org.jwcarman.varve.tool.mcp.McpToolSourceTest, org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]
-    - line: 56
+    - line: 60
       method: descriptor
-      methodDesc: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)Lorg/jwcarman/varve/ToolDescriptor;
+      methodDesc: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;)Lorg/jwcarman/varve/ToolDescriptor;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [45]
+      indexes: [57]
       status: KILLED
-      killingTest: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]/[nested-class:Calling]/[test-template:does_not_bother_the_server_with_arguments_that_are_no_object(java.lang.String)]/[test-template-invocation:#3]
+      killingTest: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]/[nested-class:Listing]/[method:passes_on_the_shape_of_a_result_if_the_server_tells_it()]
       killingTestClass: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest
       coveringTestClasses: [org.jwcarman.varve.tool.mcp.McpToolSourceTest, org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]
-    - line: 61
+    - line: 69
       method: call
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;Ljava/util/function/Function;)Lorg/jwcarman/varve/ToolResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -137,7 +137,7 @@ files:
       killingTest: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]/[nested-class:Calling]/[test-template:does_not_bother_the_server_with_arguments_that_are_no_object(java.lang.String)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest
       coveringTestClasses: [org.jwcarman.varve.tool.mcp.McpToolSourceTest, org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]
-    - line: 63
+    - line: 71
       method: lambda$call$0
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;)Lorg/jwcarman/varve/ToolResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -146,7 +146,7 @@ files:
       killingTest: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]/[nested-class:Calling]/[test-template:does_not_bother_the_server_with_arguments_that_are_no_object(java.lang.String)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest
       coveringTestClasses: [org.jwcarman.varve.tool.mcp.McpToolSourceTest, org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]
-    - line: 67
+    - line: 75
       method: turnedDown
       methodDesc: (I)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -155,7 +155,7 @@ files:
       killingTest: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]/[nested-class:When_the_server_turns_a_call_down]/[test-template:the_model_is_told(int)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest
       coveringTestClasses: [org.jwcarman.varve.tool.mcp.McpToolSourceTest, org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]
-    - line: 67
+    - line: 75
       method: turnedDown
       methodDesc: (I)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -164,7 +164,7 @@ files:
       killingTest: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]/[nested-class:When_nobody_knows_what_was_done]/[method:does_not_hide_that_something_broke_on_the_server()]
       killingTestClass: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest
       coveringTestClasses: [org.jwcarman.varve.tool.mcp.McpToolSourceTest, org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]
-    - line: 71
+    - line: 79
       method: turnedDown
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;Ljava/lang/String;)Lorg/jwcarman/varve/ToolResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -173,7 +173,7 @@ files:
       killingTest: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]/[nested-class:When_the_server_turns_a_call_down]/[test-template:the_model_is_told(int)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest
       coveringTestClasses: [org.jwcarman.varve.tool.mcp.McpToolSourceTest, org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]
-    - line: 76
+    - line: 84
       method: arguments
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -523,12 +523,12 @@ files:
       method: of
       methodDesc: (Lio/modelcontextprotocol/client/McpSyncClient;Lio/modelcontextprotocol/spec/McpSchema$Tool;)Lorg/jwcarman/varve/tool/mcp/McpTool;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [20]
+      indexes: [32]
       status: KILLED
-      killingTest: org.jwcarman.varve.tool.mcp.McpToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.mcp.McpToolSourceTest]/[test-template:does_not_bother_the_server_with_arguments_that_are_no_object(java.lang.String)]/[test-template-invocation:#4]
+      killingTest: org.jwcarman.varve.tool.mcp.McpToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.mcp.McpToolSourceTest]/[method:says_nothing_of_the_shape_of_a_result_if_the_server_does_not()]
       killingTestClass: org.jwcarman.varve.tool.mcp.McpToolSourceTest
       coveringTestClasses: [org.jwcarman.varve.tool.mcp.McpToolSourceTest]
-    - line: 39
+    - line: 44
       method: call
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;)Lorg/jwcarman/varve/ToolResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -537,7 +537,7 @@ files:
       killingTest: org.jwcarman.varve.tool.mcp.McpToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.mcp.McpToolSourceTest]/[test-template:does_not_bother_the_server_with_arguments_that_are_no_object(java.lang.String)]/[test-template-invocation:#4]
       killingTestClass: org.jwcarman.varve.tool.mcp.McpToolSourceTest
       coveringTestClasses: [org.jwcarman.varve.tool.mcp.McpToolSourceTest]
-    - line: 45
+    - line: 50
       method: call
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;Ljava/util/Map;)Lorg/jwcarman/varve/ToolResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -546,7 +546,7 @@ files:
       killingTest: org.jwcarman.varve.tool.mcp.McpToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.mcp.McpToolSourceTest]/[method:has_the_server_answer_a_call()]
       killingTestClass: org.jwcarman.varve.tool.mcp.McpToolSourceTest
       coveringTestClasses: [org.jwcarman.varve.tool.mcp.McpToolSourceTest]
-    - line: 47
+    - line: 52
       method: call
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;Ljava/util/Map;)Lorg/jwcarman/varve/ToolResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -555,7 +555,7 @@ files:
       killingTest: org.jwcarman.varve.tool.mcp.McpToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.mcp.McpToolSourceTest]/[method:tells_the_model_when_the_server_turns_a_call_down()]
       killingTestClass: org.jwcarman.varve.tool.mcp.McpToolSourceTest
       coveringTestClasses: [org.jwcarman.varve.tool.mcp.McpToolSourceTest]
-    - line: 47
+    - line: 52
       method: call
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;Ljava/util/Map;)Lorg/jwcarman/varve/ToolResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -564,7 +564,7 @@ files:
       killingTest: org.jwcarman.varve.tool.mcp.McpToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.mcp.McpToolSourceTest]/[method:does_not_hide_that_something_broke_on_the_server()]
       killingTestClass: org.jwcarman.varve.tool.mcp.McpToolSourceTest
       coveringTestClasses: [org.jwcarman.varve.tool.mcp.McpToolSourceTest]
-    - line: 48
+    - line: 53
       method: call
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;Ljava/util/Map;)Lorg/jwcarman/varve/ToolResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -706,12 +706,12 @@ files:
       method: of
       methodDesc: (Lio/modelcontextprotocol/modern/client/McpSyncClient;Lio/modelcontextprotocol/modern/McpSchema$Tool;)Lorg/jwcarman/varve/tool/mcp/ModernMcpTool;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [21]
+      indexes: [33]
       status: KILLED
-      killingTest: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]/[nested-class:Calling]/[test-template:does_not_bother_the_server_with_arguments_that_are_no_object(java.lang.String)]/[test-template-invocation:#3]
+      killingTest: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]/[nested-class:Listing]/[method:passes_on_the_shape_of_a_result_if_the_server_tells_it()]
       killingTestClass: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest
       coveringTestClasses: [org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]
-    - line: 47
+    - line: 52
       method: call
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;)Lorg/jwcarman/varve/ToolResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -720,7 +720,7 @@ files:
       killingTest: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]/[nested-class:Calling]/[test-template:does_not_bother_the_server_with_arguments_that_are_no_object(java.lang.String)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest
       coveringTestClasses: [org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]
-    - line: 52
+    - line: 57
       method: call
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;Ljava/util/Map;)Lorg/jwcarman/varve/ToolResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -729,7 +729,7 @@ files:
       killingTest: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]/[nested-class:Calling]/[method:has_the_server_answer_a_call()]
       killingTestClass: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest
       coveringTestClasses: [org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]
-    - line: 55
+    - line: 60
       method: call
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;Ljava/util/Map;)Lorg/jwcarman/varve/ToolResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -738,7 +738,7 @@ files:
       killingTest: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]/[nested-class:When_a_tool_asks_the_user_something]/[method:the_call_fails_when_the_server_asks_all_the_same()]
       killingTestClass: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest
       coveringTestClasses: [org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]
-    - line: 60
+    - line: 65
       method: call
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;Ljava/util/Map;)Lorg/jwcarman/varve/ToolResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -747,7 +747,7 @@ files:
       killingTest: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]/[nested-class:When_the_server_turns_a_call_down]/[test-template:the_model_is_told(int)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest
       coveringTestClasses: [org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]
-    - line: 60
+    - line: 65
       method: call
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;Ljava/util/Map;)Lorg/jwcarman/varve/ToolResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -756,7 +756,7 @@ files:
       killingTest: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]/[nested-class:When_nobody_knows_what_was_done]/[method:does_not_hide_that_something_broke_on_the_server()]
       killingTestClass: org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest
       coveringTestClasses: [org.jwcarman.varve.tool.mcp.ModernMcpToolSourceTest]
-    - line: 61
+    - line: 66
       method: call
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;Ljava/util/Map;)Lorg/jwcarman/varve/ToolResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
