@@ -29,7 +29,7 @@ A preset needs no more than its key, or to be turned on:
 
 | Id | Turned on by |
 |---|---|
-| `openai`, `anthropic`, `gemini`, `xai`, `openrouter`, `nvidia`, `groq`, `mistral`, `cerebras` | `<id>.api-key` |
+| `openai`, `anthropic`, `xai`, `openrouter`, `nvidia`, `groq`, `mistral`, `cerebras` | `<id>.api-key` |
 | `bedrock`, `lmstudio`, `ollama` | `varve.providers.<id>.enabled=true` |
 
 ```yaml
@@ -67,7 +67,7 @@ varve:
 
 | Setting | What it is |
 |---|---|
-| `wire` | `openai-chat`, `openai-responses`, `anthropic`, `gemini` or `bedrock` |
+| `wire` | `openai-chat`, `openai-responses`, `anthropic` or `bedrock` |
 | `base-url` | where it is. Needed for your own, except with `bedrock`. |
 | `api-key` | its key. Needed for your own, except with `bedrock`. If it asks for none, any word will do. |
 | `region` | only for `bedrock`, which needs it if it is your own |

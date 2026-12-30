@@ -39,7 +39,6 @@ import org.jwcarman.varve.InferenceResult;
 import org.jwcarman.varve.Schema;
 import org.jwcarman.varve.anthropic.AnthropicProvider;
 import org.jwcarman.varve.bedrock.BedrockProvider;
-import org.jwcarman.varve.gemini.GeminiProvider;
 import org.jwcarman.varve.openai.OpenAiChatProvider;
 import org.jwcarman.varve.openai.OpenAiResponsesProvider;
 import org.springframework.boot.autoconfigure.AutoConfigurations;
@@ -116,15 +115,6 @@ class VarveAutoConfigurationTest {
   }
 
   @Test
-  void gemini_needs_only_a_key() {
-    app.withPropertyValues("gemini.api-key=k")
-        .run(it -> {
-          assertThat(providers(it)).containsOnlyKeys("gemini");
-          assertThat(it.getBean("gemini")).isInstanceOf(GeminiProvider.class);
-        });
-  }
-
-  @Test
   void bedrock_must_be_turned_on_and_may_be_there_once_for_each_region() {
     app.withPropertyValues("varve.providers.bedrock.region=us-east-1")
         .run(it -> assertThat(providers(it)).isEmpty());
@@ -181,7 +171,7 @@ class VarveAutoConfigurationTest {
   }
 
   @Test
-  void what_was_said_of_gemini_and_bedrock_is_what_is_sent() throws Exception {
+  void what_was_said_of_bedrock_is_what_is_sent() throws Exception {
     List<String> received = new CopyOnWriteArrayList<>();
     var server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
     server.createContext(
@@ -192,8 +182,6 @@ class VarveAutoConfigurationTest {
             received.add(
                 headers.getFirst("Authorization")
                     + " "
-                    + headers.getFirst("x-goog-api-key")
-                    + " "
                     + exchange.getRequestURI()
                     + new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
             exchange.sendResponseHeaders(400, -1);
@@ -203,24 +191,18 @@ class VarveAutoConfigurationTest {
     String url = "http://127.0.0.1:" + server.getAddress().getPort();
     try {
       app.withPropertyValues(
-              "gemini.api-key=k1",
-              "varve.providers.gemini.base-url=" + url,
-              "varve.providers.gemini.properties.gemini.service_tier=flex",
               "varve.providers.bedrock.enabled=true",
               "varve.providers.bedrock.region=us-east-1",
-              "varve.providers.bedrock.api-key=k2",
+              "varve.providers.bedrock.api-key=k",
               "varve.providers.bedrock.base-url=" + url,
               "varve.providers.bedrock.properties.bedrock.serviceTier=flex")
-          .run(it -> {
-            for (String id : List.of("gemini", "bedrock")) {
-              it.getBean(id, InferenceProvider.class)
-                  .infer(InferenceContext.of("Be brief.", "hi"), InferenceOptions.of("m"));
-            }
-          });
-      assertThat(received).hasSize(2);
-      assertThat(received.getFirst()).contains(" k1 ", "interactions", "flex");
-      assertThat(received.getLast())
-          .startsWith("Bearer k2")
+          .run(it ->
+              it.getBean("bedrock", InferenceProvider.class)
+                  .infer(InferenceContext.of("Be brief.", "hi"), InferenceOptions.of("m")));
+      assertThat(received)
+          .singleElement()
+          .asString()
+          .startsWith("Bearer k ")
           .contains("/model/m/converse", "\"serviceTier\":{\"type\":\"flex\"}");
     } finally {
       server.stop(0);

@@ -35,7 +35,7 @@ var result =
 
 ## What you get
 
-- **One API for OpenAI, Anthropic, Gemini and Bedrock**, and for the many servers that speak OpenAI's
+- **One API for OpenAI, Anthropic and Bedrock**, and for the many servers that speak OpenAI's
   Chat Completions, such as LM Studio and Ollama.
 - **A context with a place for everything**: instructions, tools, summaries, history, state, memory
   and the turn that is under way.
@@ -60,7 +60,6 @@ conversation or trace calls.
 | `varve-tool-mcp` | [the tools of an MCP server](guides/getting-started.md#tools-of-an-mcp-server), up to 2025-11-25 or 2026-07-28 |
 | `varve-openai` | OpenAI's Chat Completions and Responses APIs |
 | `varve-anthropic` | Anthropic's Messages API |
-| `varve-gemini` | Google's Interactions API |
 | `varve-bedrock` | Amazon Bedrock's Converse API |
 | `varve-spring-boot-starter` | what a Spring Boot application adds; it has no code of its own |
 | `varve-autoconfigure` | providers by name, from an application's configuration; the starter brings it |

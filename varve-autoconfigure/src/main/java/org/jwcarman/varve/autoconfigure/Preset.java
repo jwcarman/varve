@@ -57,14 +57,6 @@ record Preset(
               Optional.of("anthropic.api-key"),
               false,
               Map.of()),
-          new Preset(
-              "gemini",
-              Wire.GEMINI,
-              Optional.empty(),
-              "gcp.gemini",
-              Optional.of("gemini.api-key"),
-              false,
-              Map.of()),
           // Has to be turned on, as credentials for something else may be lying around.
           new Preset(
               "bedrock",

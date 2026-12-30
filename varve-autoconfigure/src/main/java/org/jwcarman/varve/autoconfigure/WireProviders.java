@@ -18,7 +18,6 @@ package org.jwcarman.varve.autoconfigure;
 import org.jwcarman.varve.InferenceProvider;
 import org.jwcarman.varve.anthropic.AnthropicProvider;
 import org.jwcarman.varve.bedrock.BedrockProvider;
-import org.jwcarman.varve.gemini.GeminiProvider;
 import org.jwcarman.varve.openai.OpenAiChatProvider;
 import org.jwcarman.varve.openai.OpenAiProviderConfig;
 import org.jwcarman.varve.openai.OpenAiResponsesProvider;
@@ -50,7 +49,6 @@ final class WireProviders {
       case OPENAI_CHAT -> OpenAi.chat(provider);
       case OPENAI_RESPONSES -> OpenAi.responses(provider);
       case ANTHROPIC -> Anthropic.messages(provider);
-      case GEMINI -> Gemini.interactions(provider);
       case BEDROCK -> Bedrock.converse(provider);
     };
   }
@@ -82,18 +80,6 @@ final class WireProviders {
 
     static InferenceProvider messages(ResolvedProvider provider) {
       return AnthropicProvider.of(it -> {
-        it.apiKey(provider.apiKey().orElse(NO_KEY));
-        provider.baseUrl().ifPresent(it::baseUrl);
-        provider.timeout().ifPresent(it::timeout);
-        provider.properties().forEach(it::property);
-      });
-    }
-  }
-
-  private static final class Gemini {
-
-    static InferenceProvider interactions(ResolvedProvider provider) {
-      return GeminiProvider.of(it -> {
         it.apiKey(provider.apiKey().orElse(NO_KEY));
         provider.baseUrl().ifPresent(it::baseUrl);
         provider.timeout().ifPresent(it::timeout);
