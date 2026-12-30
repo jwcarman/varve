@@ -16,12 +16,15 @@
 package org.jwcarman.varve.live;
 
 import java.time.Duration;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIf;
 import org.jwcarman.varve.InferenceOptions;
 import org.jwcarman.varve.openai.OpenAiChatProvider;
 import org.jwcarman.varve.openai.OpenAiProperties;
 import org.jwcarman.varve.openai.OpenAiReasoningEffort;
 
+/** OpenAI only lets a model call tools this way if it does not reason, which not all can stop. */
 @EnabledIf("asked")
 class OpenAiChatLiveTest extends LiveChecks {
 
@@ -31,22 +34,27 @@ class OpenAiChatLiveTest extends LiveChecks {
 
   @Override
   OpenAiChatProvider connect() {
-    return OpenAiChatProvider.of(config -> config.fromEnv().timeout(Duration.ofMinutes(5)));
+    return OpenAiChatProvider.of(config ->
+        config
+            .fromEnv()
+            .property(OpenAiProperties.REASONING_EFFORT, OpenAiReasoningEffort.NONE)
+            .timeout(Duration.ofMinutes(5)));
   }
 
   @Override
   String model() {
-    return model("openai", "gpt-6.2-sol");
+    return model("openai-chat", "gpt-6.1-terra");
   }
 
   @Override
   InferenceOptions thinking(InferenceOptions options) {
-    return options.withProperty(OpenAiProperties.REASONING_EFFORT, OpenAiReasoningEffort.HIGH);
+    return options;
   }
 
-  /** Chat completions never say what the model thought. */
   @Override
-  boolean givesThoughtsBack() {
-    return false;
+  @Test
+  @Disabled("it may not reason and call tools")
+  void goes_on_thinking_after_a_tool() {
+    super.goes_on_thinking_after_a_tool();
   }
 }

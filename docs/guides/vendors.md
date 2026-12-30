@@ -29,6 +29,10 @@ sent. A call's options may hold the properties of several vendors, since each re
 
 `OpenAiChatProvider` speaks Chat Completions, and `OpenAiResponsesProvider` speaks Responses.
 
+For OpenAI's own models, use Responses. Since GPT-5.4, Chat Completions refuses tools unless
+`openai.reasoning.effort` is `NONE`, and some models, such as `gpt-6.2-sol`, do not allow `NONE`. Such a
+refusal is a permanent failure.
+
 Many servers speak Chat Completions. Say where one is, and who is really behind it:
 
 ```java

@@ -252,6 +252,7 @@ class OpenAiResponsesProviderTest {
     var after = items(sent(context.with(one).with(two).withAmbient(later), OPTIONS));
     assertThat(after)
         .containsExactly(
+            "developer: Count things.",
             "user: Before?",
             "call: c1",
             "result: 10",
@@ -282,7 +283,7 @@ class OpenAiResponsesProviderTest {
   void the_whole_reasoning_goes_back_as_it_was() throws Exception {
     var call = new ToolCall("c1", "read", "{}");
     var exchange = new ToolCalls(List.of(KEPT, call), USAGE).with(List.of(ToolResult.of(call, "")));
-    assertThat(sent(HOW_MANY.with(exchange), OPTIONS).get("input").get(1))
+    assertThat(sent(HOW_MANY.with(exchange), OPTIONS).get("input").get(2))
         .hasToString(
             "{\"id\":\"r1\",\"summary\":[{\"text\":\"It counted.\",\"type\":\"summary_text\"}],"
                 + "\"type\":\"reasoning\",\"encrypted_content\":\"secret\"}");
@@ -296,7 +297,7 @@ class OpenAiResponsesProviderTest {
     var exchange =
         new ToolCalls(List.of(strange, call), USAGE).with(List.of(ToolResult.of(call, "10")));
     assertThat(items(sent(HOW_MANY.with(exchange), OPTIONS)))
-        .containsExactly("user: How many?", "call: c1", "result: 10");
+        .containsExactly("developer: Count things.", "user: How many?", "call: c1", "result: 10");
   }
 
   @Test
@@ -312,10 +313,25 @@ class OpenAiResponsesProviderTest {
                                 Turn.of("Still there?").ended(new Result.Failed()))),
                     OPTIONS)))
         .containsExactly(
+            "developer: Count things.",
             "user: <summary kind=\"spring\">\nThey sell chairs.\n</summary>",
             "user: Still there?",
             "system: The previous attempt to answer did not complete.",
             "user: How many?");
+  }
+
+  /** OpenAI's newer models put their own field for it last, where it is never remembered. */
+  @Test
+  void the_instructions_come_first() throws Exception {
+    var earlier = Turn.of("Hello").ended(new Result.Failed());
+    var body =
+        sent(
+            HOW_MANY
+                .withSummaries(List.of(new Section("spring", "They sell chairs.")))
+                .withHistory(List.of(earlier)),
+            OPTIONS);
+    assertThat(items(body)).startsWith("developer: Count things.");
+    assertThat(body.has("instructions")).isFalse();
   }
 
   @Test
@@ -323,9 +339,8 @@ class OpenAiResponsesProviderTest {
     var body = sent(HOW_MANY, OPTIONS);
     assertThat(body.properties())
         .extracting(Map.Entry::getKey)
-        .containsExactlyInAnyOrder("model", "instructions", "input", "store", "include");
+        .containsExactlyInAnyOrder("model", "input", "store", "include");
     assertThat(body.get("store").asBoolean()).isFalse();
-    assertThat(body.get("instructions").asText()).isEqualTo("Count things.");
     assertThat(body.get("include").toString()).isEqualTo("[\"reasoning.encrypted_content\"]");
   }
 
@@ -400,16 +415,16 @@ class OpenAiResponsesProviderTest {
                                     new ToolResult(
                                         "c1", List.of(new Text("See:"), picture), true)))));
     var input = sent(context, OPTIONS).get("input");
-    var question = input.get(0).get("content");
+    var question = input.get(1).get("content");
     assertThat(question.findValuesAsText("type"))
         .containsExactly("input_text", "input_image", "input_file", "input_text");
     assertThat(question.get(1).get("image_url").asText()).isEqualTo("data:image/png;base64,AQ==");
     assertThat(question.get(2).get("filename").asText()).isEqualTo("order.pdf");
     assertThat(question.get(3).get("text").asText())
         .isEqualTo("[call.wav (audio/wav) cannot be shown to you]");
-    assertThat(input.get(2).get("output").findValuesAsText("type"))
+    assertThat(input.get(3).get("output").findValuesAsText("type"))
         .containsExactly("input_text", "input_text", "input_image");
-    assertThat(input.get(2).get("output").get(0).get("text").asText()).isEqualTo("Error:");
+    assertThat(input.get(3).get("output").get(0).get("text").asText()).isEqualTo("Error:");
   }
 
   @ParameterizedTest
