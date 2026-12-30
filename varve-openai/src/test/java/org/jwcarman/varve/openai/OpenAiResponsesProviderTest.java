@@ -365,6 +365,17 @@ class OpenAiResponsesProviderTest {
   }
 
   @Test
+  void says_what_a_tool_gives_back_if_that_is_known() throws Exception {
+    String shape = "{\"type\":\"array\",\"items\":{\"type\":\"string\",\"minLength\":1}}";
+    var count = new ToolDescriptor("count", "Counts.", new Schema("{\"type\":\"object\"}"));
+    var body =
+        sent(HOW_MANY.withTools(List.of(READ.withOutput(new Schema(shape)), count)), OPTIONS);
+    assertThat(body.at("/tools/0/output_schema")).hasToString(shape);
+    assertThat(body.at("/tools/0/strict").asBoolean()).isTrue();
+    assertThat(body.at("/tools/1").has("output_schema")).isFalse();
+  }
+
+  @Test
   void a_shape_that_cannot_be_enforced_goes_as_it_is() throws Exception {
     String list = "{\"type\":\"array\",\"items\":{\"type\":\"string\"}}";
     var body = sent(HOW_MANY, OPTIONS.withAnswer(new Schema(list)));

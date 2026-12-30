@@ -103,13 +103,20 @@ record ResponsesRequests(String vendor, OpenAiSettings settings) {
 
   private static FunctionTool offered(ToolDescriptor tool) {
     var projected = OpenAiSchemas.strict(tool.arguments());
-    return FunctionTool.builder()
-        .name(tool.name())
-        .description(tool.description())
-        .parameters(
-            FunctionTool.Parameters.builder().additionalProperties(projected.schema()).build())
-        .strict(projected.strict())
-        .build();
+    var function =
+        FunctionTool.builder()
+            .name(tool.name())
+            .description(tool.description())
+            .parameters(
+                FunctionTool.Parameters.builder().additionalProperties(projected.schema()).build())
+            .strict(projected.strict());
+    // Strict mode is about what the model writes, and it does not write this.
+    tool.output()
+        .map(OpenAiSchemas::values)
+        .ifPresent(shape ->
+            function.outputSchema(
+                FunctionTool.OutputSchema.builder().additionalProperties(shape).build()));
+    return function.build();
   }
 
   private static ResponseTextConfig enforced(Schema shape) {

@@ -16,12 +16,28 @@
 package org.jwcarman.varve;
 
 import java.util.Objects;
+import java.util.Optional;
 
-/** Something the model may ask for. Varve only passes the wish on, and never does it. */
-public record ToolDescriptor(String name, String description, Schema arguments) {
+/**
+ * Something the model may ask for. Varve only passes the wish on, and never does it.
+ *
+ * @param output the shape of its result, if that is always JSON as one piece of text when it does
+ *     not fail. Only a vendor that has a place for it is told.
+ */
+public record ToolDescriptor(
+    String name, String description, Schema arguments, Optional<Schema> output) {
   public ToolDescriptor {
     Check.required(name, "a tool's name");
     Check.required(description, "a tool's description");
     Objects.requireNonNull(arguments, "arguments");
+    Objects.requireNonNull(output, "output");
+  }
+
+  public ToolDescriptor(String name, String description, Schema arguments) {
+    this(name, description, arguments, Optional.empty());
+  }
+
+  public ToolDescriptor withOutput(Schema shape) {
+    return new ToolDescriptor(name, description, arguments, Optional.of(shape));
   }
 }
