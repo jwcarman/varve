@@ -64,7 +64,7 @@ final class MethodTools {
     this.results =
         MethodSchemas.builder(mapper)
             .annotations(new OpenApiAnnotations())
-            .returnType(MethodTool::written)
+            .returnType(MethodTool.WRITTEN)
             .build();
     this.validation = SchemaValidation.of(schemas, json);
   }

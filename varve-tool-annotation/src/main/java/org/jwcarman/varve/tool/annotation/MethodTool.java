@@ -18,6 +18,7 @@ package org.jwcarman.varve.tool.annotation;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.UnaryOperator;
 import java.util.stream.Collectors;
 import org.jwcarman.methodical.MethodInvoker;
 import org.jwcarman.methodical.ParameterInfo;
@@ -54,6 +55,12 @@ record MethodTool(
 
   private static final TypeRef<?> ANYTHING = TypeRef.of(Object.class);
   private static final TypeRef<?> NOTHING = TypeRef.of(Void.class);
+
+  /**
+   * What {@link #result} always writes as JSON for a method that returns this, or {@code Void} if
+   * it may do something else.
+   */
+  static final UnaryOperator<TypeRef<?>> WRITTEN = MethodTool::written;
 
   @Override
   public ToolResult call(ToolCall call) {
@@ -121,11 +128,7 @@ record MethodTool(
     };
   }
 
-  /**
-   * What {@link #result} always writes as JSON for a method that returns this, or {@code Void} if
-   * it may do something else.
-   */
-  static TypeRef<?> written(TypeRef<?> returned) {
+  private static TypeRef<?> written(TypeRef<?> returned) {
     var type = returned.erasure();
     if (type == Optional.class) {
       return written(returned.typeArgument(Optional.class, 0).orElse(ANYTHING));
