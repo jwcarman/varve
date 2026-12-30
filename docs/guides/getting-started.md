@@ -154,6 +154,11 @@ var tools = Toolbox.of(AnnotatedTools.of(new Office()));
 may be left out by the model only if it is an `Optional` or a `@Nullable`. Compile with `-parameters`, so that
 the parameters keep their names.
 
+The same goes for the fields of an object that the model fills in. In `record Order(int count, String sku,
+Optional<String> note)`, only `note` may be left out. A field that has a value of its own, such as
+`int count = 5` in a class, has to be there as well: make it an `Optional` or a `@Nullable Integer` if the
+model may leave it out.
+
 Text goes back as it is, pictures and documents too, and anything else as JSON. When an argument is missing or
 does not fit the schema, the model is told what is wrong and the method is not called. That goes for the limits
 you set too, such as `@Schema(description = "How many nights.", minimum = "1")`.

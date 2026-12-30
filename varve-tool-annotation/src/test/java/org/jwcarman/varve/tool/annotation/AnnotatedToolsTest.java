@@ -40,6 +40,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
 import java.util.concurrent.Future;
 import java.util.function.Supplier;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
 import org.junit.jupiter.api.Nested;
@@ -651,6 +652,101 @@ class AnnotatedToolsTest {
           .contains(argument)
           .doesNotContain("Source:", "reference chain");
       assertThat(shop.sales).isZero();
+    }
+  }
+
+  @Nested
+  class Fields_of_an_object {
+
+    record Line(
+        String item,
+        int count,
+        Optional<String> note,
+        OptionalInt discount,
+        @Nullable String gift) {}
+
+    static class Parcel {
+
+      public int weight = 5;
+      @Nullable public Integer height;
+    }
+
+    static class Store {
+
+      private int orders;
+
+      @ToolMethod("Orders one thing.")
+      String one(@Schema(description = "What to order.") Line line) {
+        orders++;
+        return line.toString();
+      }
+
+      @ToolMethod("Orders many things.")
+      String many(@Schema(description = "What to order.") List<Line> lines) {
+        orders++;
+        return lines.toString();
+      }
+
+      @ToolMethod("Sends a parcel.")
+      String send(@Schema(description = "What to send.") Parcel parcel) {
+        orders++;
+        return parcel.weight + "|" + parcel.height;
+      }
+    }
+
+    private final Store store = new Store();
+
+    private JsonNode argument(String tool, String name) {
+      return AnnotatedTools.of(store).tools().stream()
+          .filter(it -> it.descriptor().name().equals(tool))
+          .map(AnnotatedToolsTest::schema)
+          .map(it -> it.path("properties").path(name))
+          .findFirst()
+          .orElseThrow();
+    }
+
+    private static List<String> required(JsonNode schema) {
+      return schema.path("required").valueStream().map(JsonNode::asString).toList();
+    }
+
+    @Test
+    void are_required_unless_they_are_optional() {
+      assertThat(required(argument("one", "line"))).containsExactlyInAnyOrder("item", "count");
+      assertThat(required(argument("many", "lines").path("items")))
+          .containsExactlyInAnyOrder("item", "count");
+    }
+
+    @Test
+    void are_required_even_if_they_have_a_value_of_their_own() {
+      assertThat(required(argument("send", "parcel"))).containsExactly("weight");
+      assertThat(reason(result(store, "send", "{\"parcel\":{}}")))
+          .startsWith("The arguments do not fit:\n/parcel/weight: ");
+      assertThat(store.orders).isZero();
+    }
+
+    @Test
+    void may_be_left_out_if_they_are_optional() {
+      assertThat(result(store, "one", "{\"line\":{\"item\":\"hat\",\"count\":2}}"))
+          .isEqualTo(
+              said(
+                  "Line[item=hat, count=2, note=Optional.empty, discount=OptionalInt.empty,"
+                      + " gift=null]"));
+      assertThat(result(store, "send", "{\"parcel\":{\"weight\":7}}")).isEqualTo(said("7|null"));
+    }
+
+    @ParameterizedTest
+    @CsvSource(
+        quoteCharacter = '`',
+        value = {
+          "one, /line/count, `{\"line\":{\"item\":\"hat\"}}`",
+          "one, /line/item, `{\"line\":{\"count\":2}}`",
+          "many, /lines/1/count, `{\"lines\":[{\"item\":\"hat\",\"count\":2},{\"item\":\"cap\"}]}`"
+        })
+    void are_named_when_they_are_missing(String tool, String where, String arguments) {
+      assertThat(reason(result(store, tool, arguments)))
+          .startsWith("The arguments do not fit:\n" + where + ": ")
+          .hasLineCount(2);
+      assertThat(store.orders).isZero();
     }
   }
 
