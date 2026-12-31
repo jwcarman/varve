@@ -36,7 +36,9 @@ class BedrockLiveTest extends LiveChecks {
     return BedrockProvider.of(config ->
         config
             .fromEnv()
-            .property(BedrockProperties.CACHE_TTL, BedrockCacheTtl.FIVE_MINUTES)
+            .property(
+                BedrockProperties.CACHE_TTL,
+                claude() ? BedrockCacheTtl.FIVE_MINUTES : BedrockCacheTtl.DISABLED)
             .timeout(Duration.ofMinutes(5)));
   }
 
@@ -45,8 +47,23 @@ class BedrockLiveTest extends LiveChecks {
     return model("bedrock", "global.anthropic.claude-sonnet-5-5");
   }
 
+  /** Many of the others turn away a request that says any of what is only said to this one. */
+  private boolean claude() {
+    return model().contains("claude");
+  }
+
   @Override
   InferenceOptions thinking(InferenceOptions options) {
-    return options.withProperty(BedrockProperties.EFFORT, BedrockEffort.HIGH);
+    return claude() ? options.withProperty(BedrockProperties.EFFORT, BedrockEffort.HIGH) : options;
+  }
+
+  @Override
+  boolean givesThoughtsBack() {
+    return claude();
+  }
+
+  @Override
+  boolean promisesToRemember() {
+    return claude();
   }
 }

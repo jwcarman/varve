@@ -223,7 +223,10 @@ abstract class LiveChecks {
                   "Answer only with the number.\n" + catalogue,
                   "What does shelf " + shelf + " hold?")
               .withHistory(history);
-      var answer = (Answer) ask(context, options(), new ArrayList<>());
+      if (!(ask(context, options(), new ArrayList<>()) instanceof Answer answer)) {
+        fail("no answer to turn " + shelf);
+        return;
+      }
       usages.add(answer.usage());
       history.add(context.activeTurn().ended(new Answered(answer.content())));
     }
