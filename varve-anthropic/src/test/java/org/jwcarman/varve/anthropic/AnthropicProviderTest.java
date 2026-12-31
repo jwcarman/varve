@@ -181,6 +181,35 @@ class AnthropicProviderTest {
     return new Exchange(List.of(THOUGHTS, call), List.of(ToolResult.of(call, result)), List.of());
   }
 
+  private static String dropped(String reason) {
+    return """
+    "input_transformations":[\
+    {"type":"thinking_dropped","path":"messages.1.content.0","reason":"%1$s"},\
+    {"type":"thinking_dropped","path":"messages.3.content.0","reason":"%1$s"}]\
+    """
+        .formatted(reason);
+  }
+
+  /** What was said about thoughts. */
+  private static final class Warnings implements AutoCloseable {
+    private final Logger log = (Logger) LoggerFactory.getLogger(Thoughts.class);
+    private final ListAppender<ILoggingEvent> appender = new ListAppender<>();
+
+    Warnings() {
+      appender.start();
+      log.addAppender(appender);
+    }
+
+    List<String> heard() {
+      return appender.list.stream().map(ILoggingEvent::getFormattedMessage).toList();
+    }
+
+    @Override
+    public void close() {
+      log.detachAppender(appender);
+    }
+  }
+
   private static final class Page implements InferenceNarrator {
     private final List<String> heard = new ArrayList<>();
 
@@ -257,6 +286,40 @@ class AnthropicProviderTest {
         assertThat(vendor.received.getFirst().get("stream").asBoolean()).isTrue();
       }
       assertThat(page.heard).containsExactly("(hmm)", "Te", "n.");
+    }
+
+    @Test
+    void does_not_need_a_thought_to_be_signed() throws Exception {
+      try (var vendor =
+          new FakeAnthropic(it ->
+              stream(
+                  it,
+                  BEGIN,
+                  start(0, "{\"type\":\"thinking\",\"thinking\":\"\"}"),
+                  delta(0, "thinking_delta", "thinking", "hmm"),
+                  stop(0),
+                  start(1, "{\"type\":\"text\",\"text\":\"\"}"),
+                  delta(1, "text_delta", "text", "Ten."),
+                  stop(1),
+                  end("end_turn"),
+                  STOP))) {
+        assertThat(
+                AnthropicProvider.of(it -> it.client(vendor.client))
+                    .infer(HOW_MANY, OPTIONS, new Page()))
+            .isEqualTo(new Answer(List.of(new Text("Ten.")), USAGE));
+      }
+    }
+
+    @Test
+    void says_when_thoughts_were_dropped() throws Exception {
+      String begin =
+          BEGIN.replace(
+              "\"stop_reason\":null", dropped("prefix_binding_mismatch") + ",\"stop_reason\":null");
+      try (var warnings = new Warnings();
+          var vendor = new FakeAnthropic(it -> stream(it, begin, end("end_turn"), STOP))) {
+        AnthropicProvider.of(it -> it.client(vendor.client)).infer(HOW_MANY, OPTIONS, new Page());
+        assertThat(warnings.heard()).singleElement().asString().contains("messages.1.content.0");
+      }
     }
 
     @Test
@@ -709,6 +772,56 @@ class AnthropicProviderTest {
   }
 
   @Nested
+  class Thoughts_that_were_dropped {
+
+    private static final InferenceContext WITH_A_TOOL = HOW_MANY.withTools(List.of(READ));
+
+    private static List<String> warnings(String more, InferenceOptions options) throws Exception {
+      try (var warnings = new Warnings();
+          var vendor = new FakeAnthropic(it -> respond(it, 200, message("end_turn", more, TEN)))) {
+        AnthropicProvider.of(it -> it.client(vendor.client)).infer(WITH_A_TOOL, options);
+        return warnings.heard();
+      }
+    }
+
+    @Test
+    void are_mentioned_with_where_to_look() throws Exception {
+      assertThat(warnings("," + dropped("prefix_binding_mismatch"), OPTIONS))
+          .singleElement()
+          .asString()
+          .contains("dropped 2", "messages.1.content.0");
+    }
+
+    /** Another model cannot read them, and there is nothing to be done about it. */
+    @ParameterizedTest
+    @ValueSource(strings = {"model_binding_mismatch", "organization_binding_mismatch", "new"})
+    void are_not_if_nobody_changed_anything(String reason) throws Exception {
+      assertThat(warnings("," + dropped(reason), OPTIONS)).isEmpty();
+    }
+
+    @ParameterizedTest
+    @ValueSource(
+        strings = {
+          "",
+          ",\"input_transformations\":[]",
+          ",\"input_transformations\":null",
+          ",\"input_transformations\":[{\"type\":\"thinking_mismatch_allowed\",\"reason\":\"prefix_binding_mismatch\"}]"
+        })
+    void are_not_if_there_were_none(String more) throws Exception {
+      assertThat(warnings(more, OPTIONS)).isEmpty();
+    }
+
+    @Test
+    void are_not_if_varve_took_the_tools_away() throws Exception {
+      assertThat(
+              warnings(
+                  "," + dropped("prefix_binding_mismatch"),
+                  OPTIONS.withToolChoice(ToolChoice.ANSWER)))
+          .isEmpty();
+    }
+  }
+
+  @Nested
   class What_came_back {
 
     @Test
@@ -882,6 +995,21 @@ class AnthropicProviderTest {
       String call = CALL.replace(missing, missing.substring(0, missing.indexOf(':')) + ":\"\"");
       assertThat(asked(it -> respond(it, 200, message("tool_use", "", call))))
           .isEqualTo(new Failure(Kind.TRANSIENT, "it called a tool without saying which", USAGE));
+    }
+
+    @Test
+    void may_give_two_calls_the_same_id() throws Exception {
+      assertThat(asked(it -> respond(it, 200, message("tool_use", "", CALL, CALL))))
+          .isEqualTo(new Failure(Kind.TRANSIENT, "it gave two calls the same id", USAGE));
+    }
+
+    /** As LM Studio does. */
+    @ParameterizedTest
+    @ValueSource(strings = {"", ",\"signature\":\"\"", ",\"signature\":null"})
+    void may_have_a_thought_that_nobody_signed(String signature) throws Exception {
+      String thought = "{\"type\":\"thinking\",\"thinking\":\"hmm\"%s}".formatted(signature);
+      assertThat(asked(it -> respond(it, 200, message("end_turn", "", thought, TEN))))
+          .isEqualTo(new Answer(List.of(new Text("Ten.")), USAGE));
     }
 
     @ParameterizedTest

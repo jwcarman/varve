@@ -65,6 +65,12 @@ otherwise.
 
 Newer Claude models reject `ToolChoice.REQUIRED`, which is a permanent failure.
 
+Claude can lose its reasoning if something before it changes, such as the tools. Anthropic then drops it and
+answers anyway, and Varve logs a warning. There is none when you ask for `ToolChoice.ANSWER`, since Varve itself
+leaves the tools out then.
+
+A server that imitates Anthropic may not sign what its model thought. Varve leaves those thoughts out.
+
 | Property | Values |
 |---|---|
 | `anthropic.thinking.type` | `ENABLED`, `DISABLED`, `ADAPTIVE`, `BETWEEN_TOOLS` |

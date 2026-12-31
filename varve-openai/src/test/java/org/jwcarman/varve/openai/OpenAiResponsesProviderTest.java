@@ -685,6 +685,12 @@ class OpenAiResponsesProviderTest {
   }
 
   @Test
+  void two_calls_with_the_same_id_are_a_failure() throws Exception {
+    assertThat(asked(it -> respond(it, 200, response("completed", "", CALL, CALL))))
+        .isEqualTo(new Failure(Kind.TRANSIENT, "it gave two calls the same id", USAGE));
+  }
+
+  @Test
   void a_call_that_does_not_say_which_tool_is_a_failure() throws Exception {
     String call = CALL.replace("\"name\":\"read\"", "\"name\":\"\"");
     assertThat(asked(it -> respond(it, 200, response("completed", "", call))))

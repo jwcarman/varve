@@ -821,6 +821,18 @@ class OpenAiChatProviderTest {
     }
 
     @Test
+    void cannot_give_two_calls_the_same_id() throws Exception {
+      String same = CALLS.formatted("\"id\":\"c1\",", "\"id\":\"c1\",");
+      assertThat(asked(it -> respond(it, 200, whole(same, "tool_calls"))))
+          .isInstanceOfSatisfying(
+              Failure.class,
+              it -> {
+                assertThat(it.kind()).isEqualTo(Kind.TRANSIENT);
+                assertThat(it.reason()).isEqualTo("it gave two calls the same id");
+              });
+    }
+
+    @Test
     void cannot_leave_out_which_tool() throws Exception {
       String nameless = CALLS.formatted("", "").replace("\"name\":\"read\"", "\"name\":\"\"");
       assertThat(asked(it -> respond(it, 200, whole(nameless, "tool_calls"))))

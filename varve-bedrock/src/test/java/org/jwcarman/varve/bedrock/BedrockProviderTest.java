@@ -1186,6 +1186,12 @@ class BedrockProviderTest {
     }
 
     @Test
+    void may_give_two_calls_the_same_id() throws Exception {
+      assertThat(asked(it -> respond(it, 200, message("tool_use", CALL, CALL))))
+          .isEqualTo(new Failure(Kind.TRANSIENT, "it gave two calls the same id", USAGE));
+    }
+
+    @Test
     void may_miscount_without_costing_us_the_answer() throws Exception {
       String body = message("end_turn", TEN).replace("\"outputTokens\":7", "\"outputTokens\":-1");
       assertThat(asked(it -> respond(it, 200, body)))

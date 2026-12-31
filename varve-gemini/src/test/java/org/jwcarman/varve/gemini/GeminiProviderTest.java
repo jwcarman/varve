@@ -996,6 +996,12 @@ class GeminiProviderTest {
     }
 
     @Test
+    void may_give_two_calls_the_same_id() throws Exception {
+      assertThat(asked(it -> respond(it, 200, reply("requires_action", CALL, CALL))))
+          .isEqualTo(new Failure(Kind.TRANSIENT, "it gave two calls the same id", USAGE));
+    }
+
+    @Test
     void may_call_a_tool_without_saying_which() throws Exception {
       assertThat(
               asked(it ->

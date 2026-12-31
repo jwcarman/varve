@@ -36,6 +36,7 @@ import org.jwcarman.varve.InferenceResult.Failure.Kind;
 import org.jwcarman.varve.InferenceResult.ToolCalls;
 import org.jwcarman.varve.InferenceResult.Truncated;
 import org.jwcarman.varve.Rendering;
+import org.jwcarman.varve.Usage;
 
 /** From what came back to what it means. */
 final class GeminiResults {
@@ -77,7 +78,7 @@ final class GeminiResults {
       if (calls.stream().anyMatch(it -> it.name().filter(name -> !name.isBlank()).isEmpty())) {
         return new Failure(Kind.TRANSIENT, "it called a tool without saying which", usage);
       }
-      return new ToolCalls(asking(reply), usage);
+      return wanting(asking(reply), usage);
     }
     var answer = answering(steps, unfence);
     if (answer.stream().noneMatch(Text.class::isInstance)) {
@@ -87,6 +88,15 @@ final class GeminiResults {
           usage);
     }
     return cutOff ? new Truncated(answer, usage) : new Answer(answer, usage);
+  }
+
+  /** Nobody could say which of two calls with one id a result is for. */
+  private static InferenceResult wanting(List<ToolCallContent> content, Usage usage) {
+    var wanted = new ToolCalls(content, usage);
+    long ids = wanted.calls().stream().map(ToolCall::id).distinct().count();
+    return ids < wanted.calls().size()
+        ? new Failure(Kind.TRANSIENT, "it gave two calls the same id", usage)
+        : wanted;
   }
 
   /** Words that come with calls are not an answer. */
