@@ -53,6 +53,9 @@ order, every year.
 | `varve-tool` | Tools that can be called, found by name |
 | `varve-tool-annotation` | Tools made of annotated methods |
 | `varve-tool-mcp` | The tools of an MCP server, whether it [speaks 2026-07-28 or an earlier version](https://jwcarman.org/varve/guides/getting-started/#tools-of-an-mcp-server) |
+| `varve-jackson` | [Saves conversations as JSON](https://jwcarman.org/varve/guides/saving/) with Jackson 3 |
+| `varve-jackson2` | The same, with Jackson 2 |
+| `varve-jackson-mixins` | What the saved JSON looks like. Both bring it. |
 | `varve-openai` | OpenAI's Chat Completions and Responses APIs, and the many servers that speak the first |
 | `varve-anthropic` | Anthropic's Messages API |
 | `varve-gemini` | Google's Interactions API |
