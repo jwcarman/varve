@@ -147,6 +147,10 @@ abstract class LiveChecks {
   }
 
   private Run run(String input, InferenceOptions options) {
+    return run(toolbox, input, options);
+  }
+
+  private Run run(Toolbox toolbox, String input, InferenceOptions options) {
     var context =
         InferenceContext.of("You take care of the orders of a furniture shop.", input)
             .withTools(toolbox.descriptors());
@@ -228,6 +232,33 @@ abstract class LiveChecks {
     assertThat(shop.notes).hasSize(1).allMatch(it -> it == null || it.isBlank());
     assertThat(shop.labelled)
         .containsExactly(new Shop.Labelled(Shop.NEW_ORDER, Map.of("floor", "two", "color", "red")));
+  }
+
+  /** With tools of its own, so that a vendor that turns limits away fails nothing but this. */
+  @Test
+  void keeps_to_the_limits_of_a_tool() {
+    var showroom = new Showroom();
+
+    var run =
+        run(
+            Toolbox.of(AnnotatedTools.of(showroom)),
+            "Book a visit to the showroom for customer KD4821, who comes with three others, so four"
+                + " people in all. They want to see chairs and lamps, and to spend at most 2500."
+                + " They have one wish, with the name drink and the value tea.",
+            options());
+
+    assertThat(run.results()).noneMatch(ToolResult::failed);
+    assertThat(showroom.booked)
+        .singleElement()
+        .satisfies(visit -> {
+          assertThat(visit.visitor()).isEqualTo(new Showroom.Visitor("KD4821", 4));
+          // Some take the pattern of @NotBlank for all of the text, and say only a letter.
+          assertThat(visit.topics())
+              .hasSize(2)
+              .allMatch(it -> it.startsWith("chair") || it.startsWith("lamp"));
+          assertThat(visit.budget()).isEqualByComparingTo("2500");
+          assertThat(visit.wishes()).containsExactly(Map.entry("drink", "tea"));
+        });
   }
 
   /** No vendor promises that it will remember, so a conversation gets a few turns to show it. */

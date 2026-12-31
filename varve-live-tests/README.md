@@ -1,10 +1,11 @@
 # Live tests
 
-The same four checks against each vendor's real models:
+The same five checks against each vendor's real models:
 
 - It calls a tool, then answers in the shape it was asked for.
 - What it thought goes back to it with a tool's result.
 - It fills in the arguments of annotated methods: nested objects, lists, maps, dates and what is optional.
+- It takes a tool with limits, such as `@Min`, `@Size` and `@Pattern`, and keeps to them.
 - It reads the beginning of a longer conversation from a cache, and the usage adds up.
 
 They cost money, so they run only if you ask, and only for vendors whose key is set. CI compiles them, but never
