@@ -57,6 +57,21 @@
             </dependency>
             <dependency>
                 <groupId>org.jwcarman.varve</groupId>
+                <artifactId>varve-jackson-mixins</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.jwcarman.varve</groupId>
+                <artifactId>varve-jackson</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.jwcarman.varve</groupId>
+                <artifactId>varve-jackson2</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.jwcarman.varve</groupId>
                 <artifactId>varve-openai</artifactId>
                 <version>${project.version}</version>
             </dependency>

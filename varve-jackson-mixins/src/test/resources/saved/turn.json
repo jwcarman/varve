@@ -1,0 +1,24 @@
+{
+  "input": [
+    {"type": "text", "text": "How many?"},
+    {"type": "media", "mediaType": "image/png", "data": "AQ==", "name": "a.png"},
+    {"type": "media", "mediaType": "image/png", "data": "AQ==", "name": null}
+  ],
+  "ambient": [{"kind": "clock", "text": "Noon."}],
+  "exchanges": [
+    {
+      "request": [
+        {"type": "vendor_data", "vendor": "anthropic", "payload": "secret"},
+        {"type": "commentary", "text": "Looking."},
+        {"type": "tool_call", "id": "c1", "tool": "readOrder", "arguments": "{\"orderNumber\":12}"},
+        {"type": "tool_call", "id": "c2", "tool": "readOrder", "arguments": "{}"}
+      ],
+      "results": [
+        {"callId": "c1", "content": [{"type": "text", "text": "37 chairs"}], "failed": false},
+        {"callId": "c2", "content": [], "failed": true}
+      ],
+      "ambient": []
+    }
+  ],
+  "result": {"type": "answered", "content": [{"type": "text", "text": "37."}]}
+}

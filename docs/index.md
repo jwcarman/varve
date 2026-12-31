@@ -58,6 +58,9 @@ conversation or trace calls.
 | `varve-tool` | tools that can be called, found by name |
 | `varve-tool-annotation` | tools made of annotated methods |
 | `varve-tool-mcp` | [the tools of an MCP server](guides/getting-started.md#tools-of-an-mcp-server), up to 2025-11-25 or 2026-07-28 |
+| `varve-jackson` | [saves conversations as JSON](guides/saving.md) with Jackson 3 |
+| `varve-jackson2` | the same, with Jackson 2 |
+| `varve-jackson-mixins` | what the saved JSON looks like; both bring it |
 | `varve-openai` | OpenAI's Chat Completions and Responses APIs |
 | `varve-anthropic` | Anthropic's Messages API |
 | `varve-gemini` | Google's Interactions API |
