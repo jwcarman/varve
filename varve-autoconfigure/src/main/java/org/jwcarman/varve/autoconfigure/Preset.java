@@ -41,14 +41,15 @@ record Preset(
 
   static final List<Preset> ALL =
       List.of(
+          // On its Chat Completions, its models may not reason and call tools.
           new Preset(
               "openai",
-              Wire.OPENAI_CHAT,
+              Wire.OPENAI_RESPONSES,
               Optional.empty(),
               "openai",
               Optional.of("openai.api-key"),
               false,
-              STRICT_TOOLS),
+              Map.of()),
           new Preset(
               "anthropic",
               Wire.ANTHROPIC,

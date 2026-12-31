@@ -52,6 +52,40 @@ Bedrock takes its credentials from the usual places Amazon's client looks, unles
 
 `enabled: false` always turns a provider off.
 
+This is what each preset sets, besides who to name as the vendor. Anything you set yourself wins.
+
+| Id | API | Where | Strict tools | Shape of an answer, with tools |
+|---|---|---|---|---|
+| `openai` | `openai-responses` | OpenAI | always | enforced |
+| `anthropic` | `anthropic` | Anthropic | — | enforced |
+| `gemini` | `gemini` | Google | — | told |
+| `bedrock` | `bedrock` | your AWS region | — | enforced for Claude, told to others |
+| `xai` | `openai-chat` | `https://api.x.ai/v1` | yes | enforced |
+| `openrouter` | `openai-chat` | `https://openrouter.ai/api/v1` | yes | told |
+| `nvidia` | `openai-chat` | `https://integrate.api.nvidia.com/v1` | yes | told |
+| `groq` | `openai-chat` | `https://api.groq.com/openai/v1` | yes | told |
+| `mistral` | `openai-chat` | `https://api.mistral.ai/v1` | yes | told |
+| `cerebras` | `openai-chat` | `https://api.cerebras.ai/v1` | no | told |
+| `lmstudio` | `openai-chat` | `http://localhost:1234/v1` | no | told |
+| `ollama` | `openai-chat` | `http://localhost:11434/v1` | no | enforced |
+
+A strict tool is one whose arguments the service makes fit their schema, for each tool that can be strict.
+"Told" means that nothing guarantees the shape, so check the answer. [What We Found](findings.md) says why
+they differ. No preset names a model: that goes in each call's `InferenceOptions`.
+
+If you point `openai` at another server, with `openai.base-url` or `varve.providers.openai.base-url`, that server
+has to speak Responses. If it speaks only Chat Completions, say so:
+
+```yaml
+varve:
+  providers:
+    openai:
+      wire: openai-chat
+```
+
+A preset's strict tools and told shapes belong to the API it comes with. If you change its `wire`, set
+`openai.tools.strict` or `state-shapes` yourself.
+
 ## Your own
 
 Any other id is a provider of your own. Say which API it speaks:
