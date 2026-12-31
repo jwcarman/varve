@@ -3,25 +3,13 @@ description: Ask a model a question, read what comes back, and let it call a too
 ---
 # Getting Started
 
-Varve needs Java 25. It has not been released yet. Every change to `main` is published as a snapshot, which
-Maven finds in this repository:
-
-```xml
-<repository>
-  <id>central-portal-snapshots</id>
-  <url>https://central.sonatype.com/repository/maven-snapshots/</url>
-  <releases><enabled>false</enabled></releases>
-  <snapshots><enabled>true</enabled></snapshots>
-</repository>
-```
-
-Add the module for your vendor. It brings `varve-core` with it.
+Varve needs Java 25. Add the module for your vendor. It brings `varve-core` with it.
 
 ```xml
 <dependency>
   <groupId>org.jwcarman.varve</groupId>
   <artifactId>varve-anthropic</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>0.1.0</version>
 </dependency>
 ```
 
@@ -62,7 +50,7 @@ Add `varve-tool`, which has the same version as the others:
 <dependency>
   <groupId>org.jwcarman.varve</groupId>
   <artifactId>varve-tool</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>0.1.0</version>
 </dependency>
 ```
 

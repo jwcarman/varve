@@ -30,7 +30,7 @@ var result =
 ```
 
 !!! warning "Varve is young"
-    It has not been released yet. Until 1.0, a new minor version may change the API. The
+    Until 1.0, a new minor version may change the API. The
     [changelog](https://github.com/jwcarman/varve/blob/main/CHANGELOG.md) says what has changed.
 
 ## What you get
