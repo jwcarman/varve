@@ -272,7 +272,7 @@ class BedrockProviderTest {
         var options =
             OPTIONS
                 .withMaxOutputTokens(9)
-                .withAnswer(new Schema("{\"type\":\"object\"}"))
+                .withAnswerSchema(new Schema("{\"type\":\"object\"}"))
                 .withProperty(BedrockProperties.SERVICE_TIER, BedrockServiceTier.FLEX);
         provider.infer(context, options);
         provider.infer(context, options, new Page());
@@ -705,7 +705,7 @@ class BedrockProviderTest {
               HOW_MANY.withTools(List.of(READ)),
               OPTIONS
                   .withMaxOutputTokens(5000)
-                  .withAnswer(
+                  .withAnswerSchema(
                       new Schema(
                           """
                           {"anyOf":[{"type":"object","properties":\
@@ -869,8 +869,9 @@ class BedrockProviderTest {
     private static final Text BARE = new Text("{\"count\":10}");
 
     private final InferenceContext reading = HOW_MANY.withTools(List.of(READ));
-    private final InferenceOptions claude = OPTIONS.withAnswer(COUNT);
-    private final InferenceOptions other = InferenceOptions.of("nvidia.nemotron").withAnswer(COUNT);
+    private final InferenceOptions claude = OPTIONS.withAnswerSchema(COUNT);
+    private final InferenceOptions other =
+        InferenceOptions.of("nvidia.nemotron").withAnswerSchema(COUNT);
 
     private static String said(JsonNode content) {
       return content.path(content.size() - 1).path("text").asString("");

@@ -662,7 +662,7 @@ class AnthropicProviderTest {
               HOW_MANY.withTools(List.of(READ)),
               OPTIONS
                   .withMaxOutputTokens(5000)
-                  .withAnswer(
+                  .withAnswerSchema(
                       new Schema(
                           """
                           {"anyOf":[{"type":"object","properties":\

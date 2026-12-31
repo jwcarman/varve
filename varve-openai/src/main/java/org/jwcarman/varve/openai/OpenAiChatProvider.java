@@ -135,7 +135,7 @@ public final class OpenAiChatProvider implements InferenceProvider, AutoCloseabl
 
   /** Without tools there is nothing that enforcing it could get in the way of. */
   private boolean statesShape(InferenceContext context, InferenceOptions options) {
-    return shapeInInstructions && options.answer().isPresent() && !context.tools().isEmpty();
+    return shapeInInstructions && options.answerSchema().isPresent() && !context.tools().isEmpty();
   }
 
   /** Puts the pieces back together. */

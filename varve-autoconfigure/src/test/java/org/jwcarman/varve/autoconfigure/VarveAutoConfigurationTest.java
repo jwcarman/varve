@@ -343,7 +343,7 @@ class VarveAutoConfigurationTest {
     var context =
         InferenceContext.of("Be brief.", "hi")
             .withTools(List.of(new ToolDescriptor("look", "Looks.", nothing)));
-    var options = InferenceOptions.of("m").withAnswer(nothing);
+    var options = InferenceOptions.of("m").withAnswerSchema(nothing);
     var kept = new CopyOnWriteArrayList<InferenceProvider>();
     try {
       app.withPropertyValues(

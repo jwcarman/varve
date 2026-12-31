@@ -80,7 +80,7 @@ record ResponsesRequests(String vendor, OpenAiSettings settings) {
     } else if (options.toolChoice() == ToolChoice.ANSWER && !context.tools().isEmpty()) {
       params.toolChoice(ToolChoiceOptions.NONE);
     }
-    options.answer().ifPresent(shape -> params.text(enforced(shape)));
+    options.answerSchema().ifPresent(shape -> params.text(enforced(shape)));
     options.maxOutputTokens().ifPresent(params::maxOutputTokens);
     // Only if asked for: a model that cannot reason turns away anything said about it.
     if (settings.effort().isPresent() || settings.summary().isPresent()) {

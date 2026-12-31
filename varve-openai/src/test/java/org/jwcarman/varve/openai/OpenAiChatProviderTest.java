@@ -438,7 +438,7 @@ class OpenAiChatProviderTest {
 
     @Test
     void includes_answering_in_a_shape_the_vendor_enforces() throws Exception {
-      var body = sent(HOW_MANY, OPTIONS.withAnswer(COUNT));
+      var body = sent(HOW_MANY, OPTIONS.withAnswerSchema(COUNT));
       assertThat(body.at("/response_format/json_schema/strict").asBoolean()).isTrue();
       assertThat(body.at("/response_format/json_schema/schema/required/0").asText())
           .isEqualTo("count");
@@ -453,7 +453,7 @@ class OpenAiChatProviderTest {
       private static final Text BARE = new Text("{\"count\":10}");
 
       private final InferenceContext reading = HOW_MANY.withTools(List.of(READ));
-      private final InferenceOptions counting = OPTIONS.withAnswer(COUNT);
+      private final InferenceOptions counting = OPTIONS.withAnswerSchema(COUNT);
 
       private JsonNode told(InferenceContext context, InferenceOptions options) throws Exception {
         try (var vendor = new FakeOpenAi(it -> respond(it, 200, whole(TEN, "stop")))) {

@@ -631,7 +631,8 @@ class GeminiProviderTest {
               HOW_MANY,
               OPTIONS
                   .withMaxOutputTokens(5000)
-                  .withAnswer(new Schema("{\"type\":\"object\",\"additionalProperties\":false}"))
+                  .withAnswerSchema(
+                      new Schema("{\"type\":\"object\",\"additionalProperties\":false}"))
                   .withProperty(GeminiProperties.THINKING_LEVEL, GeminiThinkingLevel.XHIGH)
                   .withProperty(GeminiProperties.THINKING_SUMMARIES, GeminiThinkingSummaries.AUTO)
                   .withProperty(GeminiProperties.SERVICE_TIER, GeminiServiceTier.FLEX));
@@ -705,7 +706,7 @@ class GeminiProviderTest {
   class The_shape_of_an_answer_when_there_are_tools {
 
     private static final InferenceOptions COUNTING =
-        OPTIONS.withAnswer(new Schema("{\"type\":\"object\"}"));
+        OPTIONS.withAnswerSchema(new Schema("{\"type\":\"object\"}"));
     private static final InferenceContext READING = HOW_MANY.withTools(List.of(READ));
     private static final String FENCED = "```json\\n{\\\"count\\\":10}\\n```";
 

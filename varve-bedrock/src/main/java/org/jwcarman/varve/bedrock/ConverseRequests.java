@@ -129,8 +129,8 @@ final class ConverseRequests {
     // With an enforced shape, every other model that was tried made up an answer instead of calling
     // a tool, or wrote something that was not in that shape.
     boolean states = !tools.isEmpty() && !claude();
-    this.stated = options.answer().filter(_ -> states);
-    this.enforced = options.answer().filter(_ -> !states);
+    this.stated = options.answerSchema().filter(_ -> states);
+    this.enforced = options.answerSchema().filter(_ -> !states);
   }
 
   private boolean claude() {

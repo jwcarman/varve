@@ -353,7 +353,7 @@ class OpenAiResponsesProviderTest {
             OPTIONS
                 .withToolChoice(ToolChoice.ANSWER)
                 .withMaxOutputTokens(500)
-                .withAnswer(
+                .withAnswerSchema(
                     new Schema(
                         "{\"type\":\"object\",\"properties\":{\"n\":{\"type\":\"integer\"}}}"))
                 .withProperty(OpenAiProperties.REASONING_EFFORT, OpenAiReasoningEffort.LOW)
@@ -394,7 +394,7 @@ class OpenAiResponsesProviderTest {
   @Test
   void a_shape_that_cannot_be_enforced_goes_as_it_is() throws Exception {
     String list = "{\"type\":\"array\",\"items\":{\"type\":\"string\"}}";
-    var body = sent(HOW_MANY, OPTIONS.withAnswer(new Schema(list)));
+    var body = sent(HOW_MANY, OPTIONS.withAnswerSchema(new Schema(list)));
     assertThat(body.at("/text/format/strict").asBoolean(true)).isFalse();
     assertThat(body.at("/text/format/schema")).hasToString(list);
   }

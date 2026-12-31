@@ -165,11 +165,11 @@ record MessagesRequests(AnthropicSettings settings) {
       params.toolChoice(ToolChoiceAny.builder().build());
     }
     thinking(context).ifPresent(params::thinking);
-    if (options.answer().isPresent() || settings.effort().isPresent()) {
+    if (options.answerSchema().isPresent() || settings.effort().isPresent()) {
       var output = OutputConfig.builder();
       settings.effort().ifPresent(it -> output.effort(OutputConfig.Effort.of(sent(it))));
       options
-          .answer()
+          .answerSchema()
           .ifPresent(it ->
               output.format(
                   JsonOutputFormat.builder()

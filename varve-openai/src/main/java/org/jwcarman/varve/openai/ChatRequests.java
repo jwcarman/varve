@@ -73,7 +73,7 @@ final class ChatRequests {
     params.addSystemMessage(
         joined(
             context.instructions(),
-            options.answer().filter(_ -> statesShape).map(Rendering::shape).orElse("")));
+            options.answerSchema().filter(_ -> statesShape).map(Rendering::shape).orElse("")));
     messages(params, context, statesShape ? SHAPE_REMINDER : "");
     context.tools().forEach(tool -> params.addFunctionTool(offered(tool, settings.strictTools())));
     // AUTO is what saying nothing means, and some servers would rather hear nothing.
@@ -83,7 +83,7 @@ final class ChatRequests {
     } else if (options.toolChoice() == ToolChoice.ANSWER && !context.tools().isEmpty()) {
       params.toolChoice(ChatCompletionToolChoiceOption.Auto.NONE);
     }
-    options.answer().filter(_ -> !statesShape).ifPresent(shape -> enforce(params, shape));
+    options.answerSchema().filter(_ -> !statesShape).ifPresent(shape -> enforce(params, shape));
     options.maxOutputTokens().ifPresent(params::maxCompletionTokens);
     settings
         .effort()

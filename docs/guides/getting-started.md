@@ -282,7 +282,7 @@ anywhere.
 ## Ask for an answer in a shape
 
 ```java
-var options = InferenceOptions.of(model).withAnswer(new Schema(shape));
+var options = InferenceOptions.of(model).withAnswerSchema(new Schema(shape));
 ```
 
 The answer's `text()` is then JSON. Check it before you trust it, because not every server enforces a

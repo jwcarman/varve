@@ -76,7 +76,7 @@ record GeminiRequests(GeminiSettings settings) {
    * calling tools and never answered.
    */
   static boolean statesShape(InferenceContext context, InferenceOptions options) {
-    return options.answer().isPresent() && !context.tools().isEmpty();
+    return options.answerSchema().isPresent() && !context.tools().isEmpty();
   }
 
   CreateModelInteraction request(
@@ -91,7 +91,7 @@ record GeminiRequests(GeminiSettings settings) {
             .systemInstruction(
                 context.instructions()
                     + options
-                        .answer()
+                        .answerSchema()
                         .filter(_ -> states)
                         .map(it -> "\n\n" + Rendering.shape(it))
                         .orElse(""))
@@ -101,7 +101,7 @@ record GeminiRequests(GeminiSettings settings) {
       request.tools(context.tools().stream().<Tool>map(GeminiRequests::declared).toList());
     }
     options
-        .answer()
+        .answerSchema()
         .filter(_ -> !states)
         .map(GeminiRequests::shaped)
         .ifPresent(request::responseFormat);
