@@ -76,7 +76,7 @@ record ConverseResults(String model, boolean mustAnswer, boolean unfence) {
     if (!calls.isEmpty()) {
       return unusable(calls, cutOff)
           .<InferenceResult>map(it -> new Failure(it.kind(), it.why(), usage))
-          .orElseGet(() -> new ToolCalls(asking(content), usage));
+          .orElseGet(() -> wanting(asking(content), usage));
     }
     var answer = answering(content);
     if (answer.stream().noneMatch(Text.class::isInstance)) {
@@ -120,6 +120,15 @@ record ConverseResults(String model, boolean mustAnswer, boolean unfence) {
     return response.output() == null || response.output().message() == null
         ? List.of()
         : response.output().message().content();
+  }
+
+  /** Nobody could say which of two calls with one id a result is for. */
+  private static InferenceResult wanting(List<ToolCallContent> content, Usage usage) {
+    var wanted = new ToolCalls(content, usage);
+    long ids = wanted.calls().stream().map(ToolCall::id).distinct().count();
+    return ids < wanted.calls().size()
+        ? new Failure(Kind.TRANSIENT, "it gave two calls the same id", usage)
+        : wanted;
   }
 
   /** Words that come with calls are not an answer. */

@@ -40,7 +40,6 @@ import org.jwcarman.varve.InferenceResult.Answer;
 import org.jwcarman.varve.InferenceResult.Failure;
 import org.jwcarman.varve.InferenceResult.Failure.Kind;
 import org.jwcarman.varve.InferenceResult.Refusal;
-import org.jwcarman.varve.InferenceResult.ToolCalls;
 import org.jwcarman.varve.InferenceResult.Truncated;
 import org.jwcarman.varve.Usage;
 
@@ -81,7 +80,7 @@ record ResponsesResults(String vendor) {
           .anyMatch(it -> it.nameOrThrow().isBlank())) {
         return new Failure(Kind.TRANSIENT, "it called a tool without saying which", usage);
       }
-      return new ToolCalls(asking(output), usage);
+      return ChatResults.wanting(asking(output), usage);
     }
     var answer = answering(output);
     if (answer.stream().noneMatch(Text.class::isInstance)) {

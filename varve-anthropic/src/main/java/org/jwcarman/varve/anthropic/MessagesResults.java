@@ -40,6 +40,7 @@ import org.jwcarman.varve.InferenceResult.Failure.Kind;
 import org.jwcarman.varve.InferenceResult.Refusal;
 import org.jwcarman.varve.InferenceResult.ToolCalls;
 import org.jwcarman.varve.InferenceResult.Truncated;
+import org.jwcarman.varve.Usage;
 
 /** From what came back to what it means. */
 final class MessagesResults {
@@ -69,7 +70,7 @@ final class MessagesResults {
           .anyMatch(it -> it.id().isBlank() || it.name().isBlank())) {
         return new Failure(Kind.TRANSIENT, "it called a tool without saying which", usage);
       }
-      return new ToolCalls(asking(message), usage);
+      return wanting(asking(message), usage);
     }
     var answer = answering(message);
     if (answer.stream().noneMatch(Text.class::isInstance)) {
@@ -89,6 +90,15 @@ final class MessagesResults {
                 .flatMap(RefusalStopDetails::category)
                 .map(RefusalStopDetails.Category::asString))
         .orElse("it gave no reason");
+  }
+
+  /** Nobody could say which of two calls with one id a result is for. */
+  private static InferenceResult wanting(List<ToolCallContent> content, Usage usage) {
+    var wanted = new ToolCalls(content, usage);
+    long ids = wanted.calls().stream().map(ToolCall::id).distinct().count();
+    return ids < wanted.calls().size()
+        ? new Failure(Kind.TRANSIENT, "it gave two calls the same id", usage)
+        : wanted;
   }
 
   /** Words that come with calls are not an answer. */

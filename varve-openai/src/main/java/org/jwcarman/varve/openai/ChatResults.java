@@ -77,7 +77,7 @@ final class ChatResults {
       if (functions.stream().anyMatch(it -> it.functionOrThrow().nameOrThrow().isBlank())) {
         return new Failure(Kind.TRANSIENT, "it called a tool without saying which", usage);
       }
-      return new ToolCalls(asking(text, functions.stream().map(ChatResults::call).toList()), usage);
+      return wanting(asking(text, functions.stream().map(ChatResults::call).toList()), usage);
     }
     String answer = unfence ? Rendering.unfenced(text) : text;
     if (answer.isBlank()) {
@@ -89,6 +89,15 @@ final class ChatResults {
     return cutOff
         ? new Truncated(List.of(new Text(answer)), usage)
         : new Answer(List.of(new Text(answer)), usage);
+  }
+
+  /** Nobody could say which of two calls with one id a result is for. */
+  static InferenceResult wanting(List<ToolCallContent> content, Usage usage) {
+    var wanted = new ToolCalls(content, usage);
+    long ids = wanted.calls().stream().map(ToolCall::id).distinct().count();
+    return ids < wanted.calls().size()
+        ? new Failure(Kind.TRANSIENT, "it gave two calls the same id", usage)
+        : wanted;
   }
 
   /** Words that come with calls are not an answer. */

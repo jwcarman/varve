@@ -34,7 +34,9 @@ A `Section` is labelled text. Its kind tells the model what it is looking at.
 ## While a turn is under way
 
 Keep everything before the active turn as it was until the turn is over. Add each round of tool calls
-with `context.with(exchange)`. Some models lose their reasoning if anything before it has changed.
+with `context.with(exchange)`. Some models lose their reasoning if anything before it has changed, and
+adding or removing a tool counts. The model still answers, so watch for the warning that Varve logs when
+Anthropic says it dropped some.
 
 ## What is true only now
 

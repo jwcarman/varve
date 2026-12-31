@@ -91,7 +91,9 @@ public final class AnthropicProvider implements InferenceProvider, AutoCloseable
   public InferenceResult infer(InferenceContext context, InferenceOptions options) {
     var params = params(context, options);
     try {
-      return MessagesResults.read(messages(params).create(params));
+      var message = messages(params).create(params);
+      Thoughts.tellOfDropped(message, tookToolsAway(context, params));
+      return MessagesResults.read(message);
     } catch (AnthropicException e) {
       return AnthropicFailures.of(e, Usage.unreported(options.model()));
     }
@@ -101,7 +103,7 @@ public final class AnthropicProvider implements InferenceProvider, AutoCloseable
   public InferenceResult infer(
       InferenceContext context, InferenceOptions options, InferenceNarrator narrator) {
     var params = params(context, options);
-    var heard = new Heard(narrator, options.model());
+    var heard = new Heard(narrator, options.model(), tookToolsAway(context, params));
     try (var stream = messages(params).createStreaming(params)) {
       stream.stream().forEach(heard::event);
     } catch (AnthropicException e) {
@@ -123,6 +125,11 @@ public final class AnthropicProvider implements InferenceProvider, AutoCloseable
         .params(context, options);
   }
 
+  /** To make it answer. Then it is no surprise if its thoughts are dropped. */
+  private static boolean tookToolsAway(InferenceContext context, MessageCreateParams params) {
+    return !context.tools().isEmpty() && params.tools().isEmpty();
+  }
+
   /** Said with the call, since this way it is added to any the client already sends. */
   private MessageService messages(MessageCreateParams params) {
     return MessagesRequests.mayDropThoughts(params)
@@ -136,15 +143,22 @@ public final class AnthropicProvider implements InferenceProvider, AutoCloseable
     private final InferenceNarrator narrator;
     private final MessageAccumulator pieces = MessageAccumulator.create();
     private final Count count;
+    private final boolean tookToolsAway;
     private boolean finished;
 
-    Heard(InferenceNarrator narrator, String asked) {
+    Heard(InferenceNarrator narrator, String asked, boolean tookToolsAway) {
       this.narrator = narrator;
       this.count = new Count(asked);
+      this.tookToolsAway = tookToolsAway;
     }
 
     void event(RawMessageStreamEvent event) {
-      event.messageStart().ifPresent(it -> count.began(it.message()));
+      event
+          .messageStart()
+          .ifPresent(it -> {
+            count.began(it.message());
+            Thoughts.tellOfDropped(it.message(), tookToolsAway);
+          });
       event.messageDelta().ifPresent(it -> count.now(it.usage()));
       pieces.accumulate(event);
       finished |= event.isMessageStop();
