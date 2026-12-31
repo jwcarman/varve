@@ -70,7 +70,7 @@ This is what each preset sets, besides who to name as the vendor. Anything you s
 | `ollama` | `openai-chat` | `http://localhost:11434/v1` | no | told |
 
 A strict tool is one whose arguments the service makes fit their schema, for each tool that can be strict.
-"Told" means that nothing guarantees the shape, so check the answer. [What We Found](findings.md) says why
+"Told" means that nothing guarantees the shape, so check the answer. [Model Compatibility](model-compatibility.md) says why
 they differ. No preset names a model: that goes in each call's `InferenceOptions`.
 
 If you point `openai` at another server, with `openai.base-url` or `varve.providers.openai.base-url`, that server

@@ -1,7 +1,7 @@
 ---
 description: What real models do with tools, answer shapes, reasoning and caching, and what Varve does about it.
 ---
-# What We Found
+# Model Compatibility
 
 Varve is checked against real models, not only against made-up servers. This page says what those
 checks turned up, since much of it is hard to find in a vendor's documentation.
