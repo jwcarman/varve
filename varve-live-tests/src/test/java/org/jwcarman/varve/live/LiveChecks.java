@@ -224,7 +224,8 @@ abstract class LiveChecks {
                     new Shop.Item("table", 1, Shop.Size.SMALL)),
                 new Shop.Address("12 Mill Lane", "Ashford", Optional.empty()),
                 LocalDate.of(2027, 3, 5)));
-    assertThat(shop.notes).containsOnlyNulls();
+    // Nothing to say may be said with a blank one, but not with a word such as "None".
+    assertThat(shop.notes).hasSize(1).allMatch(it -> it == null || it.isBlank());
     assertThat(shop.labelled)
         .containsExactly(new Shop.Labelled(Shop.NEW_ORDER, Map.of("floor", "two", "color", "red")));
   }

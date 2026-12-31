@@ -33,7 +33,7 @@ class MistralLiveTest extends PresetLiveChecks {
     return model("mistral", "mistral-large-4-0");
   }
 
-  /** It wants a key for that, which Varve has no way to send. */
+  /** It promises to only with a key, which Varve has no way to send. It has done so without. */
   @Override
   boolean promisesToRemember() {
     return false;
