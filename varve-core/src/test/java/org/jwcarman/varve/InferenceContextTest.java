@@ -46,6 +46,7 @@ import org.jwcarman.varve.InferenceResult.Truncated;
 import org.jwcarman.varve.Turn.Result.Answered;
 import org.jwcarman.varve.Turn.Result.Failed;
 import org.jwcarman.varve.Turn.Result.Refused;
+import org.jwcarman.varve.spi.Rendering;
 
 /** What cannot be asked is found out before a vendor is. */
 @DisplayNameGeneration(ReplaceUnderscores.class)

@@ -24,8 +24,8 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import okhttp3.OkHttpClient;
-import org.jwcarman.varve.VendorProperties;
 import org.jwcarman.varve.VendorProperty;
+import org.jwcarman.varve.spi.VendorProperties;
 
 /** What there is to say about one provider that speaks Gemini's API. */
 public final class GeminiProviderConfig {

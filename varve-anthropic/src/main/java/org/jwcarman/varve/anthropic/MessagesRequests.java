@@ -15,9 +15,9 @@
  */
 package org.jwcarman.varve.anthropic;
 
-import static org.jwcarman.varve.Rendering.ambient;
-import static org.jwcarman.varve.Rendering.known;
-import static org.jwcarman.varve.Rendering.written;
+import static org.jwcarman.varve.spi.Rendering.ambient;
+import static org.jwcarman.varve.spi.Rendering.known;
+import static org.jwcarman.varve.spi.Rendering.written;
 
 import com.anthropic.core.JsonValue;
 import com.anthropic.core.ObjectMappers;

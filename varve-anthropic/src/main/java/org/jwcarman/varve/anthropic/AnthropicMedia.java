@@ -25,7 +25,7 @@ import com.anthropic.models.messages.TextBlockParam;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import org.jwcarman.varve.Block.Media;
-import org.jwcarman.varve.Rendering;
+import org.jwcarman.varve.spi.Rendering;
 
 /** What Anthropic can be shown, and how. */
 final class AnthropicMedia {

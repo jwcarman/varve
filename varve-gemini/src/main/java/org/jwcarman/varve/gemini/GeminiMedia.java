@@ -24,7 +24,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.Set;
 import org.jwcarman.varve.Block.Media;
-import org.jwcarman.varve.Rendering;
+import org.jwcarman.varve.spi.Rendering;
 
 /** What Gemini can be shown, whether by a person or by a tool. */
 final class GeminiMedia {

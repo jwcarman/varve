@@ -15,13 +15,13 @@
  */
 package org.jwcarman.varve.openai;
 
-import static org.jwcarman.varve.Rendering.FAILED_TURN;
-import static org.jwcarman.varve.Rendering.ambient;
-import static org.jwcarman.varve.Rendering.joined;
-import static org.jwcarman.varve.Rendering.known;
-import static org.jwcarman.varve.Rendering.omitted;
-import static org.jwcarman.varve.Rendering.said;
-import static org.jwcarman.varve.Rendering.written;
+import static org.jwcarman.varve.spi.Rendering.FAILED_TURN;
+import static org.jwcarman.varve.spi.Rendering.ambient;
+import static org.jwcarman.varve.spi.Rendering.joined;
+import static org.jwcarman.varve.spi.Rendering.known;
+import static org.jwcarman.varve.spi.Rendering.omitted;
+import static org.jwcarman.varve.spi.Rendering.said;
+import static org.jwcarman.varve.spi.Rendering.written;
 
 import com.openai.models.Reasoning;
 import com.openai.models.ReasoningEffort;

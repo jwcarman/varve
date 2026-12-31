@@ -13,9 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.jwcarman.varve;
+package org.jwcarman.varve.spi;
 
 import java.util.regex.Pattern;
+import org.jwcarman.varve.InferenceNarrator;
 
 /**
  * Passes JSON on without the code block that some models put around it. It says the same however

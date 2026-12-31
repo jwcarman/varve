@@ -26,7 +26,7 @@ import org.jwcarman.varve.InferenceNarrator;
 import org.jwcarman.varve.InferenceOptions;
 import org.jwcarman.varve.InferenceProvider;
 import org.jwcarman.varve.InferenceResult;
-import org.jwcarman.varve.Rendering;
+import org.jwcarman.varve.spi.Rendering;
 
 /** Google's Gemini models, through its Interactions API. Google is asked to keep nothing. */
 public final class GeminiProvider implements InferenceProvider, AutoCloseable {

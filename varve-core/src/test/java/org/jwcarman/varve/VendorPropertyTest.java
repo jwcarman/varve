@@ -24,6 +24,7 @@ import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator.ReplaceUnderscores;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.jwcarman.varve.spi.VendorProperties;
 
 /** A value travels as text, whoever set it. */
 @DisplayNameGeneration(ReplaceUnderscores.class)

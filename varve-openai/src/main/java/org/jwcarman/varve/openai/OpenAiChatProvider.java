@@ -34,9 +34,9 @@ import org.jwcarman.varve.InferenceProvider;
 import org.jwcarman.varve.InferenceResult;
 import org.jwcarman.varve.InferenceResult.Failure;
 import org.jwcarman.varve.InferenceResult.Failure.Kind;
-import org.jwcarman.varve.Rendering;
 import org.jwcarman.varve.Usage;
-import org.jwcarman.varve.VendorProperties;
+import org.jwcarman.varve.spi.Rendering;
+import org.jwcarman.varve.spi.VendorProperties;
 
 /** OpenAI's chat completions, which many other servers speak too. */
 public final class OpenAiChatProvider implements InferenceProvider, AutoCloseable {

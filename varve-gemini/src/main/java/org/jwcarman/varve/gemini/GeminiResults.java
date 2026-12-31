@@ -35,8 +35,8 @@ import org.jwcarman.varve.InferenceResult.Failure;
 import org.jwcarman.varve.InferenceResult.Failure.Kind;
 import org.jwcarman.varve.InferenceResult.ToolCalls;
 import org.jwcarman.varve.InferenceResult.Truncated;
-import org.jwcarman.varve.Rendering;
 import org.jwcarman.varve.Usage;
+import org.jwcarman.varve.spi.Rendering;
 
 /** From what came back to what it means. */
 final class GeminiResults {

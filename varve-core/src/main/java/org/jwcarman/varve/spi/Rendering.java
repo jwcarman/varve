@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.jwcarman.varve;
+package org.jwcarman.varve.spi;
 
 import static java.util.regex.Pattern.CASE_INSENSITIVE;
 
@@ -24,11 +24,19 @@ import java.util.Map;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import org.jwcarman.varve.Block;
 import org.jwcarman.varve.Block.Commentary;
 import org.jwcarman.varve.Block.Media;
 import org.jwcarman.varve.Block.Text;
 import org.jwcarman.varve.Block.ToolCall;
 import org.jwcarman.varve.Block.VendorData;
+import org.jwcarman.varve.Exchange;
+import org.jwcarman.varve.InferenceContext;
+import org.jwcarman.varve.InferenceNarrator;
+import org.jwcarman.varve.Schema;
+import org.jwcarman.varve.Section;
+import org.jwcarman.varve.ToolResult;
+import org.jwcarman.varve.Turn;
 
 /** For whoever implements a provider: how what no vendor has a place for is put into words. */
 public final class Rendering {
