@@ -252,7 +252,10 @@ abstract class LiveChecks {
         .singleElement()
         .satisfies(visit -> {
           assertThat(visit.visitor()).isEqualTo(new Showroom.Visitor("KD4821", 4));
-          assertThat(visit.topics()).hasSize(2);
+          // Some take the pattern of @NotBlank for all of the text, and say only a letter.
+          assertThat(visit.topics())
+              .hasSize(2)
+              .allMatch(it -> it.startsWith("chair") || it.startsWith("lamp"));
           assertThat(visit.budget()).isEqualByComparingTo("2500");
           assertThat(visit.wishes()).containsExactly(Map.entry("drink", "tea"));
         });
