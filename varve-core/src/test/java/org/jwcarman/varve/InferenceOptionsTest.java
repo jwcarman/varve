@@ -48,7 +48,7 @@ class InferenceOptionsTest {
     var all =
         PLAIN
             .withToolChoice(ToolChoice.REQUIRED)
-            .withAnswer(SHAPE)
+            .withAnswerSchema(SHAPE)
             .withMaxOutputTokens(100)
             .withProperty(VendorProperty.ofInteger("acme.budget"), 5)
             .withProperty("acme.effort", "low");

@@ -24,8 +24,8 @@ import java.util.Optional;
  * computer or finds out by itself who asks.
  *
  * @param keyProperty where its key usually is
- * @param stateShapes whether its models have to be told the shape of an answer when there are
- *     tools, as its server cannot do both, or some of its models then make up an answer
+ * @param shapeInInstructions whether its models have to be told the shape of an answer when there
+ *     are tools, as its server cannot do both, or some of its models then make up an answer
  */
 record Preset(
     String id,
@@ -33,7 +33,7 @@ record Preset(
     Optional<String> baseUrl,
     String vendor,
     Optional<String> keyProperty,
-    boolean stateShapes,
+    boolean shapeInInstructions,
     Map<String, String> properties) {
 
   /** Each hosted one that has this was measured to accept it. */
@@ -92,14 +92,15 @@ record Preset(
           onThisComputer("lmstudio", "http://localhost:1234/v1"),
           onThisComputer("ollama", "http://localhost:11434/v1"));
 
-  private static Preset likeOpenAi(String id, String baseUrl, String vendor, boolean stateShapes) {
+  private static Preset likeOpenAi(
+      String id, String baseUrl, String vendor, boolean shapeInInstructions) {
     return new Preset(
         id,
         Wire.OPENAI_CHAT,
         Optional.of(baseUrl),
         vendor,
         Optional.of(id + ".api-key"),
-        stateShapes,
+        shapeInInstructions,
         STRICT_TOOLS);
   }
 

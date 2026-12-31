@@ -48,7 +48,7 @@ the repository `https://central.sonatype.com/repository/maven-snapshots/`. Until
 - A `Section`'s kind is lowercase words joined by hyphens.
 - `ToolChoice.ANSWER` keeps showing the tools but asks for an answer. `ToolChoice.REQUIRED` is rejected by newer Claude
   models.
-- `withAnswer(schema)` makes `answer.text()` JSON. Check it: not every server enforces the shape.
+- `withAnswerSchema(schema)` makes `answer.text()` JSON. Check it: not every server enforces the shape.
 - `Schema` and a tool call's `arguments` are JSON as text. Varve has no JSON type in its API.
 - Keep `Block.VendorData` where it was. Only its own vendor reads it, and the others leave it out.
 - Vendor settings are properties, such as `AnthropicProperties.EFFORT` or `"anthropic.effort"`. An unknown name is

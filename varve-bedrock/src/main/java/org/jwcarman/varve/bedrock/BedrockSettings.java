@@ -18,8 +18,8 @@ package org.jwcarman.varve.bedrock;
 import java.util.Map;
 import java.util.Optional;
 import org.jwcarman.varve.InferenceOptions;
-import org.jwcarman.varve.VendorProperties;
 import org.jwcarman.varve.VendorProperty;
+import org.jwcarman.varve.spi.VendorProperties;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

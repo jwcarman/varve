@@ -61,7 +61,6 @@ import org.jwcarman.varve.InferenceResult.Failure;
 import org.jwcarman.varve.InferenceResult.Failure.Kind;
 import org.jwcarman.varve.InferenceResult.Refusal;
 import org.jwcarman.varve.InferenceResult.ToolCalls;
-import org.jwcarman.varve.Rendering;
 import org.jwcarman.varve.Schema;
 import org.jwcarman.varve.Section;
 import org.jwcarman.varve.ToolChoice;
@@ -70,6 +69,7 @@ import org.jwcarman.varve.ToolResult;
 import org.jwcarman.varve.Turn;
 import org.jwcarman.varve.Turn.Result;
 import org.jwcarman.varve.Usage;
+import org.jwcarman.varve.spi.Rendering;
 import org.slf4j.LoggerFactory;
 
 @Timeout(30)
@@ -631,7 +631,8 @@ class GeminiProviderTest {
               HOW_MANY,
               OPTIONS
                   .withMaxOutputTokens(5000)
-                  .withAnswer(new Schema("{\"type\":\"object\",\"additionalProperties\":false}"))
+                  .withAnswerSchema(
+                      new Schema("{\"type\":\"object\",\"additionalProperties\":false}"))
                   .withProperty(GeminiProperties.THINKING_LEVEL, GeminiThinkingLevel.XHIGH)
                   .withProperty(GeminiProperties.THINKING_SUMMARIES, GeminiThinkingSummaries.AUTO)
                   .withProperty(GeminiProperties.SERVICE_TIER, GeminiServiceTier.FLEX));
@@ -705,7 +706,7 @@ class GeminiProviderTest {
   class The_shape_of_an_answer_when_there_are_tools {
 
     private static final InferenceOptions COUNTING =
-        OPTIONS.withAnswer(new Schema("{\"type\":\"object\"}"));
+        OPTIONS.withAnswerSchema(new Schema("{\"type\":\"object\"}"));
     private static final InferenceContext READING = HOW_MANY.withTools(List.of(READ));
     private static final String FENCED = "```json\\n{\\\"count\\\":10}\\n```";
 

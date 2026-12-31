@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.jwcarman.varve;
+package org.jwcarman.varve.spi;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -25,6 +25,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.jwcarman.varve.InferenceNarrator;
 
 /** Some models put a code block around JSON, though they are told not to. */
 @DisplayNameGeneration(ReplaceUnderscores.class)

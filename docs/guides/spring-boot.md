@@ -84,7 +84,7 @@ varve:
 ```
 
 A preset's strict tools and told shapes belong to the API it comes with. If you change its `wire`, set
-`openai.tools.strict` or `state-shapes` yourself.
+`openai.tools.strict` or `shape-in-instructions` yourself.
 
 ## Your own
 
@@ -107,5 +107,5 @@ varve:
 | `region` | only for `bedrock`, which needs it if it is your own |
 | `vendor` | who is really behind it |
 | `timeout` | how long a call may take |
-| `state-shapes` | only for `openai-chat`. On for `openrouter`, `nvidia`, `groq`, `mistral`, `cerebras`, `lmstudio` and `ollama`. See [Vendors](vendors.md#openai). |
+| `shape-in-instructions` | only for `openai-chat`. On for `openrouter`, `nvidia`, `groq`, `mistral`, `cerebras`, `lmstudio` and `ollama`. See [Vendors](vendors.md#openai). |
 | `properties` | the vendor's [properties](vendors.md#properties) |

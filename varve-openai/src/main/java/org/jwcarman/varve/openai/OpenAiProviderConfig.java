@@ -22,8 +22,8 @@ import java.time.Duration;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
-import org.jwcarman.varve.VendorProperties;
 import org.jwcarman.varve.VendorProperty;
+import org.jwcarman.varve.spi.VendorProperties;
 
 /**
  * What there is to say about any provider reached with OpenAI's client.

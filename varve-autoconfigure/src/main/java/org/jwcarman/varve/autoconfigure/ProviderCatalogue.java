@@ -96,7 +96,7 @@ final class ProviderCatalogue {
             own.region(),
             key,
             own.timeout(),
-            own.stateShapes().orElse(asShipped && preset.stateShapes()),
+            own.shapeInInstructions().orElse(asShipped && preset.shapeInInstructions()),
             all));
   }
 
@@ -118,7 +118,7 @@ final class ProviderCatalogue {
         own.region(),
         own.apiKey(),
         own.timeout(),
-        own.stateShapes().orElse(false),
+        own.shapeInInstructions().orElse(false),
         own.properties());
   }
 

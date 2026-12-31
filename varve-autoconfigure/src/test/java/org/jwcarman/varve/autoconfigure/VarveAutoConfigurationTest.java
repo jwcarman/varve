@@ -275,8 +275,10 @@ class VarveAutoConfigurationTest {
             "anthropic.api-key=k", "varve.providers.anthropic.properties.openai.tools.strict=true")
         .run(it ->
             assertThat(it).getFailure().rootCause().hasMessageContaining("openai.tools.strict"));
-    app.withPropertyValues("anthropic.api-key=k", "varve.providers.anthropic.state-shapes=true")
-        .run(it -> assertThat(it).getFailure().rootCause().hasMessageContaining("state-shapes"));
+    app.withPropertyValues(
+            "anthropic.api-key=k", "varve.providers.anthropic.shape-in-instructions=true")
+        .run(it ->
+            assertThat(it).getFailure().rootCause().hasMessageContaining("shape-in-instructions"));
   }
 
   @Test
@@ -341,7 +343,7 @@ class VarveAutoConfigurationTest {
     var context =
         InferenceContext.of("Be brief.", "hi")
             .withTools(List.of(new ToolDescriptor("look", "Looks.", nothing)));
-    var options = InferenceOptions.of("m").withAnswer(nothing);
+    var options = InferenceOptions.of("m").withAnswerSchema(nothing);
     var kept = new CopyOnWriteArrayList<InferenceProvider>();
     try {
       app.withPropertyValues(
@@ -383,7 +385,7 @@ class VarveAutoConfigurationTest {
         none.vendor(),
         none.region(),
         none.timeout(),
-        none.stateShapes(),
+        none.shapeInInstructions(),
         none.properties());
   }
 
@@ -411,7 +413,7 @@ class VarveAutoConfigurationTest {
     "lmstudio, true"
   })
   void whose_models_have_to_be_told_the_shape_of_an_answer(String id, boolean told) {
-    assertThat(Preset.of(id)).get().extracting(Preset::stateShapes).isEqualTo(told);
+    assertThat(Preset.of(id)).get().extracting(Preset::shapeInInstructions).isEqualTo(told);
   }
 
   /** It turns away tools of which only some are strict. */
@@ -424,8 +426,8 @@ class VarveAutoConfigurationTest {
   void what_was_measured_on_one_wire_is_not_assumed_of_another() {
     assertThat(xai(null).properties()).containsExactly(Map.entry("openai.tools.strict", "true"));
     assertThat(xai(Wire.OPENAI_RESPONSES).properties()).isEmpty();
-    assertThat(lmstudio(null).stateShapes()).isTrue();
-    assertThat(lmstudio(Wire.OPENAI_RESPONSES).stateShapes()).isFalse();
+    assertThat(lmstudio(null).shapeInInstructions()).isTrue();
+    assertThat(lmstudio(Wire.OPENAI_RESPONSES).shapeInInstructions()).isFalse();
   }
 
   @Test

@@ -67,7 +67,7 @@ it enforces the shape for everyone.
 
 **What you should do:** check the answer against your shape. Nothing guarantees it when the shape was only
 explained. For a server of your own, turn this on with
-[`stateShapes()`](vendors.md#openai).
+[`shapeInInstructions()`](vendors.md#openai).
 
 ### So does Ollama
 

@@ -19,8 +19,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
-import org.jwcarman.varve.VendorProperties;
 import org.jwcarman.varve.VendorProperty;
+import org.jwcarman.varve.spi.VendorProperties;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

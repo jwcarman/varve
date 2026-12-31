@@ -178,7 +178,7 @@ abstract class LiveChecks {
              "additionalProperties":false}
             """);
 
-    var run = run("What was ordered in order 12, and how many?", options().withAnswer(shape));
+    var run = run("What was ordered in order 12, and how many?", options().withAnswerSchema(shape));
 
     assertThat(shop.lookedUp).containsOnly(12);
     var answer = JsonMapper.shared().readTree(run.answer().text());

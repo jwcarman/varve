@@ -15,11 +15,11 @@
  */
 package org.jwcarman.varve.bedrock;
 
-import static org.jwcarman.varve.Rendering.SHAPE_REMINDER;
-import static org.jwcarman.varve.Rendering.ambient;
-import static org.jwcarman.varve.Rendering.joined;
-import static org.jwcarman.varve.Rendering.known;
-import static org.jwcarman.varve.Rendering.written;
+import static org.jwcarman.varve.spi.Rendering.SHAPE_REMINDER;
+import static org.jwcarman.varve.spi.Rendering.ambient;
+import static org.jwcarman.varve.spi.Rendering.joined;
+import static org.jwcarman.varve.spi.Rendering.known;
+import static org.jwcarman.varve.spi.Rendering.written;
 
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -41,12 +41,12 @@ import org.jwcarman.varve.Block.VendorData;
 import org.jwcarman.varve.Exchange;
 import org.jwcarman.varve.InferenceContext;
 import org.jwcarman.varve.InferenceOptions;
-import org.jwcarman.varve.Rendering;
 import org.jwcarman.varve.Schema;
 import org.jwcarman.varve.ToolChoice;
 import org.jwcarman.varve.ToolResult;
 import org.jwcarman.varve.Turn;
 import org.jwcarman.varve.Turn.Result;
+import org.jwcarman.varve.spi.Rendering;
 import software.amazon.awssdk.core.document.Document;
 import software.amazon.awssdk.services.bedrockruntime.model.CachePointBlock;
 import software.amazon.awssdk.services.bedrockruntime.model.CachePointType;
@@ -129,8 +129,8 @@ final class ConverseRequests {
     // With an enforced shape, every other model that was tried made up an answer instead of calling
     // a tool, or wrote something that was not in that shape.
     boolean states = !tools.isEmpty() && !claude();
-    this.stated = options.answer().filter(_ -> states);
-    this.enforced = options.answer().filter(_ -> !states);
+    this.stated = options.answerSchema().filter(_ -> states);
+    this.enforced = options.answerSchema().filter(_ -> !states);
   }
 
   private boolean claude() {

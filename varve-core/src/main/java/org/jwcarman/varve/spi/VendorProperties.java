@@ -13,13 +13,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.jwcarman.varve;
+package org.jwcarman.varve.spi;
 
 import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import org.jwcarman.varve.InferenceOptions;
+import org.jwcarman.varve.VendorProperty;
 
 /** For whoever implements a provider: what every one of them does with properties. */
 public final class VendorProperties {

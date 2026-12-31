@@ -15,13 +15,13 @@
  */
 package org.jwcarman.varve.openai;
 
-import static org.jwcarman.varve.Rendering.FAILED_TURN;
-import static org.jwcarman.varve.Rendering.ambient;
-import static org.jwcarman.varve.Rendering.joined;
-import static org.jwcarman.varve.Rendering.known;
-import static org.jwcarman.varve.Rendering.omitted;
-import static org.jwcarman.varve.Rendering.said;
-import static org.jwcarman.varve.Rendering.written;
+import static org.jwcarman.varve.spi.Rendering.FAILED_TURN;
+import static org.jwcarman.varve.spi.Rendering.ambient;
+import static org.jwcarman.varve.spi.Rendering.joined;
+import static org.jwcarman.varve.spi.Rendering.known;
+import static org.jwcarman.varve.spi.Rendering.omitted;
+import static org.jwcarman.varve.spi.Rendering.said;
+import static org.jwcarman.varve.spi.Rendering.written;
 
 import com.openai.models.Reasoning;
 import com.openai.models.ReasoningEffort;
@@ -80,7 +80,7 @@ record ResponsesRequests(String vendor, OpenAiSettings settings) {
     } else if (options.toolChoice() == ToolChoice.ANSWER && !context.tools().isEmpty()) {
       params.toolChoice(ToolChoiceOptions.NONE);
     }
-    options.answer().ifPresent(shape -> params.text(enforced(shape)));
+    options.answerSchema().ifPresent(shape -> params.text(enforced(shape)));
     options.maxOutputTokens().ifPresent(params::maxOutputTokens);
     // Only if asked for: a model that cannot reason turns away anything said about it.
     if (settings.effort().isPresent() || settings.summary().isPresent()) {

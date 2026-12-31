@@ -33,7 +33,7 @@ import org.jwcarman.varve.InferenceResult;
 import org.jwcarman.varve.InferenceResult.Failure;
 import org.jwcarman.varve.InferenceResult.Failure.Kind;
 import org.jwcarman.varve.Usage;
-import org.jwcarman.varve.VendorProperties;
+import org.jwcarman.varve.spi.VendorProperties;
 
 /**
  * OpenAI's Responses API. Unlike chat completions it gives the model back its own private

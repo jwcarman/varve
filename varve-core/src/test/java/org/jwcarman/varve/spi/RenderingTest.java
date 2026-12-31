@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.jwcarman.varve;
+package org.jwcarman.varve.spi;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -26,6 +26,10 @@ import org.jwcarman.varve.Block.Media;
 import org.jwcarman.varve.Block.Text;
 import org.jwcarman.varve.Block.ToolCall;
 import org.jwcarman.varve.Block.VendorData;
+import org.jwcarman.varve.InferenceContext;
+import org.jwcarman.varve.Schema;
+import org.jwcarman.varve.Section;
+import org.jwcarman.varve.ToolResult;
 
 /** How what no vendor has a place for is put into words. */
 @DisplayNameGeneration(ReplaceUnderscores.class)

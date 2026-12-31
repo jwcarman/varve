@@ -51,7 +51,6 @@ import org.jwcarman.varve.InferenceResult.Failure.Kind;
 import org.jwcarman.varve.InferenceResult.Refusal;
 import org.jwcarman.varve.InferenceResult.ToolCalls;
 import org.jwcarman.varve.InferenceResult.Truncated;
-import org.jwcarman.varve.Rendering;
 import org.jwcarman.varve.Schema;
 import org.jwcarman.varve.Section;
 import org.jwcarman.varve.ToolChoice;
@@ -60,6 +59,7 @@ import org.jwcarman.varve.ToolResult;
 import org.jwcarman.varve.Turn;
 import org.jwcarman.varve.Turn.Result;
 import org.jwcarman.varve.Usage;
+import org.jwcarman.varve.spi.Rendering;
 
 @Timeout(30)
 @DisplayNameGeneration(ReplaceUnderscores.class)
@@ -438,7 +438,7 @@ class OpenAiChatProviderTest {
 
     @Test
     void includes_answering_in_a_shape_the_vendor_enforces() throws Exception {
-      var body = sent(HOW_MANY, OPTIONS.withAnswer(COUNT));
+      var body = sent(HOW_MANY, OPTIONS.withAnswerSchema(COUNT));
       assertThat(body.at("/response_format/json_schema/strict").asBoolean()).isTrue();
       assertThat(body.at("/response_format/json_schema/schema/required/0").asText())
           .isEqualTo("count");
@@ -453,11 +453,11 @@ class OpenAiChatProviderTest {
       private static final Text BARE = new Text("{\"count\":10}");
 
       private final InferenceContext reading = HOW_MANY.withTools(List.of(READ));
-      private final InferenceOptions counting = OPTIONS.withAnswer(COUNT);
+      private final InferenceOptions counting = OPTIONS.withAnswerSchema(COUNT);
 
       private JsonNode told(InferenceContext context, InferenceOptions options) throws Exception {
         try (var vendor = new FakeOpenAi(it -> respond(it, 200, whole(TEN, "stop")))) {
-          OpenAiChatProvider.of(it -> it.client(vendor.client).stateShapes())
+          OpenAiChatProvider.of(it -> it.client(vendor.client).shapeInInstructions())
               .infer(context, options);
           return vendor.received.getFirst();
         }
@@ -501,7 +501,7 @@ class OpenAiChatProviderTest {
       @ValueSource(strings = {"stop", "length"})
       void and_a_code_block_around_it_is_taken_away(String reason) throws Exception {
         try (var vendor = new FakeOpenAi(it -> respond(it, 200, whole(FENCED, reason)))) {
-          var stating = OpenAiChatProvider.of(it -> it.client(vendor.client).stateShapes());
+          var stating = OpenAiChatProvider.of(it -> it.client(vendor.client).shapeInInstructions());
           assertThat(stating.infer(reading, counting))
               .isEqualTo(
                   reason.equals("stop")
@@ -523,7 +523,7 @@ class OpenAiChatProviderTest {
                     USED,
                     "[DONE]"))) {
           var page = new Page();
-          OpenAiChatProvider.of(it -> it.client(vendor.client).stateShapes())
+          OpenAiChatProvider.of(it -> it.client(vendor.client).shapeInInstructions())
               .infer(reading, OPTIONS, page);
           assertThat(page.heard).containsExactly("```json");
         }
@@ -541,7 +541,8 @@ class OpenAiChatProviderTest {
                     USED,
                     "[DONE]"))) {
           var page = new Page();
-          var provider = OpenAiChatProvider.of(it -> it.client(vendor.client).stateShapes());
+          var provider =
+              OpenAiChatProvider.of(it -> it.client(vendor.client).shapeInInstructions());
           assertThat(provider.infer(reading, counting, page))
               .isEqualTo(new Answer(List.of(BARE), USAGE));
           assertThat(page.heard).containsExactly("{\"count\":", "10}");

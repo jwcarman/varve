@@ -26,7 +26,7 @@ import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 class OllamaLiveTest extends PresetLiveChecks {
 
   private static final boolean TOLD =
-      !"false".equals(System.getProperty("live.ollama.state-shapes"));
+      !"false".equals(System.getProperty("live.ollama.shape-in-instructions"));
 
   OllamaLiveTest() {
     super("ollama", "");
@@ -35,7 +35,10 @@ class OllamaLiveTest extends PresetLiveChecks {
   @Override
   Map<String, Object> settings() {
     return Map.of(
-        "varve.providers.ollama.enabled", true, "varve.providers.ollama.state-shapes", TOLD);
+        "varve.providers.ollama.enabled",
+        true,
+        "varve.providers.ollama.shape-in-instructions",
+        TOLD);
   }
 
   @Override

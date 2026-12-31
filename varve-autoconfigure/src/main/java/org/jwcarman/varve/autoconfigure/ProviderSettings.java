@@ -36,7 +36,7 @@ record ProviderSettings(
     @DefaultValue Optional<String> vendor,
     @DefaultValue Optional<String> region,
     @DefaultValue Optional<Duration> timeout,
-    @DefaultValue Optional<Boolean> stateShapes,
+    @DefaultValue Optional<Boolean> shapeInInstructions,
     @DefaultValue Map<String, String> properties) {
 
   static final ProviderSettings NONE =

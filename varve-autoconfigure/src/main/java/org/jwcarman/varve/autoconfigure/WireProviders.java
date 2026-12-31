@@ -35,9 +35,9 @@ final class WireProviders {
   private WireProviders() {}
 
   static InferenceProvider build(ResolvedProvider provider) {
-    if (provider.stateShapes() && provider.wire() != Wire.OPENAI_CHAT) {
+    if (provider.shapeInInstructions() && provider.wire() != Wire.OPENAI_CHAT) {
       throw new IllegalStateException(
-          "%s.%s.state-shapes is only for %s, not %s"
+          "%s.%s.shape-in-instructions is only for %s, not %s"
               .formatted(
                   ProviderCatalogue.PREFIX, provider.id(), Wire.OPENAI_CHAT, provider.wire()));
     }
@@ -60,8 +60,8 @@ final class WireProviders {
     static InferenceProvider chat(ResolvedProvider provider) {
       return OpenAiChatProvider.of(it -> {
         configure(it, provider);
-        if (provider.stateShapes()) {
-          it.stateShapes();
+        if (provider.shapeInInstructions()) {
+          it.shapeInInstructions();
         }
       });
     }

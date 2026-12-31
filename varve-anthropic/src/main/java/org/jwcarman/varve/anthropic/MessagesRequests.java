@@ -15,9 +15,9 @@
  */
 package org.jwcarman.varve.anthropic;
 
-import static org.jwcarman.varve.Rendering.ambient;
-import static org.jwcarman.varve.Rendering.known;
-import static org.jwcarman.varve.Rendering.written;
+import static org.jwcarman.varve.spi.Rendering.ambient;
+import static org.jwcarman.varve.spi.Rendering.known;
+import static org.jwcarman.varve.spi.Rendering.written;
 
 import com.anthropic.core.JsonValue;
 import com.anthropic.core.ObjectMappers;
@@ -165,11 +165,11 @@ record MessagesRequests(AnthropicSettings settings) {
       params.toolChoice(ToolChoiceAny.builder().build());
     }
     thinking(context).ifPresent(params::thinking);
-    if (options.answer().isPresent() || settings.effort().isPresent()) {
+    if (options.answerSchema().isPresent() || settings.effort().isPresent()) {
       var output = OutputConfig.builder();
       settings.effort().ifPresent(it -> output.effort(OutputConfig.Effort.of(sent(it))));
       options
-          .answer()
+          .answerSchema()
           .ifPresent(it ->
               output.format(
                   JsonOutputFormat.builder()

@@ -34,9 +34,9 @@ import org.jwcarman.varve.InferenceProvider;
 import org.jwcarman.varve.InferenceResult;
 import org.jwcarman.varve.InferenceResult.Failure;
 import org.jwcarman.varve.InferenceResult.Failure.Kind;
-import org.jwcarman.varve.Rendering;
 import org.jwcarman.varve.Usage;
-import org.jwcarman.varve.VendorProperties;
+import org.jwcarman.varve.spi.Rendering;
+import org.jwcarman.varve.spi.VendorProperties;
 
 /** OpenAI's chat completions, which many other servers speak too. */
 public final class OpenAiChatProvider implements InferenceProvider, AutoCloseable {
@@ -46,17 +46,17 @@ public final class OpenAiChatProvider implements InferenceProvider, AutoCloseabl
 
   private final OpenAiProviderConfig.Connection connection;
   private final String vendor;
-  private final boolean stateShapes;
+  private final boolean shapeInInstructions;
   private final Map<String, String> properties;
 
   OpenAiChatProvider(
       OpenAiProviderConfig.Connection connection,
       String vendor,
-      boolean stateShapes,
+      boolean shapeInInstructions,
       Map<String, String> properties) {
     this.connection = connection;
     this.vendor = vendor;
-    this.stateShapes = stateShapes;
+    this.shapeInInstructions = shapeInInstructions;
     this.properties = properties;
   }
 
@@ -135,7 +135,7 @@ public final class OpenAiChatProvider implements InferenceProvider, AutoCloseabl
 
   /** Without tools there is nothing that enforcing it could get in the way of. */
   private boolean statesShape(InferenceContext context, InferenceOptions options) {
-    return stateShapes && options.answer().isPresent() && !context.tools().isEmpty();
+    return shapeInInstructions && options.answerSchema().isPresent() && !context.tools().isEmpty();
   }
 
   /** Puts the pieces back together. */

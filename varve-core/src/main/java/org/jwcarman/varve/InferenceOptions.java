@@ -26,21 +26,21 @@ import java.util.OptionalInt;
  * How to run the model. Everything the model gets to know is in the {@link InferenceContext}.
  *
  * @param model as its vendor names it
- * @param answer the shape its answer must have, or none for ordinary prose
+ * @param answerSchema the shape its answer must have, or none for ordinary prose
  * @param properties what only one vendor has a setting for. It may hold those of several, since
  *     each reads only its own.
  */
 public record InferenceOptions(
     String model,
     ToolChoice toolChoice,
-    Optional<Schema> answer,
+    Optional<Schema> answerSchema,
     OptionalInt maxOutputTokens,
     Map<String, String> properties) {
 
   public InferenceOptions {
     Check.required(model, "a model");
     Objects.requireNonNull(toolChoice, "toolChoice");
-    Objects.requireNonNull(answer, "answer");
+    Objects.requireNonNull(answerSchema, "answerSchema");
     Objects.requireNonNull(maxOutputTokens, "maxOutputTokens");
     properties.forEach((name, value) -> {
       VendorProperty.requirePrefix(name);
@@ -55,15 +55,15 @@ public record InferenceOptions(
   }
 
   public InferenceOptions withToolChoice(ToolChoice choice) {
-    return new InferenceOptions(model, choice, answer, maxOutputTokens, properties);
+    return new InferenceOptions(model, choice, answerSchema, maxOutputTokens, properties);
   }
 
-  public InferenceOptions withAnswer(Schema shape) {
+  public InferenceOptions withAnswerSchema(Schema shape) {
     return new InferenceOptions(model, toolChoice, Optional.of(shape), maxOutputTokens, properties);
   }
 
   public InferenceOptions withMaxOutputTokens(int most) {
-    return new InferenceOptions(model, toolChoice, answer, OptionalInt.of(most), properties);
+    return new InferenceOptions(model, toolChoice, answerSchema, OptionalInt.of(most), properties);
   }
 
   public <T> InferenceOptions withProperty(VendorProperty<T> property, T value) {
@@ -74,6 +74,6 @@ public record InferenceOptions(
   public InferenceOptions withProperty(String name, String value) {
     Map<String, String> more = new LinkedHashMap<>(properties);
     more.put(name, value);
-    return new InferenceOptions(model, toolChoice, answer, maxOutputTokens, more);
+    return new InferenceOptions(model, toolChoice, answerSchema, maxOutputTokens, more);
   }
 }
