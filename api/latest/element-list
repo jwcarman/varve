@@ -1,0 +1,13 @@
+org.jwcarman.varve
+org.jwcarman.varve.anthropic
+org.jwcarman.varve.autoconfigure
+org.jwcarman.varve.bedrock
+org.jwcarman.varve.gemini
+org.jwcarman.varve.jackson
+org.jwcarman.varve.jackson.mixins
+org.jwcarman.varve.jackson2
+org.jwcarman.varve.openai
+org.jwcarman.varve.spi
+org.jwcarman.varve.tool
+org.jwcarman.varve.tool.annotation
+org.jwcarman.varve.tool.mcp
