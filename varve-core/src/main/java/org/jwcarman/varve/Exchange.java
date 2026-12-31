@@ -42,7 +42,11 @@ public record Exchange(
     }
   }
 
-  Exchange withAmbient(List<Section> now) {
+  /**
+   * How things were at the time, in place of whatever it had. For the newest one, {@link
+   * Turn#withAmbient} does this.
+   */
+  public Exchange withAmbient(List<Section> now) {
     return new Exchange(request, results, now);
   }
 

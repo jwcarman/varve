@@ -19,6 +19,25 @@ var provider =
 `fromEnv()` uses what the vendor's client finds in the environment. `client(...)` uses a client you have
 already made, which you also close.
 
+## Which client each one needs
+
+Each module is built and tested with one version of its vendor's Java client:
+
+| Module | Client | Version |
+|---|---|---|
+| `varve-openai` | `com.openai:openai-java` | 5.12.1 |
+| `varve-anthropic` | `com.anthropic:anthropic-java` | 3.27.0 |
+| `varve-gemini` | `com.google.genai:google-genai` | 2.12.0 |
+| `varve-bedrock` | `software.amazon.awssdk:bedrockruntime` | 2.61.8 |
+
+Maven brings that one, unless your own build manages the client's version. An older one may compile and then
+fail on every call with an error such as `NoSuchFieldError`, so do not go below this. Try a newer one before
+you rely on it. `varve-bom` does not manage them. To see which you have:
+
+```bash
+mvn dependency:tree -Dincludes=com.openai,com.anthropic,com.google.genai,software.amazon.awssdk
+```
+
 ## Properties
 
 What only one vendor has a setting for is a property. Set it on a provider for every call, or on
