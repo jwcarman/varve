@@ -13,12 +13,12 @@ classPath:
 - {name: org.jwcarman.varve.Customizer, hash: 2195674281, hierarchicalHash: 82df54a9}
 - {name: org.jwcarman.varve.Exchange, hash: 440666793, hierarchicalHash: 1a440aa9}
 - {name: org.jwcarman.varve.InferenceContext, hash: 1157171327, hierarchicalHash: 44f9087f}
-- {name: org.jwcarman.varve.InferenceContextTest, hash: 3477125640, hierarchicalHash: cf40ba08}
-- {name: org.jwcarman.varve.InferenceContextTest$A_refused_turn, hash: 2328473865, hierarchicalHash: 15a0a6b11}
-- {name: org.jwcarman.varve.InferenceContextTest$Listening, hash: 3273650323, hierarchicalHash: 19260aa9b}
+- {name: org.jwcarman.varve.InferenceContextTest, hash: 1955052311, hierarchicalHash: 7487bb17}
+- {name: org.jwcarman.varve.InferenceContextTest$A_refused_turn, hash: 3930566962, hierarchicalHash: 15ecf6c49}
+- {name: org.jwcarman.varve.InferenceContextTest$Listening, hash: 3364614298, hierarchicalHash: 13d13abb1}
 - {name: org.jwcarman.varve.InferenceNarrator, hash: 2082233032, hierarchicalHash: 7c1c5ac8}
-- {name: org.jwcarman.varve.InferenceOptions, hash: 2534885853, hierarchicalHash: 971749dd}
-- {name: org.jwcarman.varve.InferenceOptionsTest, hash: 1887641305, hierarchicalHash: 70831ed9}
+- {name: org.jwcarman.varve.InferenceOptions, hash: 1035096290, hierarchicalHash: 3db250e2}
+- {name: org.jwcarman.varve.InferenceOptionsTest, hash: 2085560624, hierarchicalHash: 7c4f2130}
 - {name: org.jwcarman.varve.InferenceProvider, hash: 1769318561, hierarchicalHash: 6975a8a1}
 - {name: org.jwcarman.varve.InferenceResult, hash: 1189329693, hierarchicalHash: 46e3bb1d}
 - {name: org.jwcarman.varve.InferenceResult$Answer, hash: 4138628030, hierarchicalHash: 13d922edb}
@@ -27,8 +27,6 @@ classPath:
 - {name: org.jwcarman.varve.InferenceResult$Refusal, hash: 2723994295, hierarchicalHash: e94095d4}
 - {name: org.jwcarman.varve.InferenceResult$ToolCalls, hash: 2162378081, hierarchicalHash: c7c7007e}
 - {name: org.jwcarman.varve.InferenceResult$Truncated, hash: 2355264779, hierarchicalHash: d3463828}
-- {name: org.jwcarman.varve.Rendering, hash: 1589791673, hierarchicalHash: 5ec24bb9}
-- {name: org.jwcarman.varve.RenderingTest, hash: 792770200, hierarchicalHash: 2f40b698}
 - {name: org.jwcarman.varve.Schema, hash: 3196473737, hierarchicalHash: be865189}
 - {name: org.jwcarman.varve.Section, hash: 3709886658, hierarchicalHash: dd2060c2}
 - {name: org.jwcarman.varve.ToolChoice, hash: 354544280, hierarchicalHash: 1521ea98}
@@ -39,18 +37,21 @@ classPath:
 - {name: org.jwcarman.varve.Turn$Result$Answered, hash: 4236191613, hierarchicalHash: 13fc89615}
 - {name: org.jwcarman.varve.Turn$Result$Failed, hash: 3884861452, hierarchicalHash: 12ad7b6a4}
 - {name: org.jwcarman.varve.Turn$Result$Refused, hash: 4031204192, hierarchicalHash: 13390b9f8}
-- {name: org.jwcarman.varve.Unfenced, hash: 374314903, hierarchicalHash: 164f9797}
-- {name: org.jwcarman.varve.Unfenced$Place, hash: 4215867203, hierarchicalHash: 111989eda}
-- {name: org.jwcarman.varve.UnfencedTest, hash: 2237276842, hierarchicalHash: 855a22aa}
-- {name: org.jwcarman.varve.UnfencedTest$1, hash: 2721485475, hierarchicalHash: 12790b54d}
 - {name: org.jwcarman.varve.Usage, hash: 4068621485, hierarchicalHash: f2823cad}
-- {name: org.jwcarman.varve.VendorProperties, hash: 13959815, hierarchicalHash: d50287}
 - {name: org.jwcarman.varve.VendorProperty, hash: 297605356, hierarchicalHash: 11bd18ec}
-- {name: org.jwcarman.varve.VendorPropertyTest, hash: 1682301911, hierarchicalHash: 6445e3d7}
-- {name: org.jwcarman.varve.VendorPropertyTest$Effort, hash: 3663930549, hierarchicalHash: 13ea9088c}
-- {name: org.jwcarman.varve.VendorPropertyTest$For_whoever_implements_a_provider, hash: 1856214317,
-  hierarchicalHash: d2e97904}
+- {name: org.jwcarman.varve.VendorPropertyTest, hash: 3516392447, hierarchicalHash: d197e3ff}
+- {name: org.jwcarman.varve.VendorPropertyTest$Effort, hash: 3736872124, hierarchicalHash: 1b05408bb}
+- {name: org.jwcarman.varve.VendorPropertyTest$For_whoever_implements_a_provider, hash: 2118686399,
+  hierarchicalHash: 14fe07abe}
 - {name: org.jwcarman.varve.WhatIsSaidTest, hash: 2472968793, hierarchicalHash: '93668259'}
+- {name: org.jwcarman.varve.spi.Rendering, hash: 750014982, hierarchicalHash: 2cb45206}
+- {name: org.jwcarman.varve.spi.RenderingTest, hash: 2715138961, hierarchicalHash: a1d5bb91}
+- {name: org.jwcarman.varve.spi.Unfenced, hash: 1227726260, hierarchicalHash: 492d9db4}
+- {name: org.jwcarman.varve.spi.Unfenced$Place, hash: 2629243332, hierarchicalHash: e5e4af78}
+- {name: org.jwcarman.varve.spi.UnfencedTest, hash: 3748276800, hierarchicalHash: df6a2a40}
+- {name: org.jwcarman.varve.spi.UnfencedTest$1, hash: 3632437795, hierarchicalHash: 1b7ecc463}
+- {name: org.jwcarman.varve.spi.VendorProperties, hash: 134219179, hierarchicalHash: 80005ab}
+- {name: org.jwcarman.varve.spi.package-info, hash: 487465446, hierarchicalHash: 1d0e21e6}
 files:
 - name: Block.java
   classes:
@@ -65,7 +66,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:the_text_of_an_answer_is_only_the_answer()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 129
       method: requireSomething
       methodDesc: (Ljava/lang/String;)V
@@ -75,7 +76,7 @@ files:
       killingTest: org.jwcarman.varve.WhatIsSaidTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.WhatIsSaidTest]/[method:text_is_never_empty()]
       killingTestClass: org.jwcarman.varve.WhatIsSaidTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
   - name: org.jwcarman.varve.Block$Commentary
     mutants:
     - line: 52
@@ -85,7 +86,7 @@ files:
       indexes: [8]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
   - name: org.jwcarman.varve.Block$Media
     mutants:
     - line: 100
@@ -97,7 +98,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:what_is_private_or_large_stays_out_of_the_logs()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 100
       method: <init>
       methodDesc: (Ljava/lang/String;Ljava/lang/String;Ljava/util/Optional;)V
@@ -107,7 +108,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:what_is_private_or_large_stays_out_of_the_logs()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 103
       method: <init>
       methodDesc: (Ljava/lang/String;Ljava/lang/String;Ljava/util/Optional;)V
@@ -117,7 +118,7 @@ files:
       killingTest: org.jwcarman.varve.WhatIsSaidTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.WhatIsSaidTest]/[method:a_picture_has_a_type_and_something_in_it()]
       killingTestClass: org.jwcarman.varve.WhatIsSaidTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 103
       method: <init>
       methodDesc: (Ljava/lang/String;Ljava/lang/String;Ljava/util/Optional;)V
@@ -127,7 +128,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:what_is_private_or_large_stays_out_of_the_logs()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 110
       method: of
       methodDesc: (Ljava/lang/String;[B)Lorg/jwcarman/varve/Block$Media;
@@ -137,7 +138,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:what_is_private_or_large_stays_out_of_the_logs()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 114
       method: named
       methodDesc: (Ljava/lang/String;)Lorg/jwcarman/varve/Block$Media;
@@ -147,7 +148,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:what_is_private_or_large_stays_out_of_the_logs()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 119
       method: toString
       methodDesc: ()Ljava/lang/String;
@@ -177,7 +178,7 @@ files:
       killingTest: org.jwcarman.varve.WhatIsSaidTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.WhatIsSaidTest]/[method:text_is_never_empty()]
       killingTestClass: org.jwcarman.varve.WhatIsSaidTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
   - name: org.jwcarman.varve.Block$ToolCall
     mutants:
     - line: 64
@@ -187,7 +188,7 @@ files:
       indexes: [9]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 65
       method: <init>
       methodDesc: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
@@ -195,7 +196,7 @@ files:
       indexes: [14]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
   - name: org.jwcarman.varve.Block$VendorData
     mutants:
     - line: 77
@@ -204,7 +205,8 @@ files:
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [9]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest]
+      coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
+        org.jwcarman.varve.spi.RenderingTest]
     - line: 83
       method: toString
       methodDesc: ()Ljava/lang/String;
@@ -225,7 +227,8 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:the_text_of_an_answer_is_only_the_answer()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.InferenceOptionsTest,
-        org.jwcarman.varve.RenderingTest, org.jwcarman.varve.VendorPropertyTest, org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.RenderingTest, org.jwcarman.varve.VendorPropertyTest, org.jwcarman.varve.WhatIsSaidTest,
+        org.jwcarman.varve.spi.RenderingTest]
     - line: 30
       method: required
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)V
@@ -235,7 +238,8 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:the_text_of_an_answer_is_only_the_answer()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.InferenceOptionsTest,
-        org.jwcarman.varve.RenderingTest, org.jwcarman.varve.VendorPropertyTest, org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.RenderingTest, org.jwcarman.varve.VendorPropertyTest, org.jwcarman.varve.WhatIsSaidTest,
+        org.jwcarman.varve.spi.RenderingTest]
     - line: 40
       method: textOf
       methodDesc: (Ljava/util/List;)Ljava/lang/String;
@@ -375,7 +379,7 @@ files:
       indexes: [9]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 61
       method: <init>
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lorg/jwcarman/varve/Turn;)V
@@ -385,7 +389,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:tools_are_told_apart_by_name()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 61
       method: <init>
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lorg/jwcarman/varve/Turn;)V
@@ -395,7 +399,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:tools_are_told_apart_by_name()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 64
       method: <init>
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lorg/jwcarman/varve/Turn;)V
@@ -405,7 +409,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:only_the_active_turn_is_still_going()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 64
       method: lambda$new$0
       methodDesc: (Lorg/jwcarman/varve/Turn;)Z
@@ -433,7 +437,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:only_the_active_turn_is_still_going()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 68
       method: <init>
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lorg/jwcarman/varve/Turn;)V
@@ -443,7 +447,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:tools_are_told_apart_by_name()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 77
       method: lambda$withoutRefused$0
       methodDesc: (Lorg/jwcarman/varve/Turn;)Z
@@ -471,7 +475,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[nested-class:A_refused_turn]/[method:is_mentioned_once_without_what_was_said()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 80
       method: withoutRefused
       methodDesc: (Ljava/util/List;)Ljava/util/List;
@@ -481,7 +485,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[nested-class:A_refused_turn]/[method:is_mentioned_once_without_what_was_said()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 80
       method: withoutRefused
       methodDesc: (Ljava/util/List;)Ljava/util/List;
@@ -491,7 +495,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[nested-class:A_refused_turn]/[method:is_mentioned_once_without_what_was_said()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 82
       method: withoutRefused
       methodDesc: (Ljava/util/List;)Ljava/util/List;
@@ -510,7 +514,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:only_the_active_turn_is_still_going()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 93
       method: of
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Lorg/jwcarman/varve/InferenceContext;
@@ -520,7 +524,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:tools_are_told_apart_by_name()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 99
       method: with
       methodDesc: (Lorg/jwcarman/varve/Exchange;)Lorg/jwcarman/varve/InferenceContext;
@@ -563,18 +567,19 @@ files:
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [19]
       status: KILLED
-      killingTest: org.jwcarman.varve.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.RenderingTest]/[method:what_is_known_is_the_state_and_then_the_memory()]
-      killingTestClass: org.jwcarman.varve.RenderingTest
-      coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest]
+      killingTest: org.jwcarman.varve.spi.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.RenderingTest]/[method:what_is_known_is_the_state_and_then_the_memory()]
+      killingTestClass: org.jwcarman.varve.spi.RenderingTest
+      coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
+        org.jwcarman.varve.spi.RenderingTest]
     - line: 119
       method: withMemory
       methodDesc: (Ljava/util/List;)Lorg/jwcarman/varve/InferenceContext;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [19]
       status: KILLED
-      killingTest: org.jwcarman.varve.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.RenderingTest]/[method:what_is_known_is_the_state_and_then_the_memory()]
-      killingTestClass: org.jwcarman.varve.RenderingTest
-      coveringTestClasses: [org.jwcarman.varve.RenderingTest]
+      killingTest: org.jwcarman.varve.spi.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.RenderingTest]/[method:what_is_known_is_the_state_and_then_the_memory()]
+      killingTestClass: org.jwcarman.varve.spi.RenderingTest
+      coveringTestClasses: [org.jwcarman.varve.RenderingTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 123
       method: withActiveTurn
       methodDesc: (Lorg/jwcarman/varve/Turn;)Lorg/jwcarman/varve/InferenceContext;
@@ -650,7 +655,7 @@ files:
       killingTestClass: org.jwcarman.varve.InferenceOptionsTest
       coveringTestClasses: [org.jwcarman.varve.InferenceOptionsTest]
     - line: 62
-      method: withAnswer
+      method: withAnswerSchema
       methodDesc: (Lorg/jwcarman/varve/Schema;)Lorg/jwcarman/varve/InferenceOptions;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [16]
@@ -816,45 +821,45 @@ files:
       coveringTestClasses: [org.jwcarman.varve.WhatIsSaidTest]
 - name: Rendering.java
   classes:
-  - name: org.jwcarman.varve.Rendering
+  - name: org.jwcarman.varve.spi.Rendering
     mutants:
-    - line: 67
+    - line: 75
       method: written
       methodDesc: (Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [18]
       status: KILLED
-      killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:a_text_cannot_break_out_of_its_tag()]
-      killingTestClass: org.jwcarman.varve.InferenceContextTest
-      coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest]
-    - line: 69
+      killingTest: org.jwcarman.varve.spi.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.RenderingTest]/[method:what_is_known_is_the_state_and_then_the_memory()]
+      killingTestClass: org.jwcarman.varve.spi.RenderingTest
+      coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.spi.RenderingTest]
+    - line: 77
       method: lambda$written$0
       methodDesc: (Ljava/lang/String;Lorg/jwcarman/varve/Section;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [31]
       status: KILLED
-      killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:a_text_cannot_break_out_of_its_tag()]
-      killingTestClass: org.jwcarman.varve.InferenceContextTest
-      coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest]
-    - line: 75
+      killingTest: org.jwcarman.varve.spi.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.RenderingTest]/[method:what_is_known_is_the_state_and_then_the_memory()]
+      killingTestClass: org.jwcarman.varve.spi.RenderingTest
+      coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.spi.RenderingTest]
+    - line: 83
       method: inert
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [8]
       status: KILLED
-      killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:a_text_cannot_break_out_of_its_tag()]
-      killingTestClass: org.jwcarman.varve.InferenceContextTest
-      coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest]
-    - line: 80
+      killingTest: org.jwcarman.varve.spi.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.RenderingTest]/[method:what_is_known_is_the_state_and_then_the_memory()]
+      killingTestClass: org.jwcarman.varve.spi.RenderingTest
+      coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.spi.RenderingTest]
+    - line: 88
       method: known
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [20]
       status: KILLED
-      killingTest: org.jwcarman.varve.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.RenderingTest]/[method:what_is_known_is_the_state_and_then_the_memory()]
-      killingTestClass: org.jwcarman.varve.RenderingTest
-      coveringTestClasses: [org.jwcarman.varve.RenderingTest]
-    - line: 90
+      killingTest: org.jwcarman.varve.spi.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.RenderingTest]/[method:what_is_known_is_the_state_and_then_the_memory()]
+      killingTestClass: org.jwcarman.varve.spi.RenderingTest
+      coveringTestClasses: [org.jwcarman.varve.spi.RenderingTest]
+    - line: 98
       method: ambient
       methodDesc: (Lorg/jwcarman/varve/Turn;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -863,7 +868,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:only_what_has_changed_is_said_again()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
-    - line: 92
+    - line: 100
       method: lambda$ambient$0
       methodDesc: (Ljava/util/Map;Ljava/util/List;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -872,7 +877,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:only_what_has_changed_is_said_again()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
-    - line: 100
+    - line: 108
       method: news
       methodDesc: (Ljava/util/List;Ljava/util/Map;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -881,7 +886,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:only_what_has_changed_is_said_again()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
-    - line: 100
+    - line: 108
       method: news
       methodDesc: (Ljava/util/List;Ljava/util/Map;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -890,7 +895,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:only_what_has_changed_is_said_again()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
-    - line: 104
+    - line: 112
       method: news
       methodDesc: (Ljava/util/List;Ljava/util/Map;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -899,168 +904,168 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:only_what_has_changed_is_said_again()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest]
-    - line: 109
+    - line: 117
       method: joined
       methodDesc: ([Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [11]
       status: KILLED
-      killingTest: org.jwcarman.varve.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.RenderingTest]/[method:what_is_known_is_the_state_and_then_the_memory()]
-      killingTestClass: org.jwcarman.varve.RenderingTest
-      coveringTestClasses: [org.jwcarman.varve.RenderingTest]
-    - line: 109
+      killingTest: org.jwcarman.varve.spi.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.RenderingTest]/[method:what_is_known_is_the_state_and_then_the_memory()]
+      killingTestClass: org.jwcarman.varve.spi.RenderingTest
+      coveringTestClasses: [org.jwcarman.varve.spi.RenderingTest]
+    - line: 117
       method: lambda$joined$0
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [5]
       status: KILLED
-      killingTest: org.jwcarman.varve.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.RenderingTest]/[method:what_is_known_is_the_state_and_then_the_memory()]
-      killingTestClass: org.jwcarman.varve.RenderingTest
-      coveringTestClasses: [org.jwcarman.varve.RenderingTest]
-    - line: 109
+      killingTest: org.jwcarman.varve.spi.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.RenderingTest]/[method:what_is_known_is_the_state_and_then_the_memory()]
+      killingTestClass: org.jwcarman.varve.spi.RenderingTest
+      coveringTestClasses: [org.jwcarman.varve.spi.RenderingTest]
+    - line: 117
       method: lambda$joined$0
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
       indexes: [13]
       status: KILLED
-      killingTest: org.jwcarman.varve.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.RenderingTest]/[method:nothing_known_is_nothing_said()]
-      killingTestClass: org.jwcarman.varve.RenderingTest
-      coveringTestClasses: [org.jwcarman.varve.RenderingTest]
-    - line: 117
+      killingTest: org.jwcarman.varve.spi.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.RenderingTest]/[method:nothing_known_is_nothing_said()]
+      killingTestClass: org.jwcarman.varve.spi.RenderingTest
+      coveringTestClasses: [org.jwcarman.varve.spi.RenderingTest]
+    - line: 125
       method: shape
       methodDesc: (Lorg/jwcarman/varve/Schema;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [10]
       status: KILLED
-      killingTest: org.jwcarman.varve.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.RenderingTest]/[method:a_shape_is_told_whole()]
-      killingTestClass: org.jwcarman.varve.RenderingTest
-      coveringTestClasses: [org.jwcarman.varve.RenderingTest]
-    - line: 128
+      killingTest: org.jwcarman.varve.spi.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.RenderingTest]/[method:a_shape_is_told_whole()]
+      killingTestClass: org.jwcarman.varve.spi.RenderingTest
+      coveringTestClasses: [org.jwcarman.varve.spi.RenderingTest]
+    - line: 136
       method: unfenced
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [16]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[test-template:leaves_everything_else_alone(java.lang.String)]/[test-template-invocation:#7]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 129
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[test-template:leaves_everything_else_alone(java.lang.String)]/[test-template-invocation:#5]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 137
       method: unfenced
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [21]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[test-template:leaves_everything_else_alone(java.lang.String)]/[test-template-invocation:#7]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 134
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[test-template:leaves_everything_else_alone(java.lang.String)]/[test-template-invocation:#5]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 142
       method: unfenced
       methodDesc: (Lorg/jwcarman/varve/InferenceNarrator;)Lorg/jwcarman/varve/InferenceNarrator;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [7]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[test-template:says_nothing_if_there_is_nothing_in_it(java.lang.String)]/[test-template-invocation:#1]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 139
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[test-template:says_nothing_if_there_is_nothing_in_it(java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 147
       method: omitted
       methodDesc: (Lorg/jwcarman/varve/Block$Media;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [17]
       status: KILLED
-      killingTest: org.jwcarman.varve.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.RenderingTest]/[method:what_cannot_be_shown_is_mentioned()]
-      killingTestClass: org.jwcarman.varve.RenderingTest
-      coveringTestClasses: [org.jwcarman.varve.RenderingTest]
-    - line: 148
+      killingTest: org.jwcarman.varve.spi.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.RenderingTest]/[method:what_cannot_be_shown_is_mentioned()]
+      killingTestClass: org.jwcarman.varve.spi.RenderingTest
+      coveringTestClasses: [org.jwcarman.varve.spi.RenderingTest]
+    - line: 156
       method: said
       methodDesc: (Ljava/util/List;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [16]
       status: KILLED
-      killingTest: org.jwcarman.varve.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.RenderingTest]/[method:only_what_was_said_aloud_is_repeated()]
-      killingTestClass: org.jwcarman.varve.RenderingTest
-      coveringTestClasses: [org.jwcarman.varve.RenderingTest]
-    - line: 150
+      killingTest: org.jwcarman.varve.spi.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.RenderingTest]/[method:what_cannot_be_shown_is_mentioned()]
+      killingTestClass: org.jwcarman.varve.spi.RenderingTest
+      coveringTestClasses: [org.jwcarman.varve.spi.RenderingTest]
+    - line: 158
       method: lambda$said$0
       methodDesc: (Lorg/jwcarman/varve/Block;Ljava/util/function/Consumer;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
       indexes: [16]
       status: KILLED
-      killingTest: org.jwcarman.varve.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.RenderingTest]/[method:only_what_was_said_aloud_is_repeated()]
-      killingTestClass: org.jwcarman.varve.RenderingTest
-      coveringTestClasses: [org.jwcarman.varve.RenderingTest]
-    - line: 151
+      killingTest: org.jwcarman.varve.spi.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.RenderingTest]/[method:what_cannot_be_shown_is_mentioned()]
+      killingTestClass: org.jwcarman.varve.spi.RenderingTest
+      coveringTestClasses: [org.jwcarman.varve.spi.RenderingTest]
+    - line: 159
       method: lambda$said$0
       methodDesc: (Lorg/jwcarman/varve/Block;Ljava/util/function/Consumer;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [43]
       status: KILLED
-      killingTest: org.jwcarman.varve.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.RenderingTest]/[method:only_what_was_said_aloud_is_repeated()]
-      killingTestClass: org.jwcarman.varve.RenderingTest
-      coveringTestClasses: [org.jwcarman.varve.RenderingTest]
-    - line: 152
+      killingTest: org.jwcarman.varve.spi.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.RenderingTest]/[method:what_cannot_be_shown_is_mentioned()]
+      killingTestClass: org.jwcarman.varve.spi.RenderingTest
+      coveringTestClasses: [org.jwcarman.varve.spi.RenderingTest]
+    - line: 160
       method: lambda$said$0
       methodDesc: (Lorg/jwcarman/varve/Block;Ljava/util/function/Consumer;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [63]
       status: KILLED
-      killingTest: org.jwcarman.varve.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.RenderingTest]/[method:only_what_was_said_aloud_is_repeated()]
-      killingTestClass: org.jwcarman.varve.RenderingTest
-      coveringTestClasses: [org.jwcarman.varve.RenderingTest]
-    - line: 153
+      killingTest: org.jwcarman.varve.spi.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.RenderingTest]/[method:only_what_was_said_aloud_is_repeated()]
+      killingTestClass: org.jwcarman.varve.spi.RenderingTest
+      coveringTestClasses: [org.jwcarman.varve.spi.RenderingTest]
+    - line: 161
       method: lambda$said$0
       methodDesc: (Lorg/jwcarman/varve/Block;Ljava/util/function/Consumer;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [75]
       status: KILLED
-      killingTest: org.jwcarman.varve.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.RenderingTest]/[method:what_cannot_be_shown_is_mentioned()]
-      killingTestClass: org.jwcarman.varve.RenderingTest
-      coveringTestClasses: [org.jwcarman.varve.RenderingTest]
-    - line: 154
+      killingTest: org.jwcarman.varve.spi.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.RenderingTest]/[method:what_cannot_be_shown_is_mentioned()]
+      killingTestClass: org.jwcarman.varve.spi.RenderingTest
+      coveringTestClasses: [org.jwcarman.varve.spi.RenderingTest]
+    - line: 162
       method: lambda$said$0
       methodDesc: (Lorg/jwcarman/varve/Block;Ljava/util/function/Consumer;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [82]
       status: KILLED
-      killingTest: org.jwcarman.varve.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.RenderingTest]/[method:only_what_was_said_aloud_is_repeated()]
-      killingTestClass: org.jwcarman.varve.RenderingTest
-      coveringTestClasses: [org.jwcarman.varve.RenderingTest]
-    - line: 154
+      killingTest: org.jwcarman.varve.spi.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.RenderingTest]/[method:only_what_was_said_aloud_is_repeated()]
+      killingTestClass: org.jwcarman.varve.spi.RenderingTest
+      coveringTestClasses: [org.jwcarman.varve.spi.RenderingTest]
+    - line: 162
       method: lambda$said$0
       methodDesc: (Lorg/jwcarman/varve/Block;Ljava/util/function/Consumer;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [88]
       status: KILLED
-      killingTest: org.jwcarman.varve.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.RenderingTest]/[method:only_what_was_said_aloud_is_repeated()]
-      killingTestClass: org.jwcarman.varve.RenderingTest
-      coveringTestClasses: [org.jwcarman.varve.RenderingTest]
-    - line: 164
+      killingTest: org.jwcarman.varve.spi.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.RenderingTest]/[method:only_what_was_said_aloud_is_repeated()]
+      killingTestClass: org.jwcarman.varve.spi.RenderingTest
+      coveringTestClasses: [org.jwcarman.varve.spi.RenderingTest]
+    - line: 172
       method: said
       methodDesc: (Lorg/jwcarman/varve/ToolResult;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [5]
       status: KILLED
-      killingTest: org.jwcarman.varve.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.RenderingTest]/[method:a_tool_that_failed_says_so()]
-      killingTestClass: org.jwcarman.varve.RenderingTest
-      coveringTestClasses: [org.jwcarman.varve.RenderingTest]
-    - line: 164
+      killingTest: org.jwcarman.varve.spi.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.RenderingTest]/[method:a_tool_that_failed_says_so()]
+      killingTestClass: org.jwcarman.varve.spi.RenderingTest
+      coveringTestClasses: [org.jwcarman.varve.spi.RenderingTest]
+    - line: 172
       method: said
       methodDesc: (Lorg/jwcarman/varve/ToolResult;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [5]
       status: KILLED
-      killingTest: org.jwcarman.varve.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.RenderingTest]/[method:a_tool_that_failed_says_so()]
-      killingTestClass: org.jwcarman.varve.RenderingTest
-      coveringTestClasses: [org.jwcarman.varve.RenderingTest]
-    - line: 164
+      killingTest: org.jwcarman.varve.spi.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.RenderingTest]/[method:a_tool_that_failed_says_so()]
+      killingTestClass: org.jwcarman.varve.spi.RenderingTest
+      coveringTestClasses: [org.jwcarman.varve.spi.RenderingTest]
+    - line: 172
       method: said
       methodDesc: (Lorg/jwcarman/varve/ToolResult;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [18]
       status: KILLED
-      killingTest: org.jwcarman.varve.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.RenderingTest]/[method:a_tool_that_failed_says_so()]
-      killingTestClass: org.jwcarman.varve.RenderingTest
-      coveringTestClasses: [org.jwcarman.varve.RenderingTest]
+      killingTest: org.jwcarman.varve.spi.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.RenderingTest]/[method:a_tool_that_failed_says_so()]
+      killingTestClass: org.jwcarman.varve.spi.RenderingTest
+      coveringTestClasses: [org.jwcarman.varve.spi.RenderingTest]
 - name: Schema.java
   classes:
   - name: org.jwcarman.varve.Schema
@@ -1074,7 +1079,7 @@ files:
       killingTest: org.jwcarman.varve.WhatIsSaidTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.WhatIsSaidTest]/[method:text_is_never_empty()]
       killingTestClass: org.jwcarman.varve.WhatIsSaidTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.InferenceOptionsTest,
-        org.jwcarman.varve.RenderingTest, org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.RenderingTest, org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
 - name: Section.java
   classes:
   - name: org.jwcarman.varve.Section
@@ -1088,7 +1093,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:a_kind_cannot_break_out_of_its_tag()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 31
       method: <init>
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)V
@@ -1098,7 +1103,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:what_is_ambient_stays_with_what_was_newest_at_the_time()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 34
       method: <init>
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)V
@@ -1106,7 +1111,7 @@ files:
       indexes: [25]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
 - name: ToolDescriptor.java
   classes:
   - name: org.jwcarman.varve.ToolDescriptor
@@ -1145,7 +1150,7 @@ files:
       indexes: [9]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 38
       method: text
       methodDesc: ()Ljava/lang/String;
@@ -1164,17 +1169,17 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:what_the_model_said_while_asking_keeps_its_order()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 42
       method: of
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;Ljava/lang/String;)Lorg/jwcarman/varve/ToolResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [6]
       status: KILLED
-      killingTest: org.jwcarman.varve.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.RenderingTest]/[method:a_tool_that_failed_says_so()]
-      killingTestClass: org.jwcarman.varve.RenderingTest
+      killingTest: org.jwcarman.varve.spi.RenderingTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.RenderingTest]/[method:a_tool_that_failed_says_so()]
+      killingTestClass: org.jwcarman.varve.spi.RenderingTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 42
       method: of
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;Ljava/lang/String;)Lorg/jwcarman/varve/ToolResult;
@@ -1184,7 +1189,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:every_call_needs_exactly_one_result()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 46
       method: of
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;Ljava/util/List;)Lorg/jwcarman/varve/ToolResult;
@@ -1194,7 +1199,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:every_call_needs_exactly_one_result()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 50
       method: failed
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;Ljava/lang/String;)Lorg/jwcarman/varve/ToolResult;
@@ -1204,7 +1209,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:every_call_needs_exactly_one_result()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
 - name: Turn.java
   classes:
   - name: org.jwcarman.varve.Turn
@@ -1218,7 +1223,7 @@ files:
       killingTest: org.jwcarman.varve.WhatIsSaidTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.WhatIsSaidTest]/[method:a_turn_begins_with_something()]
       killingTestClass: org.jwcarman.varve.WhatIsSaidTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 41
       method: <init>
       methodDesc: (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Optional;)V
@@ -1228,7 +1233,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:tools_are_told_apart_by_name()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 51
       method: of
       methodDesc: (Ljava/lang/String;)Lorg/jwcarman/varve/Turn;
@@ -1238,7 +1243,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:tools_are_told_apart_by_name()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 56
       method: of
       methodDesc: (Ljava/util/List;)Lorg/jwcarman/varve/Turn;
@@ -1248,7 +1253,7 @@ files:
       killingTest: org.jwcarman.varve.InferenceContextTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.InferenceContextTest]/[method:tools_are_told_apart_by_name()]
       killingTestClass: org.jwcarman.varve.InferenceContextTest
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.RenderingTest,
-        org.jwcarman.varve.WhatIsSaidTest]
+        org.jwcarman.varve.WhatIsSaidTest, org.jwcarman.varve.spi.RenderingTest]
     - line: 60
       method: with
       methodDesc: (Lorg/jwcarman/varve/Exchange;)Lorg/jwcarman/varve/Turn;
@@ -1341,252 +1346,243 @@ files:
       coveringTestClasses: [org.jwcarman.varve.WhatIsSaidTest]
 - name: Unfenced.java
   classes:
-  - name: org.jwcarman.varve.Unfenced
+  - name: org.jwcarman.varve.spi.Unfenced
     mutants:
-    - line: 47
+    - line: 48
       method: thinking
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [6]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[method:holds_back_only_what_may_be_a_fence_and_passes_thoughts_on()]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 54
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[method:holds_back_only_what_may_be_a_fence_and_passes_thoughts_on()]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 55
       method: text
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [18]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[test-template:says_nothing_if_there_is_nothing_in_it(java.lang.String)]/[test-template-invocation:#2]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 54
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[test-template:says_nothing_if_there_is_nothing_in_it(java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 55
       method: text
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [18]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[test-template:leaves_everything_else_alone(java.lang.String)]/[test-template-invocation:#7]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 55
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[test-template:leaves_everything_else_alone(java.lang.String)]/[test-template-invocation:#5]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 56
       method: text
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [25]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[test-template:says_nothing_if_there_is_nothing_in_it(java.lang.String)]/[test-template-invocation:#2]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 55
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[test-template:says_nothing_if_there_is_nothing_in_it(java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 56
       method: text
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [25]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[test-template:leaves_everything_else_alone(java.lang.String)]/[test-template-invocation:#7]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 60
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[test-template:leaves_everything_else_alone(java.lang.String)]/[test-template-invocation:#5]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 61
       method: text
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [46]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[test-template:takes_the_code_block_away(java.lang.String,
-        java.lang.String)]/[test-template-invocation:#6]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 60
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[method:holds_back_only_what_may_be_a_fence_and_passes_thoughts_on()]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 61
       method: text
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [46]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[test-template:leaves_everything_else_alone(java.lang.String)]/[test-template-invocation:#7]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 61
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[test-template:leaves_everything_else_alone(java.lang.String)]/[test-template-invocation:#5]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 62
       method: text
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [60]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[test-template:takes_the_code_block_away(java.lang.String,
-        java.lang.String)]/[test-template-invocation:#6]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 61
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[method:holds_back_only_what_may_be_a_fence_and_passes_thoughts_on()]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 62
       method: text
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [60]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[test-template:leaves_everything_else_alone(java.lang.String)]/[test-template-invocation:#7]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 63
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[test-template:leaves_everything_else_alone(java.lang.String)]/[test-template-invocation:#5]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 64
       method: text
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [78]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[method:holds_back_only_what_may_be_a_fence_and_passes_thoughts_on()]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 63
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[method:holds_back_only_what_may_be_a_fence_and_passes_thoughts_on()]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 64
       method: text
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [78]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[test-template:leaves_everything_else_alone(java.lang.String)]/[test-template-invocation:#7]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 69
-      method: text
-      methodDesc: (Ljava/lang/String;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [103]
-      status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[test-template:leaves_everything_else_alone(java.lang.String)]/[test-template-invocation:#7]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 69
-      method: text
-      methodDesc: (Ljava/lang/String;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [103]
-      status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[method:holds_back_only_what_may_be_a_fence_and_passes_thoughts_on()]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[test-template:leaves_everything_else_alone(java.lang.String)]/[test-template-invocation:#6]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
     - line: 70
+      method: text
+      methodDesc: (Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [103]
+      status: KILLED
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[test-template:leaves_everything_else_alone(java.lang.String)]/[test-template-invocation:#5]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 70
+      method: text
+      methodDesc: (Ljava/lang/String;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [103]
+      status: KILLED
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[method:holds_back_only_what_may_be_a_fence_and_passes_thoughts_on()]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 71
       method: text
       methodDesc: (Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [109]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[test-template:leaves_everything_else_alone(java.lang.String)]/[test-template-invocation:#7]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 76
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[test-template:leaves_everything_else_alone(java.lang.String)]/[test-template-invocation:#5]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 77
       method: beforeFence
       methodDesc: (Ljava/lang/String;)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
       indexes: [12]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[test-template:takes_the_code_block_away(java.lang.String,
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[test-template:takes_the_code_block_away(java.lang.String,
         java.lang.String)]/[test-template-invocation:#6]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 76
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 77
       method: beforeFence
       methodDesc: (Ljava/lang/String;)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
       indexes: [12]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[method:holds_back_only_what_may_be_a_fence_and_passes_thoughts_on()]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 76
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[method:holds_back_only_what_may_be_a_fence_and_passes_thoughts_on()]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 77
       method: beforeFence
       methodDesc: (Ljava/lang/String;)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
       indexes: [16]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[test-template:takes_the_code_block_away(java.lang.String,
-        java.lang.String)]/[test-template-invocation:#6]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 76
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[method:holds_back_only_what_may_be_a_fence_and_passes_thoughts_on()]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 77
       method: beforeFence
       methodDesc: (Ljava/lang/String;)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [19]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[method:holds_back_only_what_may_be_a_fence_and_passes_thoughts_on()]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 76
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[method:holds_back_only_what_may_be_a_fence_and_passes_thoughts_on()]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 77
       method: beforeFence
       methodDesc: (Ljava/lang/String;)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [19]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[test-template:takes_the_code_block_away(java.lang.String,
-        java.lang.String)]/[test-template-invocation:#6]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 79
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[method:holds_back_only_what_may_be_a_fence_and_passes_thoughts_on()]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 80
       method: beforeFence
       methodDesc: (Ljava/lang/String;)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
       indexes: [30]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[test-template:takes_the_code_block_away(java.lang.String,
-        java.lang.String)]/[test-template-invocation:#6]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 84
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[method:holds_back_only_what_may_be_a_fence_and_passes_thoughts_on()]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 85
       method: beforeSpace
       methodDesc: (Ljava/lang/String;I)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
       indexes: [9]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[test-template:takes_the_code_block_away(java.lang.String,
-        java.lang.String)]/[test-template-invocation:#6]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 84
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[method:holds_back_only_what_may_be_a_fence_and_passes_thoughts_on()]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 85
       method: beforeSpace
       methodDesc: (Ljava/lang/String;I)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
       indexes: [9]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[method:holds_back_only_what_may_be_a_fence_and_passes_thoughts_on()]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 84
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[method:holds_back_only_what_may_be_a_fence_and_passes_thoughts_on()]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 85
       method: beforeSpace
       methodDesc: (Ljava/lang/String;I)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
       indexes: [13]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[test-template:takes_the_code_block_away(java.lang.String,
-        java.lang.String)]/[test-template-invocation:#6]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 84
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[method:holds_back_only_what_may_be_a_fence_and_passes_thoughts_on()]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 85
       method: beforeSpace
       methodDesc: (Ljava/lang/String;I)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [16]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[method:holds_back_only_what_may_be_a_fence_and_passes_thoughts_on()]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 84
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[method:holds_back_only_what_may_be_a_fence_and_passes_thoughts_on()]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 85
       method: beforeSpace
       methodDesc: (Ljava/lang/String;I)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [16]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[test-template:takes_the_code_block_away(java.lang.String,
-        java.lang.String)]/[test-template-invocation:#6]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
-    - line: 87
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[method:holds_back_only_what_may_be_a_fence_and_passes_thoughts_on()]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
+    - line: 88
       method: beforeSpace
       methodDesc: (Ljava/lang/String;I)I
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
       indexes: [25]
       status: KILLED
-      killingTest: org.jwcarman.varve.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.UnfencedTest]/[test-template:takes_the_code_block_away(java.lang.String,
-        java.lang.String)]/[test-template-invocation:#6]
-      killingTestClass: org.jwcarman.varve.UnfencedTest
-      coveringTestClasses: [org.jwcarman.varve.UnfencedTest]
+      killingTest: org.jwcarman.varve.spi.UnfencedTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.spi.UnfencedTest]/[method:holds_back_only_what_may_be_a_fence_and_passes_thoughts_on()]
+      killingTestClass: org.jwcarman.varve.spi.UnfencedTest
+      coveringTestClasses: [org.jwcarman.varve.spi.UnfencedTest]
 - name: Usage.java
   classes:
   - name: org.jwcarman.varve.Usage
@@ -1609,9 +1605,9 @@ files:
       coveringTestClasses: [org.jwcarman.varve.InferenceContextTest, org.jwcarman.varve.WhatIsSaidTest]
 - name: VendorProperties.java
   classes:
-  - name: org.jwcarman.varve.VendorProperties
+  - name: org.jwcarman.varve.spi.VendorProperties
     mutants:
-    - line: 32
+    - line: 34
       method: merged
       methodDesc: (Ljava/util/Map;Lorg/jwcarman/varve/InferenceOptions;)Ljava/util/Map;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -1620,7 +1616,7 @@ files:
       killingTest: org.jwcarman.varve.VendorPropertyTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.VendorPropertyTest]/[nested-class:For_whoever_implements_a_provider]/[method:a_call_has_the_last_word()]
       killingTestClass: org.jwcarman.varve.VendorPropertyTest
       coveringTestClasses: [org.jwcarman.varve.VendorPropertyTest]
-    - line: 33
+    - line: 35
       method: merged
       methodDesc: (Ljava/util/Map;Lorg/jwcarman/varve/InferenceOptions;)Ljava/util/Map;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -1629,7 +1625,7 @@ files:
       killingTest: org.jwcarman.varve.VendorPropertyTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.VendorPropertyTest]/[nested-class:For_whoever_implements_a_provider]/[method:a_call_has_the_last_word()]
       killingTestClass: org.jwcarman.varve.VendorPropertyTest
       coveringTestClasses: [org.jwcarman.varve.VendorPropertyTest]
-    - line: 39
+    - line: 41
       method: unsupported
       methodDesc: (Ljava/util/Map;Ljava/lang/String;Ljava/util/Collection;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -1638,7 +1634,7 @@ files:
       killingTest: org.jwcarman.varve.VendorPropertyTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.VendorPropertyTest]/[nested-class:For_whoever_implements_a_provider]/[method:only_its_own_that_nobody_knows_are_unsupported()]
       killingTestClass: org.jwcarman.varve.VendorPropertyTest
       coveringTestClasses: [org.jwcarman.varve.VendorPropertyTest]
-    - line: 40
+    - line: 42
       method: lambda$unsupported$0
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -1647,7 +1643,7 @@ files:
       killingTest: org.jwcarman.varve.VendorPropertyTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.VendorPropertyTest]/[nested-class:For_whoever_implements_a_provider]/[method:only_its_own_that_nobody_knows_are_unsupported()]
       killingTestClass: org.jwcarman.varve.VendorPropertyTest
       coveringTestClasses: [org.jwcarman.varve.VendorPropertyTest]
-    - line: 40
+    - line: 42
       method: lambda$unsupported$0
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1656,7 +1652,7 @@ files:
       killingTest: org.jwcarman.varve.VendorPropertyTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.VendorPropertyTest]/[nested-class:For_whoever_implements_a_provider]/[method:only_its_own_that_nobody_knows_are_unsupported()]
       killingTestClass: org.jwcarman.varve.VendorPropertyTest
       coveringTestClasses: [org.jwcarman.varve.VendorPropertyTest]
-    - line: 41
+    - line: 43
       method: lambda$unsupported$1
       methodDesc: (Ljava/util/Collection;Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -1665,7 +1661,7 @@ files:
       killingTest: org.jwcarman.varve.VendorPropertyTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.VendorPropertyTest]/[nested-class:For_whoever_implements_a_provider]/[method:only_its_own_that_nobody_knows_are_unsupported()]
       killingTestClass: org.jwcarman.varve.VendorPropertyTest
       coveringTestClasses: [org.jwcarman.varve.VendorPropertyTest]
-    - line: 41
+    - line: 43
       method: lambda$unsupported$1
       methodDesc: (Ljava/util/Collection;Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1674,7 +1670,7 @@ files:
       killingTest: org.jwcarman.varve.VendorPropertyTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.VendorPropertyTest]/[nested-class:For_whoever_implements_a_provider]/[method:only_its_own_that_nobody_knows_are_unsupported()]
       killingTestClass: org.jwcarman.varve.VendorPropertyTest
       coveringTestClasses: [org.jwcarman.varve.VendorPropertyTest]
-    - line: 41
+    - line: 43
       method: lambda$unsupported$2
       methodDesc: (Ljava/lang/String;Lorg/jwcarman/varve/VendorProperty;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -1683,7 +1679,7 @@ files:
       killingTest: org.jwcarman.varve.VendorPropertyTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.VendorPropertyTest]/[nested-class:For_whoever_implements_a_provider]/[method:only_its_own_that_nobody_knows_are_unsupported()]
       killingTestClass: org.jwcarman.varve.VendorPropertyTest
       coveringTestClasses: [org.jwcarman.varve.VendorPropertyTest]
-    - line: 41
+    - line: 43
       method: lambda$unsupported$2
       methodDesc: (Ljava/lang/String;Lorg/jwcarman/varve/VendorProperty;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1692,7 +1688,7 @@ files:
       killingTest: org.jwcarman.varve.VendorPropertyTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.VendorPropertyTest]/[nested-class:For_whoever_implements_a_provider]/[method:only_its_own_that_nobody_knows_are_unsupported()]
       killingTestClass: org.jwcarman.varve.VendorPropertyTest
       coveringTestClasses: [org.jwcarman.varve.VendorPropertyTest]
-    - line: 48
+    - line: 50
       method: lambda$requireOwn$0
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1701,7 +1697,7 @@ files:
       killingTest: org.jwcarman.varve.VendorPropertyTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.VendorPropertyTest]/[nested-class:For_whoever_implements_a_provider]/[method:those_of_another_vendor_are_a_mistake()]
       killingTestClass: org.jwcarman.varve.VendorPropertyTest
       coveringTestClasses: [org.jwcarman.varve.VendorPropertyTest]
-    - line: 48
+    - line: 50
       method: lambda$requireOwn$0
       methodDesc: (Ljava/lang/String;Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1710,7 +1706,7 @@ files:
       killingTest: org.jwcarman.varve.VendorPropertyTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.VendorPropertyTest]/[nested-class:For_whoever_implements_a_provider]/[method:those_of_another_vendor_are_a_mistake()]
       killingTestClass: org.jwcarman.varve.VendorPropertyTest
       coveringTestClasses: [org.jwcarman.varve.VendorPropertyTest]
-    - line: 50
+    - line: 52
       method: requireOwn
       methodDesc: (Ljava/util/Map;Ljava/lang/String;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator

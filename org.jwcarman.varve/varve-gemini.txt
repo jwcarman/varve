@@ -14,7 +14,7 @@ classPath:
 - {name: org.jwcarman.varve.Exchange, hash: 440666793, hierarchicalHash: 1a440aa9}
 - {name: org.jwcarman.varve.InferenceContext, hash: 1157171327, hierarchicalHash: 44f9087f}
 - {name: org.jwcarman.varve.InferenceNarrator, hash: 2082233032, hierarchicalHash: 7c1c5ac8}
-- {name: org.jwcarman.varve.InferenceOptions, hash: 2534885853, hierarchicalHash: 971749dd}
+- {name: org.jwcarman.varve.InferenceOptions, hash: 1035096290, hierarchicalHash: 3db250e2}
 - {name: org.jwcarman.varve.InferenceProvider, hash: 1769318561, hierarchicalHash: 6975a8a1}
 - {name: org.jwcarman.varve.InferenceResult, hash: 1189329693, hierarchicalHash: 46e3bb1d}
 - {name: org.jwcarman.varve.InferenceResult$Answer, hash: 4138628030, hierarchicalHash: 13d922edb}
@@ -23,7 +23,6 @@ classPath:
 - {name: org.jwcarman.varve.InferenceResult$Refusal, hash: 2723994295, hierarchicalHash: e94095d4}
 - {name: org.jwcarman.varve.InferenceResult$ToolCalls, hash: 2162378081, hierarchicalHash: c7c7007e}
 - {name: org.jwcarman.varve.InferenceResult$Truncated, hash: 2355264779, hierarchicalHash: d3463828}
-- {name: org.jwcarman.varve.Rendering, hash: 1589791673, hierarchicalHash: 5ec24bb9}
 - {name: org.jwcarman.varve.Schema, hash: 3196473737, hierarchicalHash: be865189}
 - {name: org.jwcarman.varve.Section, hash: 3709886658, hierarchicalHash: dd2060c2}
 - {name: org.jwcarman.varve.ToolChoice, hash: 354544280, hierarchicalHash: 1521ea98}
@@ -34,41 +33,38 @@ classPath:
 - {name: org.jwcarman.varve.Turn$Result$Answered, hash: 4236191613, hierarchicalHash: 13fc89615}
 - {name: org.jwcarman.varve.Turn$Result$Failed, hash: 3884861452, hierarchicalHash: 12ad7b6a4}
 - {name: org.jwcarman.varve.Turn$Result$Refused, hash: 4031204192, hierarchicalHash: 13390b9f8}
-- {name: org.jwcarman.varve.Unfenced, hash: 374314903, hierarchicalHash: 164f9797}
-- {name: org.jwcarman.varve.Unfenced$Place, hash: 4215867203, hierarchicalHash: 111989eda}
 - {name: org.jwcarman.varve.Usage, hash: 4068621485, hierarchicalHash: f2823cad}
-- {name: org.jwcarman.varve.VendorProperties, hash: 13959815, hierarchicalHash: d50287}
 - {name: org.jwcarman.varve.VendorProperty, hash: 297605356, hierarchicalHash: 11bd18ec}
 - {name: org.jwcarman.varve.gemini.FakeGemini, hash: 1806872981, hierarchicalHash: 6bb2b195}
 - {name: org.jwcarman.varve.gemini.FakeGemini$Reply, hash: 1937337896, hierarchicalHash: df2c1fbd}
 - {name: org.jwcarman.varve.gemini.GeminiFailures, hash: 3533456699, hierarchicalHash: d29c453b}
-- {name: org.jwcarman.varve.gemini.GeminiMedia, hash: 120935274, hierarchicalHash: 735536a}
-- {name: org.jwcarman.varve.gemini.GeminiMedia$Shown, hash: 670664474, hierarchicalHash: 2f2eda84}
+- {name: org.jwcarman.varve.gemini.GeminiMedia, hash: 2261144809, hierarchicalHash: 86c654e9}
+- {name: org.jwcarman.varve.gemini.GeminiMedia$Shown, hash: 670664474, hierarchicalHash: aebfdc03}
 - {name: org.jwcarman.varve.gemini.GeminiMedia$Shown$Document, hash: 4252878962, hierarchicalHash: 125774f8c}
 - {name: org.jwcarman.varve.gemini.GeminiMedia$Shown$Image, hash: 4208049169, hierarchicalHash: 122cb432b}
 - {name: org.jwcarman.varve.gemini.GeminiMedia$Shown$Words, hash: 2636627056, hierarchicalHash: c521438a}
 - {name: org.jwcarman.varve.gemini.GeminiProperties, hash: 300528525, hierarchicalHash: 11e9b38d}
-- {name: org.jwcarman.varve.gemini.GeminiProvider, hash: 2413004794, hierarchicalHash: 8fd387fa}
-- {name: org.jwcarman.varve.gemini.GeminiProviderConfig, hash: 3271394339, hierarchicalHash: c2fd8423}
+- {name: org.jwcarman.varve.gemini.GeminiProvider, hash: 1982105977, hierarchicalHash: '76248979'}
+- {name: org.jwcarman.varve.gemini.GeminiProviderConfig, hash: 2940175778, hierarchicalHash: af3f85a2}
 - {name: org.jwcarman.varve.gemini.GeminiProviderTest, hash: 3174107158, hierarchicalHash: bd310816}
-- {name: org.jwcarman.varve.gemini.GeminiProviderTest$A_reply_that_makes_no_sense, hash: 1080361117,
-  hierarchicalHash: fd9608b3}
+- {name: org.jwcarman.varve.gemini.GeminiProviderTest$A_reply_that_makes_no_sense, hash: 2571239355,
+  hierarchicalHash: 1567307d1}
 - {name: org.jwcarman.varve.gemini.GeminiProviderTest$Listening, hash: 2788667870, hierarchicalHash: 16368b9f4}
 - {name: org.jwcarman.varve.gemini.GeminiProviderTest$Listening$1, hash: 2115972383,
   hierarchicalHash: 12456defd}
 - {name: org.jwcarman.varve.gemini.GeminiProviderTest$Page, hash: 913529753, hierarchicalHash: f3a463af}
-- {name: org.jwcarman.varve.gemini.GeminiProviderTest$Settings, hash: 2675693495, hierarchicalHash: 15cacdfcd}
+- {name: org.jwcarman.varve.gemini.GeminiProviderTest$Settings, hash: 1816648270, hierarchicalHash: '12978e264'}
 - {name: org.jwcarman.varve.gemini.GeminiProviderTest$The_context, hash: 1003268611,
   hierarchicalHash: f8fdb219}
 - {name: org.jwcarman.varve.gemini.GeminiProviderTest$The_shape_of_an_answer_when_there_are_tools,
-  hash: 2148085276, hierarchicalHash: 13d3a3632}
-- {name: org.jwcarman.varve.gemini.GeminiProviderTest$What_came_back, hash: 1270348510,
-  hierarchicalHash: 108e902f4}
-- {name: org.jwcarman.varve.gemini.GeminiRequests, hash: 1749053621, hierarchicalHash: 684070b5}
-- {name: org.jwcarman.varve.gemini.GeminiRequests$1, hash: 3218914082, hierarchicalHash: 1281d2bd7}
-- {name: org.jwcarman.varve.gemini.GeminiResults, hash: 3824891569, hierarchicalHash: e3fb36b1}
+  hash: 208810540, hierarchicalHash: c9a33a42}
+- {name: org.jwcarman.varve.gemini.GeminiProviderTest$What_came_back, hash: 665582437,
+  hierarchicalHash: e4dd037b}
+- {name: org.jwcarman.varve.gemini.GeminiRequests, hash: 3187308412, hierarchicalHash: bdfa777c}
+- {name: org.jwcarman.varve.gemini.GeminiRequests$1, hash: 3218914082, hierarchicalHash: 17dd7329e}
+- {name: org.jwcarman.varve.gemini.GeminiResults, hash: 2401712176, hierarchicalHash: 8f273830}
 - {name: org.jwcarman.varve.gemini.GeminiServiceTier, hash: 323817305, hierarchicalHash: 134d0f59}
-- {name: org.jwcarman.varve.gemini.GeminiSettings, hash: 3225810499, hierarchicalHash: c045f643}
+- {name: org.jwcarman.varve.gemini.GeminiSettings, hash: 1081276354, hierarchicalHash: 4072f7c2}
 - {name: org.jwcarman.varve.gemini.GeminiThinkingLevel, hash: 4282655674, hierarchicalHash: ff4423ba}
 - {name: org.jwcarman.varve.gemini.GeminiThinkingSummaries, hash: 2029721429, hierarchicalHash: 78fb1755}
 - {name: org.jwcarman.varve.gemini.Pieces, hash: 1566057320, hierarchicalHash: 5d582368}
@@ -76,6 +72,11 @@ classPath:
 - {name: org.jwcarman.varve.gemini.Reply, hash: 1729598249, hierarchicalHash: '67179329'}
 - {name: org.jwcarman.varve.gemini.Thoughts, hash: 618060269, hierarchicalHash: 24d6d9ed}
 - {name: org.jwcarman.varve.gemini.Thoughts$1, hash: 3109726208, hierarchicalHash: 1129c072e}
+- {name: org.jwcarman.varve.spi.Rendering, hash: 750014982, hierarchicalHash: 2cb45206}
+- {name: org.jwcarman.varve.spi.Unfenced, hash: 1227726260, hierarchicalHash: 492d9db4}
+- {name: org.jwcarman.varve.spi.Unfenced$Place, hash: 2629243332, hierarchicalHash: e5e4af78}
+- {name: org.jwcarman.varve.spi.VendorProperties, hash: 134219179, hierarchicalHash: 80005ab}
+- {name: org.jwcarman.varve.spi.package-info, hash: 487465446, hierarchicalHash: 1d0e21e6}
 files:
 - name: GeminiFailures.java
   classes:

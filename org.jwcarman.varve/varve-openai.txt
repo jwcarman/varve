@@ -14,7 +14,7 @@ classPath:
 - {name: org.jwcarman.varve.Exchange, hash: 440666793, hierarchicalHash: 1a440aa9}
 - {name: org.jwcarman.varve.InferenceContext, hash: 1157171327, hierarchicalHash: 44f9087f}
 - {name: org.jwcarman.varve.InferenceNarrator, hash: 2082233032, hierarchicalHash: 7c1c5ac8}
-- {name: org.jwcarman.varve.InferenceOptions, hash: 2534885853, hierarchicalHash: 971749dd}
+- {name: org.jwcarman.varve.InferenceOptions, hash: 1035096290, hierarchicalHash: 3db250e2}
 - {name: org.jwcarman.varve.InferenceProvider, hash: 1769318561, hierarchicalHash: 6975a8a1}
 - {name: org.jwcarman.varve.InferenceResult, hash: 1189329693, hierarchicalHash: 46e3bb1d}
 - {name: org.jwcarman.varve.InferenceResult$Answer, hash: 4138628030, hierarchicalHash: 13d922edb}
@@ -23,7 +23,6 @@ classPath:
 - {name: org.jwcarman.varve.InferenceResult$Refusal, hash: 2723994295, hierarchicalHash: e94095d4}
 - {name: org.jwcarman.varve.InferenceResult$ToolCalls, hash: 2162378081, hierarchicalHash: c7c7007e}
 - {name: org.jwcarman.varve.InferenceResult$Truncated, hash: 2355264779, hierarchicalHash: d3463828}
-- {name: org.jwcarman.varve.Rendering, hash: 1589791673, hierarchicalHash: 5ec24bb9}
 - {name: org.jwcarman.varve.Schema, hash: 3196473737, hierarchicalHash: be865189}
 - {name: org.jwcarman.varve.Section, hash: 3709886658, hierarchicalHash: dd2060c2}
 - {name: org.jwcarman.varve.ToolChoice, hash: 354544280, hierarchicalHash: 1521ea98}
@@ -34,23 +33,20 @@ classPath:
 - {name: org.jwcarman.varve.Turn$Result$Answered, hash: 4236191613, hierarchicalHash: 13fc89615}
 - {name: org.jwcarman.varve.Turn$Result$Failed, hash: 3884861452, hierarchicalHash: 12ad7b6a4}
 - {name: org.jwcarman.varve.Turn$Result$Refused, hash: 4031204192, hierarchicalHash: 13390b9f8}
-- {name: org.jwcarman.varve.Unfenced, hash: 374314903, hierarchicalHash: 164f9797}
-- {name: org.jwcarman.varve.Unfenced$Place, hash: 4215867203, hierarchicalHash: 111989eda}
 - {name: org.jwcarman.varve.Usage, hash: 4068621485, hierarchicalHash: f2823cad}
-- {name: org.jwcarman.varve.VendorProperties, hash: 13959815, hierarchicalHash: d50287}
 - {name: org.jwcarman.varve.VendorProperty, hash: 297605356, hierarchicalHash: 11bd18ec}
-- {name: org.jwcarman.varve.openai.ChatRequests, hash: 3423033586, hierarchicalHash: cc0758f2}
-- {name: org.jwcarman.varve.openai.ChatResults, hash: 607052163, hierarchicalHash: 242ee183}
+- {name: org.jwcarman.varve.openai.ChatRequests, hash: 3775356897, hierarchicalHash: e1075fe1}
+- {name: org.jwcarman.varve.openai.ChatResults, hash: 2726028034, hierarchicalHash: a27be302}
 - {name: org.jwcarman.varve.openai.FakeOpenAi, hash: 2300262020, hierarchicalHash: 891b3684}
 - {name: org.jwcarman.varve.openai.FakeOpenAi$Reply, hash: 752119255, hierarchicalHash: b5efa45b}
-- {name: org.jwcarman.varve.openai.OpenAiChatProvider, hash: 1526932079, hierarchicalHash: 5b03226f}
-- {name: org.jwcarman.varve.openai.OpenAiChatProvider$Heard, hash: 1881454417, hierarchicalHash: cb27d9c0}
-- {name: org.jwcarman.varve.openai.OpenAiChatProviderConfig, hash: 3481762855, hierarchicalHash: 1ba560c18}
+- {name: org.jwcarman.varve.openai.OpenAiChatProvider, hash: 2332044068, hierarchicalHash: 8b002b24}
+- {name: org.jwcarman.varve.openai.OpenAiChatProvider$Heard, hash: 1881454417, hierarchicalHash: fb24e275}
+- {name: org.jwcarman.varve.openai.OpenAiChatProviderConfig, hash: 3149102983, hierarchicalHash: 1320010f7}
 - {name: org.jwcarman.varve.openai.OpenAiChatProviderTest, hash: 2282761671, hierarchicalHash: 88102dc7}
-- {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$A_careless_server, hash: 3257834581,
-  hierarchicalHash: 14a3eca1c}
+- {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$A_careless_server, hash: 386964621,
+  hierarchicalHash: 9f20ca54}
 - {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$A_server_that_sends_parts,
-  hash: 2134473736, hierarchicalHash: 10749a9cf}
+  hash: 414153775, hierarchicalHash: a0bfa9f6}
 - {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$Content, hash: 670102455,
   hierarchicalHash: b001217e}
 - {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$Listening, hash: 1436210688,
@@ -58,29 +54,29 @@ classPath:
 - {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$Page, hash: 1411866378, hierarchicalHash: dc378cd1}
 - {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$The_context, hash: 605896826,
   hierarchicalHash: ac2d6e41}
-- {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$What_it_may_do, hash: 1625905150,
-  hierarchicalHash: e8f985c5}
+- {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$What_it_may_do, hash: 2884786773,
+  hierarchicalHash: 13402881c}
 - {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$What_it_may_do$Or_in_one_it_is_only_told_of,
-  hash: 2098322463, hierarchicalHash: ddfb341d}
-- {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$What_went_wrong, hash: 704158467,
-  hierarchicalHash: b208c8ca}
+  hash: 1564599202, hierarchicalHash: 109343df7}
+- {name: org.jwcarman.varve.openai.OpenAiChatProviderTest$What_went_wrong, hash: 1657510770,
+  hierarchicalHash: eadbc939}
 - {name: org.jwcarman.varve.openai.OpenAiFailures, hash: 764116977, hierarchicalHash: 2d8b7ff1}
 - {name: org.jwcarman.varve.openai.OpenAiMedia, hash: 2853673929, hierarchicalHash: aa179bc9}
 - {name: org.jwcarman.varve.openai.OpenAiProperties, hash: 414120747, hierarchicalHash: 18aefb2b}
-- {name: org.jwcarman.varve.openai.OpenAiProviderConfig, hash: 3939405809, hierarchicalHash: eace8ff1}
+- {name: org.jwcarman.varve.openai.OpenAiProviderConfig, hash: 1984729456, hierarchicalHash: 764c9170}
 - {name: org.jwcarman.varve.openai.OpenAiProviderConfig$Connection, hash: 2082724009,
-  hierarchicalHash: 166f2689a}
+  hierarchicalHash: f2706a19}
 - {name: org.jwcarman.varve.openai.OpenAiProvidersTest, hash: 2344085117, hierarchicalHash: 8bb7e67d}
 - {name: org.jwcarman.varve.openai.OpenAiReasoningEffort, hash: 4031134035, hierarchicalHash: f0463953}
 - {name: org.jwcarman.varve.openai.OpenAiReasoningSummary, hash: 3466534274, hierarchicalHash: ce9f1d82}
-- {name: org.jwcarman.varve.openai.OpenAiResponsesProvider, hash: 3960201915, hierarchicalHash: ec0be2bb}
+- {name: org.jwcarman.varve.openai.OpenAiResponsesProvider, hash: 2136466490, hierarchicalHash: 7f57e43a}
 - {name: org.jwcarman.varve.openai.OpenAiResponsesProvider$Heard, hash: 3339697165,
-  hierarchicalHash: 1b31b9ec8}
+  hierarchicalHash: 14667a047}
 - {name: org.jwcarman.varve.openai.OpenAiResponsesProviderConfig, hash: 3208348302,
-  hierarchicalHash: 1aa0a127f}
-- {name: org.jwcarman.varve.openai.OpenAiResponsesProviderTest, hash: 1569369510, hierarchicalHash: 5d8aada6}
+  hierarchicalHash: 1358813fe}
+- {name: org.jwcarman.varve.openai.OpenAiResponsesProviderTest, hash: 2738335741, hierarchicalHash: a337affd}
 - {name: org.jwcarman.varve.openai.OpenAiResponsesProviderTest$Page, hash: 340224146,
-  hierarchicalHash: 71d21638}
+  hierarchicalHash: b77f188f}
 - {name: org.jwcarman.varve.openai.OpenAiSchemas, hash: 3483861262, hierarchicalHash: cfa7810e}
 - {name: org.jwcarman.varve.openai.OpenAiSchemas$1, hash: 4286951303, hierarchicalHash: 20397b5d6}
 - {name: org.jwcarman.varve.openai.OpenAiSchemas$Projected, hash: 655506001, hierarchicalHash: f6b9bb5f}
@@ -90,13 +86,18 @@ classPath:
 - {name: org.jwcarman.varve.openai.OpenAiSchemasTest$A_property_that_may_be_left_out,
   hash: 891481002, hierarchicalHash: 1275b467a}
 - {name: org.jwcarman.varve.openai.OpenAiServiceTier, hash: 876621955, hierarchicalHash: '34403083'}
-- {name: org.jwcarman.varve.openai.OpenAiSettings, hash: 308263377, hierarchicalHash: 125fb9d1}
+- {name: org.jwcarman.varve.openai.OpenAiSettings, hash: 3659184976, hierarchicalHash: da1abb50}
 - {name: org.jwcarman.varve.openai.ResponsesReasoning, hash: 532122517, hierarchicalHash: 1fb78b95}
 - {name: org.jwcarman.varve.openai.ResponsesReasoning$Kept, hash: 1697182968, hierarchicalHash: 84e0808d}
-- {name: org.jwcarman.varve.openai.ResponsesRequests, hash: 3251919509, hierarchicalHash: c1d45a95}
+- {name: org.jwcarman.varve.openai.ResponsesRequests, hash: 3500760369, hierarchicalHash: d0a95d31}
 - {name: org.jwcarman.varve.openai.ResponsesResults, hash: 1398389709, hierarchicalHash: 5359bbcd}
 - {name: org.jwcarman.varve.openai.Said, hash: 4111646079, hierarchicalHash: f512bd7f}
 - {name: org.jwcarman.varve.openai.UsageTest, hash: 3372081459, hierarchicalHash: c8fde133}
+- {name: org.jwcarman.varve.spi.Rendering, hash: 750014982, hierarchicalHash: 2cb45206}
+- {name: org.jwcarman.varve.spi.Unfenced, hash: 1227726260, hierarchicalHash: 492d9db4}
+- {name: org.jwcarman.varve.spi.Unfenced$Place, hash: 2629243332, hierarchicalHash: e5e4af78}
+- {name: org.jwcarman.varve.spi.VendorProperties, hash: 134219179, hierarchicalHash: 80005ab}
+- {name: org.jwcarman.varve.spi.package-info, hash: 487465446, hierarchicalHash: 1d0e21e6}
 files:
 - name: ChatRequests.java
   classes:
@@ -1753,7 +1754,7 @@ files:
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
         org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
     - line: 37
-      method: stateShapes
+      method: shapeInInstructions
       methodDesc: ()Lorg/jwcarman/varve/openai/OpenAiChatProviderConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [9]

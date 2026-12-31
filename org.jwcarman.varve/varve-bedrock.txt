@@ -14,7 +14,7 @@ classPath:
 - {name: org.jwcarman.varve.Exchange, hash: 440666793, hierarchicalHash: 1a440aa9}
 - {name: org.jwcarman.varve.InferenceContext, hash: 1157171327, hierarchicalHash: 44f9087f}
 - {name: org.jwcarman.varve.InferenceNarrator, hash: 2082233032, hierarchicalHash: 7c1c5ac8}
-- {name: org.jwcarman.varve.InferenceOptions, hash: 2534885853, hierarchicalHash: 971749dd}
+- {name: org.jwcarman.varve.InferenceOptions, hash: 1035096290, hierarchicalHash: 3db250e2}
 - {name: org.jwcarman.varve.InferenceProvider, hash: 1769318561, hierarchicalHash: 6975a8a1}
 - {name: org.jwcarman.varve.InferenceResult, hash: 1189329693, hierarchicalHash: 46e3bb1d}
 - {name: org.jwcarman.varve.InferenceResult$Answer, hash: 4138628030, hierarchicalHash: 13d922edb}
@@ -23,7 +23,6 @@ classPath:
 - {name: org.jwcarman.varve.InferenceResult$Refusal, hash: 2723994295, hierarchicalHash: e94095d4}
 - {name: org.jwcarman.varve.InferenceResult$ToolCalls, hash: 2162378081, hierarchicalHash: c7c7007e}
 - {name: org.jwcarman.varve.InferenceResult$Truncated, hash: 2355264779, hierarchicalHash: d3463828}
-- {name: org.jwcarman.varve.Rendering, hash: 1589791673, hierarchicalHash: 5ec24bb9}
 - {name: org.jwcarman.varve.Schema, hash: 3196473737, hierarchicalHash: be865189}
 - {name: org.jwcarman.varve.Section, hash: 3709886658, hierarchicalHash: dd2060c2}
 - {name: org.jwcarman.varve.ToolChoice, hash: 354544280, hierarchicalHash: 1521ea98}
@@ -34,45 +33,42 @@ classPath:
 - {name: org.jwcarman.varve.Turn$Result$Answered, hash: 4236191613, hierarchicalHash: 13fc89615}
 - {name: org.jwcarman.varve.Turn$Result$Failed, hash: 3884861452, hierarchicalHash: 12ad7b6a4}
 - {name: org.jwcarman.varve.Turn$Result$Refused, hash: 4031204192, hierarchicalHash: 13390b9f8}
-- {name: org.jwcarman.varve.Unfenced, hash: 374314903, hierarchicalHash: 164f9797}
-- {name: org.jwcarman.varve.Unfenced$Place, hash: 4215867203, hierarchicalHash: 111989eda}
 - {name: org.jwcarman.varve.Usage, hash: 4068621485, hierarchicalHash: f2823cad}
-- {name: org.jwcarman.varve.VendorProperties, hash: 13959815, hierarchicalHash: d50287}
 - {name: org.jwcarman.varve.VendorProperty, hash: 297605356, hierarchicalHash: 11bd18ec}
 - {name: org.jwcarman.varve.bedrock.BedrockCacheTtl, hash: 1527975199, hierarchicalHash: 5b130d1f}
 - {name: org.jwcarman.varve.bedrock.BedrockEffort, hash: 3570340796, hierarchicalHash: d4cf13bc}
 - {name: org.jwcarman.varve.bedrock.BedrockFailures, hash: 3017907932, hierarchicalHash: b3e19edc}
-- {name: org.jwcarman.varve.bedrock.BedrockMedia, hash: 356608003, hierarchicalHash: '15416803'}
+- {name: org.jwcarman.varve.bedrock.BedrockMedia, hash: 2624481666, hierarchicalHash: 9c6e6982}
 - {name: org.jwcarman.varve.bedrock.BedrockProperties, hash: 951015983, hierarchicalHash: 38af5a2f}
-- {name: org.jwcarman.varve.bedrock.BedrockProvider, hash: 546066381, hierarchicalHash: 208c4fcd}
-- {name: org.jwcarman.varve.bedrock.BedrockProviderConfig, hash: 338950889, hierarchicalHash: 1433fae9}
-- {name: org.jwcarman.varve.bedrock.BedrockProviderConfig$Key, hash: 2646651159, hierarchicalHash: b1f4ac00}
+- {name: org.jwcarman.varve.bedrock.BedrockProvider, hash: 1398165836, hierarchicalHash: 5356514c}
+- {name: org.jwcarman.varve.bedrock.BedrockProviderConfig, hash: 1454767208, hierarchicalHash: 56b5fc68}
+- {name: org.jwcarman.varve.bedrock.BedrockProviderConfig$Key, hash: 2646651159, hierarchicalHash: f476ad7f}
 - {name: org.jwcarman.varve.bedrock.BedrockProviderTest, hash: 3188613745, hierarchicalHash: be0e6271}
 - {name: org.jwcarman.varve.bedrock.BedrockProviderTest$A_reply_that_makes_no_sense,
-  hash: 2393264270, hierarchicalHash: 14cb4b2ff}
-- {name: org.jwcarman.varve.bedrock.BedrockProviderTest$Listening, hash: 2722136241,
-  hierarchicalHash: 1604ee322}
+  hash: 3488108707, hierarchicalHash: 18df6b314}
+- {name: org.jwcarman.varve.bedrock.BedrockProviderTest$Listening, hash: 1335264008,
+  hierarchicalHash: 10da4e579}
 - {name: org.jwcarman.varve.bedrock.BedrockProviderTest$Listening$1, hash: 918108734,
-  hierarchicalHash: d8f9baef}
+  hierarchicalHash: 864fbd46}
 - {name: org.jwcarman.varve.bedrock.BedrockProviderTest$Listening$2, hash: 3498477367,
-  hierarchicalHash: 172c707e8}
+  hierarchicalHash: 1201d0a3f}
 - {name: org.jwcarman.varve.bedrock.BedrockProviderTest$Page, hash: 3973275009, hierarchicalHash: 1aae1bff2}
-- {name: org.jwcarman.varve.bedrock.BedrockProviderTest$Settings, hash: 3059374492,
-  hierarchicalHash: 17468bc0d}
+- {name: org.jwcarman.varve.bedrock.BedrockProviderTest$Settings, hash: 2367183859,
+  hierarchicalHash: 14b26be64}
 - {name: org.jwcarman.varve.bedrock.BedrockProviderTest$The_context, hash: 1249046673,
   hierarchicalHash: '108815302'}
-- {name: org.jwcarman.varve.bedrock.BedrockProviderTest$The_shape_of_an_answer, hash: 1469039221,
-  hierarchicalHash: 1159e24e6}
-- {name: org.jwcarman.varve.bedrock.BedrockProviderTest$What_came_back, hash: 2325185672,
-  hierarchicalHash: 148a5e6f9}
+- {name: org.jwcarman.varve.bedrock.BedrockProviderTest$The_shape_of_an_answer, hash: 3587163939,
+  hierarchicalHash: 193de2994}
+- {name: org.jwcarman.varve.bedrock.BedrockProviderTest$What_came_back, hash: 4188046351,
+  hierarchicalHash: 1b7aee680}
 - {name: org.jwcarman.varve.bedrock.BedrockServiceTier, hash: 3393133825, hierarchicalHash: ca3f1d01}
-- {name: org.jwcarman.varve.bedrock.BedrockSettings, hash: 983545909, hierarchicalHash: 3a9fb835}
+- {name: org.jwcarman.varve.bedrock.BedrockSettings, hash: 1841412532, hierarchicalHash: 6dc1b9b4}
 - {name: org.jwcarman.varve.bedrock.BedrockThinkingType, hash: 741019592, hierarchicalHash: 2c2b0fc8}
-- {name: org.jwcarman.varve.bedrock.ConverseRequests, hash: 320496103, hierarchicalHash: 131a61e7}
-- {name: org.jwcarman.varve.bedrock.ConverseRequests$1, hash: 651285953, hierarchicalHash: 39ec37a8}
-- {name: org.jwcarman.varve.bedrock.ConverseRequests$Draft, hash: 458308473, hierarchicalHash: 2e6b9d60}
-- {name: org.jwcarman.varve.bedrock.ConverseResults, hash: 214355931, hierarchicalHash: cc6cfdb}
-- {name: org.jwcarman.varve.bedrock.ConverseResults$Problem, hash: 1259796848, hierarchicalHash: 57ddc94b}
+- {name: org.jwcarman.varve.bedrock.ConverseRequests, hash: 442788312, hierarchicalHash: 1a6469d8}
+- {name: org.jwcarman.varve.bedrock.ConverseRequests$1, hash: 651285953, hierarchicalHash: 41363f99}
+- {name: org.jwcarman.varve.bedrock.ConverseRequests$Draft, hash: 458308473, hierarchicalHash: 35b5a551}
+- {name: org.jwcarman.varve.bedrock.ConverseResults, hash: 908775770, hierarchicalHash: 362ad15a}
+- {name: org.jwcarman.varve.bedrock.ConverseResults$Problem, hash: 1259796848, hierarchicalHash: 8141caca}
 - {name: org.jwcarman.varve.bedrock.FakeBedrock, hash: 3077320473, hierarchicalHash: b76c2f19}
 - {name: org.jwcarman.varve.bedrock.FakeBedrock$Reply, hash: 1493790738, hierarchicalHash: 110759f2b}
 - {name: org.jwcarman.varve.bedrock.Json, hash: 1184322789, hierarchicalHash: '469754e5'}
@@ -80,6 +76,11 @@ classPath:
 - {name: org.jwcarman.varve.bedrock.Pieces, hash: 2141803526, hierarchicalHash: 7fa95406}
 - {name: org.jwcarman.varve.bedrock.Pieces$Part, hash: 1086073558, hierarchicalHash: c0657edc}
 - {name: org.jwcarman.varve.bedrock.Thoughts, hash: 3986637868, hierarchicalHash: ed9f442c}
+- {name: org.jwcarman.varve.spi.Rendering, hash: 750014982, hierarchicalHash: 2cb45206}
+- {name: org.jwcarman.varve.spi.Unfenced, hash: 1227726260, hierarchicalHash: 492d9db4}
+- {name: org.jwcarman.varve.spi.Unfenced$Place, hash: 2629243332, hierarchicalHash: e5e4af78}
+- {name: org.jwcarman.varve.spi.VendorProperties, hash: 134219179, hierarchicalHash: 80005ab}
+- {name: org.jwcarman.varve.spi.package-info, hash: 487465446, hierarchicalHash: 1d0e21e6}
 files:
 - name: BedrockFailures.java
   classes:
