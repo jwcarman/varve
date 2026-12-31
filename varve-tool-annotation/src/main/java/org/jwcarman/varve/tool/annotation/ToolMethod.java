@@ -27,6 +27,9 @@ import java.lang.annotation.Target;
  *
  * <p>It has to fill in every parameter, and every field of an object, that is not an {@code
  * Optional} or a {@code @Nullable}.
+ *
+ * <p>Jakarta Validation's constraints, such as {@code @Size}, limit what it may fill in. One that a
+ * JSON schema has no way to say, such as {@code @Past}, keeps the method from being a tool.
  */
 @Documented
 @Target(ElementType.METHOD)

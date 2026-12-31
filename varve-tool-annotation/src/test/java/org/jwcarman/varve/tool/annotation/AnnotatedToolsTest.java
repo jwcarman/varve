@@ -22,6 +22,12 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Past;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import java.io.IOException;
 import java.io.Serializable;
 import java.lang.annotation.ElementType;
@@ -110,7 +116,7 @@ class AnnotatedToolsTest {
         .toList();
   }
 
-  enum Size {
+  enum Fit {
     SMALL,
     LARGE
   }
@@ -339,7 +345,7 @@ class AnnotatedToolsTest {
       String take(
           @Schema(description = "A text.") String text,
           @Schema(description = "A number.", minimum = "1") int number,
-          @Parameter(description = "A size.") Size size,
+          @Parameter(description = "A size.") Fit size,
           @Schema(description = "Some items.") List<Item> items,
           @Schema(description = "One item.") Item item,
           @Schema(description = "A day, if any.") Optional<LocalDate> day,
@@ -585,7 +591,7 @@ class AnnotatedToolsTest {
       String sell(
           @Schema(description = "What.") String item,
           @Schema(description = "How many.") Integer count,
-          @Schema(description = "Which size.") Optional<Size> size) {
+          @Schema(description = "Which size.") Optional<Fit> size) {
         sales++;
         return item + count + size;
       }
@@ -1050,6 +1056,107 @@ class AnnotatedToolsTest {
   }
 
   @Nested
+  class Limits_from_jakarta_validation {
+
+    record Diner(@Schema(description = "Who.") @NotBlank String name) {}
+
+    static class Restaurant {
+
+      private int bookings;
+
+      @ToolMethod("Books a table.")
+      String book(
+          @Schema(description = "How many people.") @Min(1) @Max(12) int people,
+          @Schema(description = "Which table.") @Pattern(regexp = "[A-Z][0-9]") String table,
+          @Schema(description = "What to know.") Optional<@Size(max = 5) String> note,
+          @Schema(description = "Who comes.") @Size(max = 2) List<Diner> diners) {
+        bookings++;
+        return people + table + note + diners.size();
+      }
+    }
+
+    private final Restaurant restaurant = new Restaurant();
+
+    private ToolResult book(String people, String table, String note, String diners) {
+      return result(
+          restaurant,
+          "book",
+          "{\"people\":%s,\"table\":\"%s\",\"note\":%s,\"diners\":%s}"
+              .formatted(people, table, note, diners));
+    }
+
+    @Test
+    void are_told_to_the_model() {
+      var properties = schema(restaurant).path("properties");
+      assertThat(properties.path("people").path("description").asString())
+          .isEqualTo("How many people.");
+      assertThat(properties.path("people").path("minimum").asInt()).isEqualTo(1);
+      assertThat(properties.path("people").path("maximum").asInt()).isEqualTo(12);
+      assertThat(properties.path("table").path("pattern").asString()).isEqualTo("^[A-Z][0-9]$");
+      assertThat(properties.path("diners").path("maxItems").asInt()).isEqualTo(2);
+    }
+
+    @Test
+    void let_through_what_fits() {
+      assertThat(book("12", "B1", "\"quiet\"", "[{\"name\":\"Al\"}]"))
+          .isEqualTo(said("12B1Optional[quiet]1"));
+      assertThat(book("1", "C2", "null", "[]")).isEqualTo(said("1C2Optional.empty0"));
+    }
+
+    @ParameterizedTest
+    @CsvSource(
+        quoteCharacter = '`',
+        value = {
+          "/people, 0, A1, null, []",
+          "/people, 13, A1, null, []",
+          "/table, 1, A12, null, []",
+          "/note, 1, A1, `\"by the window\"`, []",
+          "/diners/0/name, 1, A1, null, `[{\"name\":\" \"}]`",
+          "/diners, 1, A1, null, `[{\"name\":\"A\"},{\"name\":\"B\"},{\"name\":\"C\"}]`"
+        })
+    void keep_out_what_does_not(
+        String where, String people, String table, String note, String diners) {
+      assertThat(reason(book(people, table, note, diners)))
+          .startsWith("The arguments do not fit:\n" + where + ": ");
+      assertThat(restaurant.bookings).isZero();
+    }
+
+    static class Archive {
+
+      @ToolMethod("Finds what happened.")
+      String find(@Schema(description = "On what day.") @Past LocalDate day) {
+        return day.toString();
+      }
+    }
+
+    @Test
+    void are_refused_if_a_schema_cannot_say_them() {
+      var archive = new Archive();
+      assertThatThrownBy(() -> AnnotatedTools.of(archive))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessageContainingAll("Archive.find", "day", "@Past");
+    }
+
+    static class Kitchen {
+
+      record Dish(@Size(max = 3) String name) {}
+
+      @ToolMethod("Cooks.")
+      Dish cook(@Max(1) ToolCall call) {
+        return new Dish("noodles");
+      }
+    }
+
+    @Test
+    void only_describe_what_comes_back() {
+      var kitchen = new Kitchen();
+      var output = AnnotatedTools.of(kitchen).tools().getFirst().descriptor().output();
+      assertThat(output.orElseThrow().json()).contains("\"maxLength\":3");
+      assertThat(result(kitchen, "cook", "{}")).isEqualTo(said("{\"name\":\"noodles\"}"));
+    }
+  }
+
+  @Nested
   class Results {
 
     static final class Gallery {
@@ -1110,7 +1217,7 @@ class AnnotatedToolsTest {
       assertThat(shown(List.of())).isEqualTo(said("[]"));
       assertThat(shown(List.of(PICTURE, 1)).content()).hasOnlyElementsOfType(Text.class);
       assertThat(shown(true)).isEqualTo(said("true"));
-      assertThat(shown(Size.LARGE)).isEqualTo(said("\"LARGE\""));
+      assertThat(shown(Fit.LARGE)).isEqualTo(said("\"LARGE\""));
     }
 
     static class Careful {

@@ -90,7 +90,13 @@
             <artifactId>swagger-annotations</artifactId>
             <version>${swagger-annotations.version}</version>
         </dependency>
-        <!-- What Methodical reads those with. -->
+        <!-- For limiting them. -->
+        <dependency>
+            <groupId>jakarta.validation</groupId>
+            <artifactId>jakarta.validation-api</artifactId>
+            <version>${jakarta-validation.version}</version>
+        </dependency>
+        <!-- What Methodical reads the descriptions with. -->
         <dependency>
             <groupId>com.github.victools</groupId>
             <artifactId>jsonschema-module-swagger-2</artifactId>
@@ -126,6 +132,7 @@
                             <!-- For whoever writes the methods, as the tests do, or for Methodical. -->
                             <ignoredNonTestScopedDependencies combine.children="append">
                                 <ignoredNonTestScopedDependency>io.swagger.core.v3:swagger-annotations</ignoredNonTestScopedDependency>
+                                <ignoredNonTestScopedDependency>jakarta.validation:jakarta.validation-api</ignoredNonTestScopedDependency>
                                 <ignoredNonTestScopedDependency>com.fasterxml.jackson.core:jackson-annotations</ignoredNonTestScopedDependency>
                                 <ignoredNonTestScopedDependency>org.jwcarman:specular</ignoredNonTestScopedDependency>
                             </ignoredNonTestScopedDependencies>
