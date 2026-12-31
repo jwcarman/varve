@@ -39,8 +39,8 @@ check of reasoning is left out.
 Bedrock also takes AWS credentials: `AWS_ACCESS_KEY_ID` and what goes with it, or `AWS_PROFILE`. One of these has to
 be set, so that nothing is ever charged to a default profile.
 
-For Claude on Bedrock, name it: `-Dlive.bedrock.model=global.anthropic.claude-sonnet-5-5`. The AWS account needs access to
-it first, for which Anthropic has a form in the Bedrock console.
+For Claude on Bedrock, name it: `-Dlive.bedrock.model=global.anthropic.claude-sonnet-4-6`. For that one and older ones, somebody has to
+fill in a form in the Bedrock console once for the AWS account. Newer ones need no form, but are not open to every account.
 
 A call that fails in a way that may pass, such as a rate limit, is tried again up to three times over two minutes.
 

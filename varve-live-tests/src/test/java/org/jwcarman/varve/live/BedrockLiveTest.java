@@ -25,6 +25,7 @@ import org.jwcarman.varve.bedrock.BedrockCacheTtl;
 import org.jwcarman.varve.bedrock.BedrockEffort;
 import org.jwcarman.varve.bedrock.BedrockProperties;
 import org.jwcarman.varve.bedrock.BedrockProvider;
+import org.jwcarman.varve.bedrock.BedrockThinkingType;
 
 /** Only if the environment says who is asking, and never as whoever happens to be the default. */
 @EnabledIf("asked")
@@ -75,14 +76,24 @@ class BedrockLiveTest extends LiveChecks {
     return model().contains("claude");
   }
 
+  /** The last one that can only be told how many tokens to think with, which Varve does not do. */
+  private boolean thinksAsItSeesFit() {
+    return claude() && !model().contains("haiku-4-5");
+  }
+
   @Override
   InferenceOptions thinking(InferenceOptions options) {
-    return claude() ? options.withProperty(BedrockProperties.EFFORT, BedrockEffort.HIGH) : options;
+    // The older ones do not think unless they are told to.
+    return thinksAsItSeesFit()
+        ? options
+            .withProperty(BedrockProperties.THINKING_TYPE, BedrockThinkingType.ADAPTIVE)
+            .withProperty(BedrockProperties.EFFORT, BedrockEffort.HIGH)
+        : options;
   }
 
   @Override
   boolean givesThoughtsBack() {
-    return claude();
+    return thinksAsItSeesFit();
   }
 
   @Override
