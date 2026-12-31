@@ -3,6 +3,8 @@ description: How to set up OpenAI, Anthropic and Bedrock, and what is particular
 ---
 # Vendors
 
+How real models behave behind each of these is in [What We Found](findings.md).
+
 Each vendor's module has a provider that is made in the same way:
 
 ```java

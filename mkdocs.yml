@@ -98,6 +98,8 @@ plugins:
         Setting it up:
           - guides/vendors.md: each vendor's provider, its properties and what is particular to it
           - guides/spring-boot.md: the starter, its presets, and providers of your own
+        What models do:
+          - guides/findings.md: how real models did with tools, answer shapes, reasoning and caching, and what to do about it
 
 extra_css:
   - stylesheets/jwcarman.css
@@ -110,5 +112,6 @@ nav:
       - The Context: guides/context.md
       - Results and Failures: guides/results.md
       - Vendors: guides/vendors.md
+      - What We Found: guides/findings.md
       - Spring Boot: guides/spring-boot.md
   - API: https://jwcarman.org/varve/api/latest/

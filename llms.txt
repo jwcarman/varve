@@ -57,6 +57,7 @@ the repository `https://central.sonatype.com/repository/maven-snapshots/`. Until
 
 - [Getting Started](https://jwcarman.org/varve/guides/getting-started/index.md): asking, reading the result, tools, answers in a shape, streaming
 - [Vendors](https://jwcarman.org/varve/guides/vendors/index.md): each vendor's provider and its properties
+- [What We Found](https://jwcarman.org/varve/guides/findings/index.md): how real models did with tools, answer shapes, reasoning and caching
 - [Spring Boot](https://jwcarman.org/varve/guides/spring-boot/index.md): the starter, its presets, and providers of your own
 
 ## Using it
