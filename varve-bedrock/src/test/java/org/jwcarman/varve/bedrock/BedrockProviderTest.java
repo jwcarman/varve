@@ -60,6 +60,7 @@ import org.jwcarman.varve.InferenceResult.Failure;
 import org.jwcarman.varve.InferenceResult.Failure.Kind;
 import org.jwcarman.varve.InferenceResult.Refusal;
 import org.jwcarman.varve.InferenceResult.ToolCalls;
+import org.jwcarman.varve.Rendering;
 import org.jwcarman.varve.Schema;
 import org.jwcarman.varve.Section;
 import org.jwcarman.varve.ToolChoice;
@@ -826,6 +827,113 @@ class BedrockProviderTest {
                   it -> it.region("us-east-1").apiKey("a-key").baseUrl(vendor.url))) {
         assertThat(provider.infer(HOW_MANY, OPTIONS)).isInstanceOf(Answer.class);
         assertThat(vendor.authorizations).containsExactly("Bearer a-key");
+      }
+    }
+  }
+
+  /** Claude is the only one that calls tools all the same when the shape is enforced. */
+  @Nested
+  class The_shape_of_an_answer {
+
+    private static final Schema COUNT =
+        new Schema(
+            "{\"type\":\"object\",\"properties\":{\"count\":{\"type\":\"integer\"}},"
+                + "\"required\":[\"count\"],\"additionalProperties\":false}");
+    private static final String FENCED = text("```json\\n{\\\"count\\\":10}\\n```");
+    private static final Text BARE = new Text("{\"count\":10}");
+
+    private final InferenceContext reading = HOW_MANY.withTools(List.of(READ));
+    private final InferenceOptions claude = OPTIONS.withAnswer(COUNT);
+    private final InferenceOptions other = InferenceOptions.of("nvidia.nemotron").withAnswer(COUNT);
+
+    private static String said(JsonNode content) {
+      return content.path(content.size() - 1).path("text").asString("");
+    }
+
+    @Test
+    void is_told_to_any_other_model_that_has_tools() throws Exception {
+      var body = sent(reading.with(exchange("c1", "10")), other);
+      assertThat(body.has("outputConfig")).isFalse();
+      assertThat(body.at("/system/0/text").asString())
+          .isEqualTo("Count things.\n\n" + Rendering.shape(COUNT));
+      assertThat(said(body.at("/messages/2/content"))).isEqualTo(Rendering.SHAPE_REMINDER);
+      assertThat(body.at("/messages/0").toString()).doesNotContain(Rendering.SHAPE_REMINDER);
+    }
+
+    @Test
+    void is_told_without_losing_what_else_is_set() throws Exception {
+      var body = sent(reading, other.withProperty(BedrockProperties.EFFORT, BedrockEffort.HIGH));
+      assertThat(body.at("/outputConfig").toString()).isEqualTo("{\"effort\":\"high\"}");
+    }
+
+    @Test
+    void is_enforced_for_claude_and_where_there_are_no_tools() throws Exception {
+      for (var body : List.of(sent(reading, claude), sent(HOW_MANY, other))) {
+        assertThat(body.at("/outputConfig/textFormat/type").asString()).isEqualTo("json_schema");
+        assertThat(body.at("/system/0/text").asString()).isEqualTo("Count things.");
+        assertThat(said(body.at("/messages/0/content"))).isEqualTo("How many?");
+      }
+    }
+
+    @Test
+    void is_not_mentioned_if_nobody_asked_for_one() throws Exception {
+      var body = sent(reading, InferenceOptions.of("nvidia.nemotron"));
+      assertThat(body.at("/system/0/text").asString()).isEqualTo("Count things.");
+      assertThat(said(body.at("/messages/0/content"))).isEqualTo("How many?");
+    }
+
+    @Test
+    void comes_without_the_code_block_around_it() throws Exception {
+      FakeBedrock.Reply fenced = it -> respond(it, 200, message("end_turn", FENCED));
+      assertThat(asked(fenced, reading, other))
+          .isInstanceOfSatisfying(
+              Answer.class, it -> assertThat(it.content()).containsExactly(BARE));
+      assertThat(asked(fenced, reading, claude).toString()).contains("```json");
+    }
+
+    @Test
+    void is_missing_if_the_code_block_is_empty() throws Exception {
+      FakeBedrock.Reply empty = it -> respond(it, 200, message("end_turn", text("```json```")));
+      assertThat(asked(empty, reading, other)).isInstanceOf(Failure.class);
+    }
+
+    @Test
+    void is_the_only_thing_a_code_block_is_taken_from() throws Exception {
+      var page = new Page();
+      listened(
+          it ->
+              stream(
+                  it,
+                  DELTA,
+                  delta(0, text("```json")),
+                  "messageStop",
+                  stop("end_turn"),
+                  "metadata",
+                  METADATA),
+          page);
+      assertThat(page.heard).containsExactly("```json");
+    }
+
+    @Test
+    void is_heard_without_it_too() throws Exception {
+      try (var vendor =
+          new FakeBedrock(it ->
+              stream(
+                  it,
+                  DELTA,
+                  delta(0, text("```json\\n{\\\"count\\\":")),
+                  DELTA,
+                  delta(0, text("10}\\n```")),
+                  "messageStop",
+                  stop("end_turn"),
+                  "metadata",
+                  METADATA))) {
+        var page = new Page();
+        var provider = vendor.provider();
+        assertThat(provider.infer(reading, other, page))
+            .isInstanceOfSatisfying(
+                Answer.class, it -> assertThat(it.content()).containsExactly(BARE));
+        assertThat(page.heard).containsExactly("{\"count\":", "10}");
       }
     }
   }

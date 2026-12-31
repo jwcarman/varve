@@ -24,8 +24,8 @@ import java.util.Optional;
  * computer or finds out by itself who asks.
  *
  * @param keyProperty where its key usually is
- * @param stateShapes whether its models have to be told the shape of an answer, as its server
- *     cannot enforce one together with tools
+ * @param stateShapes whether its models have to be told the shape of an answer when there are
+ *     tools, as its server cannot do both, or some of its models then make up an answer
  */
 record Preset(
     String id,
@@ -66,23 +66,23 @@ record Preset(
               Optional.empty(),
               false,
               Map.of()),
-          likeOpenAi("xai", "https://api.x.ai/v1", "x_ai"),
-          likeOpenAi("openrouter", "https://openrouter.ai/api/v1", "openrouter"),
-          likeOpenAi("nvidia", "https://integrate.api.nvidia.com/v1", "nvidia"),
-          likeOpenAi("groq", "https://api.groq.com/openai/v1", "groq"),
-          likeOpenAi("mistral", "https://api.mistral.ai/v1", "mistral_ai"),
-          likeOpenAi("cerebras", "https://api.cerebras.ai/v1", "cerebras"),
+          likeOpenAi("xai", "https://api.x.ai/v1", "x_ai", false),
+          likeOpenAi("openrouter", "https://openrouter.ai/api/v1", "openrouter", true),
+          likeOpenAi("nvidia", "https://integrate.api.nvidia.com/v1", "nvidia", true),
+          likeOpenAi("groq", "https://api.groq.com/openai/v1", "groq", true),
+          likeOpenAi("mistral", "https://api.mistral.ai/v1", "mistral_ai", true),
+          likeOpenAi("cerebras", "https://api.cerebras.ai/v1", "cerebras", true),
           onThisComputer("lmstudio", "http://localhost:1234/v1", true),
           onThisComputer("ollama", "http://localhost:11434/v1", false));
 
-  private static Preset likeOpenAi(String id, String baseUrl, String vendor) {
+  private static Preset likeOpenAi(String id, String baseUrl, String vendor, boolean stateShapes) {
     return new Preset(
         id,
         Wire.OPENAI_CHAT,
         Optional.of(baseUrl),
         vendor,
         Optional.of(id + ".api-key"),
-        false,
+        stateShapes,
         STRICT_TOOLS);
   }
 

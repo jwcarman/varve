@@ -38,19 +38,12 @@ abstract class PresetLiveChecks extends LiveChecks {
     this.key = key;
   }
 
-  /** Whatever the preset does not say already, by its name under the provider. */
-  Map<String, Object> settings() {
-    return Map.of();
-  }
-
   /** Nothing in the context has to be closed but the provider, which is. */
   @Override
   InferenceProvider connect() {
-    var prefix = "varve.providers." + id + ".";
     Map<String, Object> properties = new HashMap<>();
     properties.put(id + ".api-key", System.getenv(key));
-    properties.put(prefix + "timeout", "5m");
-    settings().forEach((name, value) -> properties.put(prefix + name, value));
+    properties.put("varve.providers." + id + ".timeout", "5m");
     var context = new AnnotationConfigApplicationContext();
     context
         .getEnvironment()

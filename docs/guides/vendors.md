@@ -45,8 +45,9 @@ var provider =
             .stateShapes());
 ```
 
-`stateShapes()` is for a server whose models stop calling tools when it enforces the shape of an answer.
-The model is told the shape instead.
+`stateShapes()` is for a server that cannot both offer tools and enforce the shape of an answer, or whose
+models then make up an answer instead of calling a tool. When there are tools, the model is told the shape
+instead, and a code block around its answer is taken away. Without tools, the shape is still enforced.
 
 | Property | Values |
 |---|---|
@@ -80,6 +81,11 @@ var provider = BedrockProvider.of(config -> config.region("us-east-1").apiKey(ke
 
 Converse cannot forbid tool calls. For `ToolChoice.ANSWER` the model is asked in words, and a call it
 makes anyway is a transient failure.
+
+Only Claude is made to answer in a shape while it has tools. Other models then make up an answer instead of
+calling a tool, or reject the request, so they are told the shape instead. Check what they answer. Without
+tools, the shape is enforced for every model, and one that cannot do it, such as Nova 2 Lite, rejects the
+request.
 
 Caching is off unless you turn it on, because some models reject a request that asks for it.
 

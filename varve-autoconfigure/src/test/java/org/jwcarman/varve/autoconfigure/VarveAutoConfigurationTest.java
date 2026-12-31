@@ -32,11 +32,14 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.jwcarman.varve.InferenceContext;
 import org.jwcarman.varve.InferenceOptions;
 import org.jwcarman.varve.InferenceProvider;
 import org.jwcarman.varve.InferenceResult;
 import org.jwcarman.varve.Schema;
+import org.jwcarman.varve.ToolDescriptor;
 import org.jwcarman.varve.anthropic.AnthropicProvider;
 import org.jwcarman.varve.bedrock.BedrockProvider;
 import org.jwcarman.varve.openai.OpenAiChatProvider;
@@ -310,10 +313,11 @@ class VarveAutoConfigurationTest {
         });
     server.start();
     String url = "http://127.0.0.1:" + server.getAddress().getPort();
-    var context = InferenceContext.of("Be brief.", "hi");
-    var options =
-        InferenceOptions.of("m")
-            .withAnswer(new Schema("{\"type\":\"object\",\"properties\":{},\"required\":[]}"));
+    var nothing = new Schema("{\"type\":\"object\",\"properties\":{},\"required\":[]}");
+    var context =
+        InferenceContext.of("Be brief.", "hi")
+            .withTools(List.of(new ToolDescriptor("look", "Looks.", nothing)));
+    var options = InferenceOptions.of("m").withAnswer(nothing);
     var kept = new CopyOnWriteArrayList<InferenceProvider>();
     try {
       app.withPropertyValues(
@@ -367,6 +371,22 @@ class VarveAutoConfigurationTest {
   private static ResolvedProvider openai(Wire wire) {
     var settings = said(Optional.ofNullable(wire), Optional.of("k"), Optional.empty());
     return ProviderCatalogue.resolve(Map.of("openai", settings), _ -> Optional.empty()).getFirst();
+  }
+
+  @ParameterizedTest
+  @CsvSource({
+    "openai, false",
+    "xai, false",
+    "ollama, false",
+    "groq, true",
+    "cerebras, true",
+    "mistral, true",
+    "nvidia, true",
+    "openrouter, true",
+    "lmstudio, true"
+  })
+  void whose_models_have_to_be_told_the_shape_of_an_answer(String id, boolean told) {
+    assertThat(Preset.of(id)).get().extracting(Preset::stateShapes).isEqualTo(told);
   }
 
   @Test

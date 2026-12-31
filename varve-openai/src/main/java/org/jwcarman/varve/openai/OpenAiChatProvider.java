@@ -34,6 +34,7 @@ import org.jwcarman.varve.InferenceProvider;
 import org.jwcarman.varve.InferenceResult;
 import org.jwcarman.varve.InferenceResult.Failure;
 import org.jwcarman.varve.InferenceResult.Failure.Kind;
+import org.jwcarman.varve.Rendering;
 import org.jwcarman.varve.Usage;
 import org.jwcarman.varve.VendorProperties;
 
@@ -94,7 +95,9 @@ public final class OpenAiChatProvider implements InferenceProvider, AutoCloseabl
     var params = params(context, options).build();
     try {
       return ChatResults.read(
-          connection.client().chat().completions().create(params), options.model());
+          connection.client().chat().completions().create(params),
+          options.model(),
+          statesShape(context, options));
     } catch (OpenAIException e) {
       return OpenAiFailures.of(e, Usage.unreported(options.model()));
     }
@@ -107,12 +110,13 @@ public final class OpenAiChatProvider implements InferenceProvider, AutoCloseabl
         params(context, options)
             .streamOptions(ChatCompletionStreamOptions.builder().includeUsage(true).build())
             .build();
-    var heard = new Heard(narrator);
+    boolean statesShape = statesShape(context, options);
+    var heard = new Heard(statesShape ? Rendering.unfenced(narrator) : narrator);
     try (var stream = connection.client().chat().completions().createStreaming(params)) {
       stream.stream().forEach(heard::chunk);
       return heard
           .whole()
-          .map(completion -> ChatResults.read(completion, options.model()))
+          .map(completion -> ChatResults.read(completion, options.model(), statesShape))
           .orElseGet(() ->
               new Failure(
                   Kind.UNKNOWN,
@@ -126,7 +130,12 @@ public final class OpenAiChatProvider implements InferenceProvider, AutoCloseabl
   private ChatCompletionCreateParams.Builder params(
       InferenceContext context, InferenceOptions options) {
     var settings = OpenAiSettings.chat(VendorProperties.merged(properties, options));
-    return ChatRequests.params(context, options, stateShapes, settings);
+    return ChatRequests.params(context, options, statesShape(context, options), settings);
+  }
+
+  /** Without tools there is nothing that enforcing it could get in the way of. */
+  private boolean statesShape(InferenceContext context, InferenceOptions options) {
+    return stateShapes && options.answer().isPresent() && !context.tools().isEmpty();
   }
 
   /** Puts the pieces back together. */

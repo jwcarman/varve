@@ -16,6 +16,7 @@
 package org.jwcarman.varve.openai;
 
 import static org.jwcarman.varve.Rendering.FAILED_TURN;
+import static org.jwcarman.varve.Rendering.SHAPE_REMINDER;
 import static org.jwcarman.varve.Rendering.ambient;
 import static org.jwcarman.varve.Rendering.joined;
 import static org.jwcarman.varve.Rendering.known;
@@ -48,6 +49,7 @@ import org.jwcarman.varve.Block.ToolCall;
 import org.jwcarman.varve.Exchange;
 import org.jwcarman.varve.InferenceContext;
 import org.jwcarman.varve.InferenceOptions;
+import org.jwcarman.varve.Rendering;
 import org.jwcarman.varve.Schema;
 import org.jwcarman.varve.ToolChoice;
 import org.jwcarman.varve.ToolDescriptor;
@@ -63,16 +65,14 @@ final class ChatRequests {
   static ChatCompletionCreateParams.Builder params(
       InferenceContext context,
       InferenceOptions options,
-      boolean stateShapes,
+      boolean statesShape,
       OpenAiSettings settings) {
     var params = ChatCompletionCreateParams.builder().model(options.model());
     params.addSystemMessage(
-        options
-            .answer()
-            .filter(_ -> stateShapes)
-            .map(shape -> context.instructions() + stated(shape))
-            .orElseGet(context::instructions));
-    messages(params, context);
+        joined(
+            context.instructions(),
+            options.answer().filter(_ -> statesShape).map(Rendering::shape).orElse("")));
+    messages(params, context, statesShape ? SHAPE_REMINDER : "");
     context.tools().forEach(tool -> params.addFunctionTool(offered(tool, settings.strictTools())));
     // AUTO is what saying nothing means, and some servers would rather hear nothing.
     if (options.toolChoice() == ToolChoice.REQUIRED) {
@@ -81,7 +81,7 @@ final class ChatRequests {
     } else if (options.toolChoice() == ToolChoice.ANSWER && !context.tools().isEmpty()) {
       params.toolChoice(ChatCompletionToolChoiceOption.Auto.NONE);
     }
-    options.answer().filter(_ -> !stateShapes).ifPresent(shape -> enforce(params, shape));
+    options.answer().filter(_ -> !statesShape).ifPresent(shape -> enforce(params, shape));
     options.maxOutputTokens().ifPresent(params::maxCompletionTokens);
     settings
         .effort()
@@ -108,14 +108,16 @@ final class ChatRequests {
 
   /** In the order of the strata, so that as much as possible has been seen before. */
   private static void messages(
-      ChatCompletionCreateParams.Builder params, InferenceContext context) {
+      ChatCompletionCreateParams.Builder params, InferenceContext context, String reminder) {
     if (!context.summaries().isEmpty()) {
       params.addUserMessage(written("summary", context.summaries()));
     }
     context.history().forEach(turn -> over(params, turn));
 
     var active = context.activeTurn();
-    var notes = ambient(active).iterator();
+    List<String> said = new ArrayList<>(ambient(active));
+    said.addLast(joined(said.removeLast(), reminder));
+    var notes = said.iterator();
     params.addMessage(user(known(context), active.input(), notes.next()));
     for (var exchange : active.exchanges()) {
       exchange(params, exchange);
@@ -229,10 +231,5 @@ final class ChatRequests {
                     .strict(projected.strict())
                     .build())
             .build());
-  }
-
-  private static String stated(Schema shape) {
-    return "\n\nWhen you are ready to answer, reply with only JSON that fits this schema: "
-        + shape.json();
   }
 }

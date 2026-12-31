@@ -29,6 +29,7 @@ import org.jwcarman.varve.InferenceProvider;
 import org.jwcarman.varve.InferenceResult;
 import org.jwcarman.varve.InferenceResult.Failure;
 import org.jwcarman.varve.InferenceResult.Failure.Kind;
+import org.jwcarman.varve.Rendering;
 import org.jwcarman.varve.Usage;
 import software.amazon.awssdk.core.exception.AbortedException;
 import software.amazon.awssdk.services.bedrockruntime.BedrockRuntimeAsyncClient;
@@ -86,7 +87,8 @@ public final class BedrockProvider implements InferenceProvider, AutoCloseable {
   @Override
   public InferenceResult infer(InferenceContext context, InferenceOptions options) {
     var requests = requests(context, options);
-    var results = new ConverseResults(options.model(), requests.mustAnswer());
+    var results =
+        new ConverseResults(options.model(), requests.mustAnswer(), requests.statesShape());
     if (Thread.currentThread().isInterrupted()) {
       return interrupted(Usage.unreported(options.model()));
     }
@@ -105,11 +107,12 @@ public final class BedrockProvider implements InferenceProvider, AutoCloseable {
   public InferenceResult infer(
       InferenceContext context, InferenceOptions options, InferenceNarrator narrator) {
     var requests = requests(context, options);
-    var results = new ConverseResults(options.model(), requests.mustAnswer());
+    var results =
+        new ConverseResults(options.model(), requests.mustAnswer(), requests.statesShape());
     if (Thread.currentThread().isInterrupted()) {
       return interrupted(Usage.unreported(options.model()));
     }
-    var pieces = new Pieces(narrator);
+    var pieces = new Pieces(requests.statesShape() ? Rendering.unfenced(narrator) : narrator);
     // Amazon's client has a thread of its own. Whoever listens should not have to know.
     var arrived = new LinkedBlockingQueue<Optional<ConverseStreamOutput>>();
     var call =

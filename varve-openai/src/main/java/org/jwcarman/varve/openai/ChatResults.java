@@ -36,6 +36,7 @@ import org.jwcarman.varve.InferenceResult.Failure.Kind;
 import org.jwcarman.varve.InferenceResult.Refusal;
 import org.jwcarman.varve.InferenceResult.ToolCalls;
 import org.jwcarman.varve.InferenceResult.Truncated;
+import org.jwcarman.varve.Rendering;
 import org.jwcarman.varve.Usage;
 
 /** From what came back to what it means. */
@@ -43,7 +44,10 @@ final class ChatResults {
 
   private ChatResults() {}
 
-  static InferenceResult read(ChatCompletion completion, String asked) {
+  /**
+   * @param unfence whether an answer is JSON that may be in a code block
+   */
+  static InferenceResult read(ChatCompletion completion, String asked, boolean unfence) {
     String model = completion._model().asString().filter(it -> !it.isBlank()).orElse(asked);
     var usage = usage(completion._usage().asKnown(), model);
     if (completion.choicesOrThrow().isEmpty()) {
@@ -75,15 +79,16 @@ final class ChatResults {
       }
       return new ToolCalls(asking(text, functions.stream().map(ChatResults::call).toList()), usage);
     }
-    if (text.isBlank()) {
+    String answer = unfence ? Rendering.unfenced(text) : text;
+    if (answer.isBlank()) {
       return new Failure(
           Kind.PERMANENT,
           cutOff ? "it ran out of room before it said anything" : "the answer was empty",
           usage);
     }
     return cutOff
-        ? new Truncated(List.of(new Text(text)), usage)
-        : new Answer(List.of(new Text(text)), usage);
+        ? new Truncated(List.of(new Text(answer)), usage)
+        : new Answer(List.of(new Text(answer)), usage);
   }
 
   /** Words that come with calls are not an answer. */

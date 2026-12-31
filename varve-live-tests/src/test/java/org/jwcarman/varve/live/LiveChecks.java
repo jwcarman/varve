@@ -238,14 +238,16 @@ abstract class LiveChecks {
           assertThat(usage.output().orElse(0)).isPositive();
           assertThat(usage.cacheRead().orElse(0)).isBetween(0, usage.input().orElseThrow());
         });
-    assertThat(usages.getFirst().cacheRead().orElse(0)).isZero();
     if (promisesToRemember()) {
       assertThat(remembered(usages)).as("read from a cache, by turn: %s", usages).isTrue();
     }
   }
 
+  /** More than the first time, when some already have a little that is the same for everybody. */
   private static boolean remembered(List<Usage> usages) {
-    return usages.stream().anyMatch(it -> it.cacheRead().orElse(0) > 0);
+    return usages.stream()
+        .mapToInt(it -> it.cacheRead().orElse(0))
+        .anyMatch(it -> it > usages.getFirst().cacheRead().orElse(0));
   }
 
   /** Only if somebody asked for it, since it costs money, and only with one of these. */

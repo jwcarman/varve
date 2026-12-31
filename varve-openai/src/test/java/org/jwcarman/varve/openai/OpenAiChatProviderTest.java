@@ -51,6 +51,7 @@ import org.jwcarman.varve.InferenceResult.Failure.Kind;
 import org.jwcarman.varve.InferenceResult.Refusal;
 import org.jwcarman.varve.InferenceResult.ToolCalls;
 import org.jwcarman.varve.InferenceResult.Truncated;
+import org.jwcarman.varve.Rendering;
 import org.jwcarman.varve.Schema;
 import org.jwcarman.varve.Section;
 import org.jwcarman.varve.ToolChoice;
@@ -437,14 +438,107 @@ class OpenAiChatProviderTest {
       assertThat(messages(body)).first().isEqualTo("system: Count things.");
     }
 
-    @Test
-    void or_in_one_it_is_only_told_of() throws Exception {
-      try (var vendor = new FakeOpenAi(it -> respond(it, 200, whole(TEN, "stop")))) {
-        OpenAiChatProvider.of(it -> it.client(vendor.client).stateShapes())
-            .infer(HOW_MANY, OPTIONS.withAnswer(COUNT));
-        var body = vendor.received.getFirst();
+    @Nested
+    class Or_in_one_it_is_only_told_of {
+
+      private static final String FENCED =
+          "{\"role\":\"assistant\",\"content\":\"```json\\n{\\\"count\\\":10}\\n```\"}";
+      private static final Text BARE = new Text("{\"count\":10}");
+
+      private final InferenceContext reading = HOW_MANY.withTools(List.of(READ));
+      private final InferenceOptions counting = OPTIONS.withAnswer(COUNT);
+
+      private JsonNode told(InferenceContext context, InferenceOptions options) throws Exception {
+        try (var vendor = new FakeOpenAi(it -> respond(it, 200, whole(TEN, "stop")))) {
+          OpenAiChatProvider.of(it -> it.client(vendor.client).stateShapes())
+              .infer(context, options);
+          return vendor.received.getFirst();
+        }
+      }
+
+      @Test
+      void at_the_beginning_and_again_at_the_very_end() throws Exception {
+        var body = told(reading, counting);
         assertThat(body.has("response_format")).isFalse();
-        assertThat(messages(body).getFirst()).contains(COUNT.json());
+        assertThat(messages(body))
+            .containsExactly(
+                "system: Count things.\n\n" + Rendering.shape(COUNT),
+                "user: How many?\n\n" + Rendering.SHAPE_REMINDER);
+        assertThat(Rendering.shape(COUNT)).endsWith(COUNT.json());
+      }
+
+      @Test
+      void after_what_a_tool_said() throws Exception {
+        var call = new ToolCall("c1", "read", "{\"count\":1}");
+        var exchange = new ToolCalls(List.of(call), USAGE).with(List.of(ToolResult.of(call, "10")));
+        var body = told(reading.with(exchange), counting);
+        assertThat(messages(body))
+            .endsWith(
+                "user: How many?", "assistant: ", "tool: 10", "user: " + Rendering.SHAPE_REMINDER);
+      }
+
+      @Test
+      void but_not_if_there_are_no_tools_for_it_to_get_in_the_way_of() throws Exception {
+        var body = told(HOW_MANY, counting);
+        assertThat(body.has("response_format")).isTrue();
+        assertThat(messages(body)).containsExactly("system: Count things.", "user: How many?");
+      }
+
+      @Test
+      void and_not_if_no_shape_was_asked_for() throws Exception {
+        assertThat(messages(told(reading, OPTIONS)))
+            .containsExactly("system: Count things.", "user: How many?");
+      }
+
+      @ParameterizedTest
+      @ValueSource(strings = {"stop", "length"})
+      void and_a_code_block_around_it_is_taken_away(String reason) throws Exception {
+        try (var vendor = new FakeOpenAi(it -> respond(it, 200, whole(FENCED, reason)))) {
+          var stating = OpenAiChatProvider.of(it -> it.client(vendor.client).stateShapes());
+          assertThat(stating.infer(reading, counting))
+              .isEqualTo(
+                  reason.equals("stop")
+                      ? new Answer(List.of(BARE), USAGE)
+                      : new Truncated(List.of(BARE), USAGE));
+          var enforcing = OpenAiChatProvider.of(it -> it.client(vendor.client));
+          assertThat(enforcing.infer(reading, counting).toString()).contains("```json");
+        }
+      }
+
+      @Test
+      void but_whoever_listens_hears_one_in_any_other_answer() throws Exception {
+        try (var vendor =
+            new FakeOpenAi(it ->
+                stream(
+                    it,
+                    piece("{\"content\":\"```json\"}", "null"),
+                    piece("{}", "\"stop\""),
+                    USED,
+                    "[DONE]"))) {
+          var page = new Page();
+          OpenAiChatProvider.of(it -> it.client(vendor.client).stateShapes())
+              .infer(reading, OPTIONS, page);
+          assertThat(page.heard).containsExactly("```json");
+        }
+      }
+
+      @Test
+      void also_for_whoever_listens() throws Exception {
+        try (var vendor =
+            new FakeOpenAi(it ->
+                stream(
+                    it,
+                    piece("{\"content\":\"```json\\n{\\\"count\\\":\"}", "null"),
+                    piece("{\"content\":\"10}\\n```\"}", "null"),
+                    piece("{}", "\"stop\""),
+                    USED,
+                    "[DONE]"))) {
+          var page = new Page();
+          var provider = OpenAiChatProvider.of(it -> it.client(vendor.client).stateShapes());
+          assertThat(provider.infer(reading, counting, page))
+              .isEqualTo(new Answer(List.of(BARE), USAGE));
+          assertThat(page.heard).containsExactly("{\"count\":", "10}");
+        }
       }
     }
   }

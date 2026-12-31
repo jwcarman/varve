@@ -15,7 +15,6 @@
  */
 package org.jwcarman.varve.live;
 
-import java.util.Map;
 import org.junit.jupiter.api.condition.EnabledIf;
 
 @EnabledIf("asked")
@@ -32,16 +31,5 @@ class GroqLiveTest extends PresetLiveChecks {
   @Override
   String model() {
     return model("groq", "openai/gpt-oss-120b");
-  }
-
-  /** It says not to ask for a shape and offer tools at once. */
-  @Override
-  Map<String, Object> settings() {
-    return Map.of("state-shapes", "true");
-  }
-
-  @Override
-  boolean enforcesShapes() {
-    return false;
   }
 }

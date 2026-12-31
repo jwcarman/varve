@@ -73,5 +73,5 @@ varve:
 | `region` | only for `bedrock`, which needs it if it is your own |
 | `vendor` | who is really behind it |
 | `timeout` | how long a call may take |
-| `state-shapes` | only for `openai-chat`. See [Vendors](vendors.md#openai). |
+| `state-shapes` | only for `openai-chat`. On for `openrouter`, `nvidia`, `groq`, `mistral`, `cerebras` and `lmstudio`. See [Vendors](vendors.md#openai). |
 | `properties` | the vendor's [properties](vendors.md#properties) |

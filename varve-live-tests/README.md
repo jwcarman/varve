@@ -29,8 +29,7 @@ For one vendor, say `-Dtest='AnthropicLiveTest'`.
 | Cerebras | `CEREBRAS_API_KEY` | `gpt-oss-120b`, or `-Dlive.cerebras.model=...` |
 | OpenRouter | `OPENROUTER_API_KEY` | Grok 4.7, Muse Spark 1.3, Mistral Large 4, Nemotron 3.5 Super and Command A+, or `-Dlive.openrouter.model=...` with commas between them |
 
-From Grok on, each is set up by its Spring Boot preset. Groq and Cerebras say not to ask for a shape and offer tools
-in one request, so these two also set `state-shapes`. Only Grok and Groq are expected to read from a cache.
+From Grok on, each is set up by its Spring Boot preset. Only Grok and Groq are expected to read from a cache.
 
 OpenRouter chooses who serves a model. For a model that a company in China also serves, a request may go there.
 

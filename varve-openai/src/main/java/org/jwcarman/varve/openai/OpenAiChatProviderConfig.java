@@ -29,7 +29,8 @@ public final class OpenAiChatProviderConfig extends OpenAiProviderConfig<OpenAiC
 
   /**
    * For a server whose models stop calling tools when it enforces the shape of an answer, as LM
-   * Studio's do. The model is told the shape instead, and usually keeps to it.
+   * Studio's do, or one that cannot do both. When there are tools, the model is told the shape
+   * instead, and usually keeps to it.
    */
   public OpenAiChatProviderConfig stateShapes() {
     this.stateShapes = true;
