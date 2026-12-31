@@ -34,7 +34,7 @@ class InferenceOptionsTest {
 
   @Test
   void a_model_is_all_it_takes() {
-    assertThat(PLAIN)
+    assertThat(InferenceOptions.of("some-model"))
         .isEqualTo(
             new InferenceOptions(
                 "some-model", ToolChoice.AUTO, Optional.empty(), OptionalInt.empty(), Map.of()));
