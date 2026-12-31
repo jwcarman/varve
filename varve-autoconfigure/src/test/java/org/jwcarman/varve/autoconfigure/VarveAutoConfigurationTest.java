@@ -78,7 +78,7 @@ class VarveAutoConfigurationTest {
             "varve.providers.lmstudio.enabled=true")
         .run(it -> {
           assertThat(providers(it)).containsOnlyKeys("openai", "anthropic", "xai", "lmstudio");
-          assertThat(it.getBean("openai")).isInstanceOf(OpenAiChatProvider.class);
+          assertThat(it.getBean("openai")).isInstanceOf(OpenAiResponsesProvider.class);
           assertThat(it.getBean("anthropic")).isInstanceOf(AnthropicProvider.class);
           assertThat(it.getBean("xai", InferenceProvider.class).vendor()).isEqualTo("x_ai");
         });
@@ -108,14 +108,20 @@ class VarveAutoConfigurationTest {
   void the_same_vendor_can_be_there_twice_on_different_wires() {
     app.withPropertyValues(
             "openai.api-key=k",
-            "varve.providers.thinker.wire=openai-responses",
-            "varve.providers.thinker.base-url=https://api.openai.com/v1",
-            "varve.providers.thinker.api-key=k",
-            "varve.providers.thinker.properties.openai.reasoning.effort=high")
+            "varve.providers.older.wire=openai-chat",
+            "varve.providers.older.base-url=https://api.openai.com/v1",
+            "varve.providers.older.api-key=k",
+            "varve.providers.older.properties.openai.reasoning.effort=none")
         .run(it -> {
-          assertThat(providers(it)).containsOnlyKeys("openai", "thinker");
-          assertThat(it.getBean("thinker")).isInstanceOf(OpenAiResponsesProvider.class);
+          assertThat(providers(it)).containsOnlyKeys("openai", "older");
+          assertThat(it.getBean("older")).isInstanceOf(OpenAiChatProvider.class);
         });
+  }
+
+  @Test
+  void a_preset_can_be_told_to_use_another_wire() {
+    app.withPropertyValues("openai.api-key=k", "varve.providers.openai.wire=openai-chat")
+        .run(it -> assertThat(it.getBean("openai")).isInstanceOf(OpenAiChatProvider.class));
   }
 
   @Test
@@ -341,6 +347,7 @@ class VarveAutoConfigurationTest {
       app.withPropertyValues(
               "openai.api-key=k1",
               "openai.base-url=" + url,
+              "varve.providers.openai.wire=openai-chat",
               "varve.providers.openai.properties.openai.service_tier=flex",
               "varve.providers.lmstudio.enabled=true",
               "varve.providers.lmstudio.base-url=" + url)
@@ -386,9 +393,9 @@ class VarveAutoConfigurationTest {
         .getFirst();
   }
 
-  private static ResolvedProvider openai(Wire wire) {
+  private static ResolvedProvider xai(Wire wire) {
     var settings = said(Optional.ofNullable(wire), Optional.of("k"), Optional.empty());
-    return ProviderCatalogue.resolve(Map.of("openai", settings), _ -> Optional.empty()).getFirst();
+    return ProviderCatalogue.resolve(Map.of("xai", settings), _ -> Optional.empty()).getFirst();
   }
 
   @ParameterizedTest
@@ -415,8 +422,8 @@ class VarveAutoConfigurationTest {
 
   @Test
   void what_was_measured_on_one_wire_is_not_assumed_of_another() {
-    assertThat(openai(null).properties()).containsExactly(Map.entry("openai.tools.strict", "true"));
-    assertThat(openai(Wire.OPENAI_RESPONSES).properties()).isEmpty();
+    assertThat(xai(null).properties()).containsExactly(Map.entry("openai.tools.strict", "true"));
+    assertThat(xai(Wire.OPENAI_RESPONSES).properties()).isEmpty();
     assertThat(lmstudio(null).stateShapes()).isTrue();
     assertThat(lmstudio(Wire.OPENAI_RESPONSES).stateShapes()).isFalse();
   }
