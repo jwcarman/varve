@@ -28,6 +28,7 @@ import org.jwcarman.methodical.ParameterResolver;
 import org.jwcarman.methodical.ParameterResolver.Adapted;
 import org.jwcarman.methodical.ParameterResolver.Binding;
 import org.jwcarman.methodical.jackson3.Jackson3ParameterResolver;
+import org.jwcarman.methodical.schema.JakartaValidationAnnotations;
 import org.jwcarman.methodical.schema.JsonSchemas;
 import org.jwcarman.methodical.schema.MethodSchemas;
 import org.jwcarman.methodical.schema.OpenApiAnnotations;
@@ -58,6 +59,7 @@ final class MethodTools {
     this.schemas =
         MethodSchemas.builder(
                 JsonSchemas.builder(mapper)
+                    .annotations(new JakartaValidationAnnotations())
                     .annotations(new OpenApiAnnotations())
                     .requireProperties()
                     .build())

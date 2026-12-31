@@ -160,8 +160,27 @@ Optional<String> note)`, only `note` may be left out. A field that has a value o
 model may leave it out.
 
 Text goes back as it is, pictures and documents too, and anything else as JSON. When an argument is missing or
-does not fit the schema, the model is told what is wrong and the method is not called. That goes for the limits
-you set too, such as `@Schema(description = "How many nights.", minimum = "1")`.
+does not fit the schema, the model is told what is wrong and the method is not called.
+
+That goes for the limits you set too. Use the annotations of Jakarta Validation,
+`jakarta.validation.constraints`:
+
+```java
+@ToolMethod("Books a table.")
+String book(@Schema(description = "How many people.") @Min(1) @Max(12) int people) {
+  return reserve(people);
+}
+```
+
+The model is told the limits, and Varve checks them itself, so you need no validator such as Hibernate
+Validator. It checks only what the model fills in, not what a `ParameterResolver` gives or what the method
+returns.
+
+A constraint that a JSON schema has no way to say, such as `@Past` or one with a validator of your own, is an
+error when the tools are made, because nothing would check it. Check that inside the method instead.
+Methodical's guide lists
+[the ones that work](https://jwcarman.org/methodical/guides/json-schema/#annotations). `@Schema` can set
+limits as well, such as `minimum = "1"`.
 
 The descriptor says what shape a result has if it always goes back as JSON, as a record or a list of them does.
 For now only OpenAI's Responses API has a place for that. For a tool you write yourself, add it with
