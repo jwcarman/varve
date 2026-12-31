@@ -389,6 +389,12 @@ class VarveAutoConfigurationTest {
     assertThat(Preset.of(id)).get().extracting(Preset::stateShapes).isEqualTo(told);
   }
 
+  /** It turns away tools of which only some are strict. */
+  @Test
+  void cerebras_is_not_asked_for_strict_tools() {
+    assertThat(Preset.of("cerebras")).get().extracting(Preset::properties).isEqualTo(Map.of());
+  }
+
   @Test
   void what_was_measured_on_one_wire_is_not_assumed_of_another() {
     assertThat(openai(null).properties()).containsExactly(Map.entry("openai.tools.strict", "true"));

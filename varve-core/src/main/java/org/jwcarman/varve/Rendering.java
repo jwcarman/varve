@@ -115,7 +115,8 @@ public final class Rendering {
    */
   public static String shape(Schema shape) {
     return "Your answer is read by a program. Call whatever tools you need first. Then answer with"
-        + " nothing but JSON that matches this schema, with no words around it and no code block:\n"
+        + " nothing but JSON, with no words around it and no code block. It has to be your answer"
+        + " itself, filled in, and not a schema. This is the JSON Schema that it has to match:\n"
         + shape.json();
   }
 

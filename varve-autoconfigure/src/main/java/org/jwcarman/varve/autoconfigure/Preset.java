@@ -36,7 +36,7 @@ record Preset(
     boolean stateShapes,
     Map<String, String> properties) {
 
-  /** Each hosted one was measured to accept this. */
+  /** Each hosted one that has this was measured to accept it. */
   private static final Map<String, String> STRICT_TOOLS = Map.of("openai.tools.strict", "true");
 
   static final List<Preset> ALL =
@@ -71,7 +71,15 @@ record Preset(
           likeOpenAi("nvidia", "https://integrate.api.nvidia.com/v1", "nvidia", true),
           likeOpenAi("groq", "https://api.groq.com/openai/v1", "groq", true),
           likeOpenAi("mistral", "https://api.mistral.ai/v1", "mistral_ai", true),
-          likeOpenAi("cerebras", "https://api.cerebras.ai/v1", "cerebras", true),
+          // Turns away tools of which only some are strict, and not every tool can be.
+          new Preset(
+              "cerebras",
+              Wire.OPENAI_CHAT,
+              Optional.of("https://api.cerebras.ai/v1"),
+              "cerebras",
+              Optional.of("cerebras.api-key"),
+              true,
+              Map.of()),
           onThisComputer("lmstudio", "http://localhost:1234/v1", true),
           onThisComputer("ollama", "http://localhost:11434/v1", false));
 

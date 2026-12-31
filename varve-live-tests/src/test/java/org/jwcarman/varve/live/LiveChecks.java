@@ -18,12 +18,14 @@ package org.jwcarman.varve.live;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.fail;
 
+import java.time.Duration;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.locks.LockSupport;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
@@ -38,6 +40,8 @@ import org.jwcarman.varve.InferenceOptions;
 import org.jwcarman.varve.InferenceProvider;
 import org.jwcarman.varve.InferenceResult;
 import org.jwcarman.varve.InferenceResult.Answer;
+import org.jwcarman.varve.InferenceResult.Failure;
+import org.jwcarman.varve.InferenceResult.Failure.Kind;
 import org.jwcarman.varve.InferenceResult.ToolCalls;
 import org.jwcarman.varve.Schema;
 import org.jwcarman.varve.ToolResult;
@@ -51,8 +55,8 @@ import org.slf4j.LoggerFactory;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
- * What has to be true of every vendor, asked of a real model. Nothing here is retried, so that
- * whatever goes wrong is seen.
+ * What has to be true of every vendor, asked of a real model. Only what Varve says may pass is
+ * tried again, after a while, and all of it is in the output.
  */
 @DisplayNameGeneration(ReplaceUnderscores.class)
 abstract class LiveChecks {
@@ -63,6 +67,10 @@ abstract class LiveChecks {
   private static final int MOST_CALLS = 8;
 
   private static final int MOST_TURNS = 4;
+
+  /** The limits of a small account are for each minute, and these add up to two. */
+  private static final List<Duration> WAITS =
+      List.of(Duration.ofSeconds(20), Duration.ofSeconds(40), Duration.ofSeconds(60));
 
   private final Shop shop = new Shop();
   private final Toolbox toolbox = Toolbox.of(AnnotatedTools.of(shop));
@@ -117,6 +125,21 @@ abstract class LiveChecks {
   }
 
   private InferenceResult ask(
+      InferenceContext context, InferenceOptions options, List<String> heard) {
+    var result = askOnce(context, options, heard);
+    for (var wait : WAITS) {
+      if (!(result instanceof Failure failure) || failure.kind() != Kind.TRANSIENT) {
+        return result;
+      }
+      LOG.info("Trying again in {} seconds", wait.toSeconds());
+      LockSupport.parkNanos(wait.toNanos());
+      heard.clear();
+      result = askOnce(context, options, heard);
+    }
+    return result;
+  }
+
+  private InferenceResult askOnce(
       InferenceContext context, InferenceOptions options, List<String> heard) {
     var result = provider.infer(context, options, heard::add);
     LOG.info("{} {}: {}", provider.vendor(), model(), result);

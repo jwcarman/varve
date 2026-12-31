@@ -60,6 +60,8 @@ import org.jwcarman.varve.Turn.Result;
 /** From what is asked to how OpenAI wants to be asked it. */
 final class ChatRequests {
 
+  private static final String NOTHING = "(nothing)";
+
   private ChatRequests() {}
 
   static ChatCompletionCreateParams.Builder params(
@@ -209,11 +211,15 @@ final class ChatRequests {
         .build();
   }
 
-  /** Only words can go here, and there is nowhere else to say that it failed. */
+  /**
+   * Only words can go here, and there is nowhere else to say that it failed. Not every server takes
+   * a blank one.
+   */
   private static ChatCompletionToolMessageParam answered(ToolResult result) {
+    String said = said(result);
     return ChatCompletionToolMessageParam.builder()
         .toolCallId(result.callId())
-        .content(said(result))
+        .content(said.isBlank() ? NOTHING : said)
         .build();
   }
 

@@ -326,6 +326,13 @@ class OpenAiChatProviderTest {
   class Content {
 
     @Test
+    void of_a_result_is_never_blank() throws Exception {
+      var call = new ToolCall("c1", "read", "{}");
+      var done = new ToolCalls(List.of(call), USAGE).with(List.of(ToolResult.of(call, List.of())));
+      assertThat(messages(sent(HOW_MANY.with(done)))).last().isEqualTo("tool: (nothing)");
+    }
+
+    @Test
     void of_a_turn_that_is_over_has_the_calls_it_made() throws Exception {
       var call = new ToolCall("c0", "read", "{}");
       var earlier =
@@ -559,6 +566,28 @@ class OpenAiChatProviderTest {
               .isInstanceOfSatisfying(Failure.class, it -> assertThat(it.kind()).isEqualTo(kind));
         }
         assertThat(vendor.received).hasSize(2);
+      }
+    }
+
+    /** Groq's model does this, and Groq tells us in one of these ways. */
+    @ParameterizedTest
+    @ValueSource(
+        strings = {
+          "{\"error\":{\"message\":\"Failed to call a function.\",\"code\":\"tool_use_failed\"}}",
+          "{\"error\":{\"message\":\"attempted to call tool 'json' which was not in request.tools\"}}"
+        })
+    void is_worth_trying_again_if_the_model_made_up_a_tool(String error) throws Exception {
+      try (var refused = new FakeOpenAi(it -> respond(it, 400, error));
+          var halfway = new FakeOpenAi(it -> stream(it, error))) {
+        for (var result :
+            List.of(
+                OpenAiChatProvider.of(it -> it.client(refused.client)).infer(HOW_MANY, OPTIONS),
+                OpenAiChatProvider.of(it -> it.client(halfway.client))
+                    .infer(HOW_MANY, OPTIONS, new Page()))) {
+          assertThat(result)
+              .isInstanceOfSatisfying(
+                  Failure.class, it -> assertThat(it.kind()).isEqualTo(Kind.TRANSIENT));
+        }
       }
     }
 

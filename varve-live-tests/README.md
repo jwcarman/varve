@@ -21,7 +21,7 @@ For one vendor, say `-Dtest='AnthropicLiveTest'`.
 | OpenAI Responses | `OPENAI_API_KEY` | `gpt-6.2-sol`, or `-Dlive.openai.model=...` |
 | OpenAI Chat Completions | `OPENAI_API_KEY` | `gpt-6.1-terra`, or `-Dlive.openai-chat.model=...` |
 | Anthropic | `ANTHROPIC_API_KEY` | `claude-opus-5-6`, or `-Dlive.anthropic.model=...` |
-| Bedrock | `AWS_BEARER_TOKEN_BEDROCK` and `AWS_REGION` | `global.anthropic.claude-sonnet-5-5`, or `-Dlive.bedrock.model=...` |
+| Bedrock | `AWS_BEARER_TOKEN_BEDROCK` and `AWS_REGION` | Ergo 1.0, Mistral Large 3, Nemotron 3 Super and GPT-OSS 120B, or `-Dlive.bedrock.model=...` with commas between them |
 | Grok | `XAI_API_KEY` | `grok-4.7`, or `-Dlive.xai.model=...` |
 | Groq | `GROQ_API_KEY` | `openai/gpt-oss-120b`, or `-Dlive.groq.model=...` |
 | NVIDIA | `NVIDIA_API_KEY` | `nvidia/nemotron-3.5-super-vl-120b-a12b`, or `-Dlive.nvidia.model=...` |
@@ -38,6 +38,11 @@ check of reasoning is left out.
 
 Bedrock also takes AWS credentials: `AWS_ACCESS_KEY_ID` and what goes with it, or `AWS_PROFILE`. One of these has to
 be set, so that nothing is ever charged to a default profile.
+
+For Claude on Bedrock, name it: `-Dlive.bedrock.model=global.anthropic.claude-sonnet-5-5`. The AWS account needs access to
+it first, for which Anthropic has a form in the Bedrock console.
+
+A call that fails in a way that may pass, such as a rate limit, is tried again up to three times over two minutes.
 
 What each model said, and what it used, is in the output.
 

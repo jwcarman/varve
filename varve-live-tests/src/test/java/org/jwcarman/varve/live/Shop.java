@@ -34,7 +34,7 @@ final class Shop {
   }
 
   record Item(
-      @Schema(description = "What it is, in one lower case word") String product,
+      @Schema(description = "What it is, in one lower case word, in the singular") String product,
       @Schema(description = "How many") int quantity,
       @Schema(description = "Which size") Size size) {}
 

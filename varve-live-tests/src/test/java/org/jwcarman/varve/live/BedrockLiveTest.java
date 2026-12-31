@@ -16,7 +16,10 @@
 package org.jwcarman.varve.live;
 
 import java.time.Duration;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.condition.EnabledIf;
+import org.junit.jupiter.params.ParameterizedClass;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.jwcarman.varve.InferenceOptions;
 import org.jwcarman.varve.bedrock.BedrockCacheTtl;
 import org.jwcarman.varve.bedrock.BedrockEffort;
@@ -25,7 +28,27 @@ import org.jwcarman.varve.bedrock.BedrockProvider;
 
 /** Only if the environment says who is asking, and never as whoever happens to be the default. */
 @EnabledIf("asked")
+@ParameterizedClass
+@MethodSource("models")
 class BedrockLiveTest extends LiveChecks {
+
+  private final String model;
+
+  BedrockLiveTest(String model) {
+    this.model = model;
+  }
+
+  /** Every account may use these. For Claude, somebody has to have filled in a form. */
+  static Stream<String> models() {
+    var usual =
+        String.join(
+            ",",
+            "global.amazon.ergo-1.0",
+            "mistral.mistral-large-3-675b-instruct",
+            "nvidia.nemotron-super-3-120b",
+            "openai.gpt-oss-120b-1:0");
+    return Stream.of(model("bedrock", usual).split(","));
+  }
 
   static boolean asked() {
     return asked("AWS_BEARER_TOKEN_BEDROCK", "AWS_ACCESS_KEY_ID", "AWS_PROFILE");
@@ -44,7 +67,7 @@ class BedrockLiveTest extends LiveChecks {
 
   @Override
   String model() {
-    return model("bedrock", "global.anthropic.claude-sonnet-5-5");
+    return model;
   }
 
   /** Many of the others turn away a request that says any of what is only said to this one. */
