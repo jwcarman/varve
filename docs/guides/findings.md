@@ -67,12 +67,23 @@ it enforces the shape for everyone.
 explained. For a server of your own, turn this on with
 [`stateShapes()`](vendors.md#openai).
 
-### Why there is no Gemini module
+### Gemini has the same trouble
 
-`gemini-3.8-flash` has the same trouble, but worse: with tools and an enforced shape it often went on calling
-tools, including ones that change things, and never answered. It finished 1 of 4 times on the Interactions
-API and 2 of 8 on `generateContent`, both called directly. Explaining the shape in words instead looks much
-better: 8 of 8 on a simple task, four of them in a Markdown code block. We are testing that on harder ones.
+With tools and an enforced shape, `gemini-3.8-flash` often went on calling tools, including ones that change
+things, and never answered. It finished 1 of 4 times on the Interactions API and 2 of 8 on
+`generateContent`, both called directly.
+
+With the shape explained in the words above, on the Interactions API, it was right every time:
+
+| Task | Right |
+|---|---|
+| One lookup | 16 of 16 |
+| Two lookups, then sums and a nested shape | 16 of 16 |
+| Two changes, each made exactly once | 16 of 16 |
+
+Half of those runs also asked for JSON without giving a schema. It made no difference.
+
+Varve had a Gemini module, and took it out over this before we had found those words. It has none for now.
 
 ## Some models call tools that do not exist
 
