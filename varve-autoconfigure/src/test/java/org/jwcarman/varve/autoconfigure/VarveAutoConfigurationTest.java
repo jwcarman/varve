@@ -402,7 +402,7 @@ class VarveAutoConfigurationTest {
   @CsvSource({
     "openai, false",
     "xai, false",
-    "ollama, false",
+    "ollama, true",
     "groq, true",
     "cerebras, true",
     "mistral, true",

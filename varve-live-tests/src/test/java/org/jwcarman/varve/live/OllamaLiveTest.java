@@ -19,13 +19,14 @@ import java.util.Map;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 
 /**
- * Against Ollama on this computer, which costs nothing. Whether a model is told the shape of its
- * answer, or made to keep to it, can be said, to find out which works.
+ * Against Ollama on this computer, which costs nothing. The model is told the shape of its answer,
+ * unless it is asked to be made to keep to it, to find out if one can.
  */
 @EnabledIfSystemProperty(named = "live.ollama.model", matches = ".+")
 class OllamaLiveTest extends PresetLiveChecks {
 
-  private static final boolean TOLD = Boolean.getBoolean("live.ollama.state-shapes");
+  private static final boolean TOLD =
+      !"false".equals(System.getProperty("live.ollama.state-shapes"));
 
   OllamaLiveTest() {
     super("ollama", "");
@@ -45,11 +46,5 @@ class OllamaLiveTest extends PresetLiveChecks {
   @Override
   boolean enforcesShapes() {
     return !TOLD;
-  }
-
-  /** It does not say what it remembered. */
-  @Override
-  boolean promisesToRemember() {
-    return false;
   }
 }

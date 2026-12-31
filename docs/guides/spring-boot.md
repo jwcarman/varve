@@ -67,7 +67,7 @@ This is what each preset sets, besides who to name as the vendor. Anything you s
 | `mistral` | `openai-chat` | `https://api.mistral.ai/v1` | yes | told |
 | `cerebras` | `openai-chat` | `https://api.cerebras.ai/v1` | no | told |
 | `lmstudio` | `openai-chat` | `http://localhost:1234/v1` | no | told |
-| `ollama` | `openai-chat` | `http://localhost:11434/v1` | no | enforced |
+| `ollama` | `openai-chat` | `http://localhost:11434/v1` | no | told |
 
 A strict tool is one whose arguments the service makes fit their schema, for each tool that can be strict.
 "Told" means that nothing guarantees the shape, so check the answer. [What We Found](findings.md) says why
@@ -107,5 +107,5 @@ varve:
 | `region` | only for `bedrock`, which needs it if it is your own |
 | `vendor` | who is really behind it |
 | `timeout` | how long a call may take |
-| `state-shapes` | only for `openai-chat`. On for `openrouter`, `nvidia`, `groq`, `mistral`, `cerebras` and `lmstudio`. See [Vendors](vendors.md#openai). |
+| `state-shapes` | only for `openai-chat`. On for `openrouter`, `nvidia`, `groq`, `mistral`, `cerebras`, `lmstudio` and `ollama`. See [Vendors](vendors.md#openai). |
 | `properties` | the vendor's [properties](vendors.md#properties) |
