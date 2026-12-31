@@ -38,6 +38,7 @@ import org.jwcarman.varve.Block.Media;
 import org.jwcarman.varve.Block.Text;
 import org.jwcarman.varve.Block.ToolCall;
 import org.jwcarman.varve.Block.VendorData;
+import org.jwcarman.varve.Exchange;
 import org.jwcarman.varve.InferenceContext;
 import org.jwcarman.varve.InferenceNarrator;
 import org.jwcarman.varve.InferenceOptions;
@@ -543,6 +544,51 @@ class OpenAiResponsesProviderTest {
     assertThat(asked(it -> respond(it, 403, body)))
         .isInstanceOfSatisfying(
             Failure.class, it -> assertThat(it.kind()).isEqualTo(Kind.PERMANENT));
+  }
+
+  @Test
+  void a_result_may_hold_what_can_be_shown_and_what_cannot() throws Exception {
+    var call = new ToolCall("c1", "read", "{}");
+    var pdf = Media.of("application/pdf", new byte[] {1}).named("order.pdf");
+    var sound = Media.of("audio/wav", new byte[] {1}).named("call.wav");
+    var result = new ToolResult("c1", List.of(new Text("Half of it."), pdf, sound), true);
+    var exchange = new Exchange(List.of(call), List.of(result), List.of());
+    var output = sent(HOW_MANY.with(exchange), OPTIONS).at("/input/3/output");
+    assertThat(output.valueStream().map(it -> it.get("type").asText()))
+        .containsExactly("input_text", "input_text", "input_file", "input_text");
+    assertThat(output.at("/0/text").asText()).isEqualTo("Error:");
+    assertThat(output.at("/1/text").asText()).isEqualTo("Half of it.");
+    assertThat(output.at("/2/filename").asText()).isEqualTo("order.pdf");
+    assertThat(output.at("/3/text").asText())
+        .isEqualTo("[call.wav (audio/wav) cannot be shown to you]");
+  }
+
+  @Test
+  void what_is_known_goes_around_a_picture() throws Exception {
+    var picture = Media.of("image/png", new byte[] {1});
+    var context =
+        HOW_MANY
+            .withActiveTurn(Turn.of(List.of(picture)))
+            .withState(List.of(new Section("stock", "Ten chairs.")))
+            .withAmbient(List.of(new Section("clock", "Noon.")));
+    var content = sent(context, OPTIONS).get("input").valueStream().toList().getLast();
+    assertThat(content.get("content").valueStream().map(it -> it.get("type").asText()))
+        .containsExactly("input_text", "input_image", "input_text");
+    assertThat(content.at("/content/0/text").asText()).contains("Ten chairs.");
+    assertThat(content.at("/content/2/text").asText()).contains("Noon.");
+  }
+
+  @Test
+  void a_vendor_that_is_down_is_a_failure_however_it_is_asked() throws Exception {
+    try (var vendor = new FakeOpenAi(it -> respond(it, 503, "{}"));
+        var provider =
+            OpenAiResponsesProvider.of(
+                it -> it.apiKey("a").baseUrl(vendor.url).organization("acme").vendor("acme"))) {
+      assertThat(provider.vendor()).isEqualTo("acme");
+      assertThat(provider.infer(HOW_MANY, OPTIONS)).isInstanceOf(Failure.class);
+      assertThat(provider.infer(HOW_MANY, OPTIONS, new Page())).isInstanceOf(Failure.class);
+      assertThat(vendor.received).hasSize(2);
+    }
   }
 
   @Test

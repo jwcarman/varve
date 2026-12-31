@@ -200,6 +200,17 @@ class OpenAiProvidersTest {
   }
 
   @Test
+  void what_makes_no_sense_is_turned_away_at_once() {
+    var never = Duration.ZERO;
+    assertThatThrownBy(() -> OpenAiChatProvider.of(it -> it.timeout(never)))
+        .isInstanceOf(IllegalArgumentException.class);
+    assertThatThrownBy(() -> OpenAiChatProvider.of(it -> it.vendor(" ")))
+        .isInstanceOf(IllegalArgumentException.class);
+    assertThatThrownBy(() -> OpenAiChatProvider.of(it -> it.apiKey(" ")))
+        .isInstanceOf(IllegalStateException.class);
+  }
+
+  @Test
   void one_call_is_made_however_it_goes_and_no_longer_than_allowed() throws Exception {
     try (var broken = new FakeOpenAi(it -> respond(it, 500, "{}"));
         var provider = OpenAiChatProvider.of(it -> it.apiKey("a").baseUrl(broken.url))) {
