@@ -68,7 +68,6 @@ record ResponsesRequests(String vendor, OpenAiSettings settings) {
     var params =
         ResponseCreateParams.builder()
             .model(options.model())
-            .instructions(context.instructions())
             .inputOfResponse(items(context))
             // Said aloud, since otherwise OpenAI keeps it.
             .store(false)
@@ -134,9 +133,14 @@ record ResponsesRequests(String vendor, OpenAiSettings settings) {
         .build();
   }
 
-  /** In the order of the strata, so that as much as possible has been seen before. */
+  /**
+   * In the order of the strata, so that as much as possible has been seen before. The instructions
+   * are a message, since what is in the field OpenAI has for them comes after all of this for its
+   * newer models, and is never remembered.
+   */
   private List<ResponseInputItem> items(InferenceContext context) {
     List<ResponseInputItem> items = new ArrayList<>();
+    items.add(message(EasyInputMessage.Role.DEVELOPER, context.instructions()));
     if (!context.summaries().isEmpty()) {
       items.add(message(EasyInputMessage.Role.USER, written("summary", context.summaries())));
     }

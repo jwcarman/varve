@@ -13,10 +13,23 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.jwcarman.varve.gemini;
+package org.jwcarman.varve.live;
 
-/** Whether it says what it thought. */
-public enum GeminiThinkingSummaries {
-  AUTO,
-  NONE
+import org.junit.jupiter.api.condition.EnabledIf;
+
+@EnabledIf("asked")
+class GroqLiveTest extends PresetLiveChecks {
+
+  GroqLiveTest() {
+    super("groq", "GROQ_API_KEY");
+  }
+
+  static boolean asked() {
+    return asked("GROQ_API_KEY");
+  }
+
+  @Override
+  String model() {
+    return model("groq", "openai/gpt-oss-120b");
+  }
 }

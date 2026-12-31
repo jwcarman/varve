@@ -32,14 +32,16 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.jwcarman.varve.InferenceContext;
 import org.jwcarman.varve.InferenceOptions;
 import org.jwcarman.varve.InferenceProvider;
 import org.jwcarman.varve.InferenceResult;
 import org.jwcarman.varve.Schema;
+import org.jwcarman.varve.ToolDescriptor;
 import org.jwcarman.varve.anthropic.AnthropicProvider;
 import org.jwcarman.varve.bedrock.BedrockProvider;
-import org.jwcarman.varve.gemini.GeminiProvider;
 import org.jwcarman.varve.openai.OpenAiChatProvider;
 import org.jwcarman.varve.openai.OpenAiResponsesProvider;
 import org.springframework.boot.autoconfigure.AutoConfigurations;
@@ -116,15 +118,6 @@ class VarveAutoConfigurationTest {
   }
 
   @Test
-  void gemini_needs_only_a_key() {
-    app.withPropertyValues("gemini.api-key=k")
-        .run(it -> {
-          assertThat(providers(it)).containsOnlyKeys("gemini");
-          assertThat(it.getBean("gemini")).isInstanceOf(GeminiProvider.class);
-        });
-  }
-
-  @Test
   void bedrock_must_be_turned_on_and_may_be_there_once_for_each_region() {
     app.withPropertyValues("varve.providers.bedrock.region=us-east-1")
         .run(it -> assertThat(providers(it)).isEmpty());
@@ -181,7 +174,7 @@ class VarveAutoConfigurationTest {
   }
 
   @Test
-  void what_was_said_of_gemini_and_bedrock_is_what_is_sent() throws Exception {
+  void what_was_said_of_bedrock_is_what_is_sent() throws Exception {
     List<String> received = new CopyOnWriteArrayList<>();
     var server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
     server.createContext(
@@ -192,8 +185,6 @@ class VarveAutoConfigurationTest {
             received.add(
                 headers.getFirst("Authorization")
                     + " "
-                    + headers.getFirst("x-goog-api-key")
-                    + " "
                     + exchange.getRequestURI()
                     + new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
             exchange.sendResponseHeaders(400, -1);
@@ -203,24 +194,18 @@ class VarveAutoConfigurationTest {
     String url = "http://127.0.0.1:" + server.getAddress().getPort();
     try {
       app.withPropertyValues(
-              "gemini.api-key=k1",
-              "varve.providers.gemini.base-url=" + url,
-              "varve.providers.gemini.properties.gemini.service_tier=flex",
               "varve.providers.bedrock.enabled=true",
               "varve.providers.bedrock.region=us-east-1",
-              "varve.providers.bedrock.api-key=k2",
+              "varve.providers.bedrock.api-key=k",
               "varve.providers.bedrock.base-url=" + url,
               "varve.providers.bedrock.properties.bedrock.serviceTier=flex")
-          .run(it -> {
-            for (String id : List.of("gemini", "bedrock")) {
-              it.getBean(id, InferenceProvider.class)
-                  .infer(InferenceContext.of("Be brief.", "hi"), InferenceOptions.of("m"));
-            }
-          });
-      assertThat(received).hasSize(2);
-      assertThat(received.getFirst()).contains(" k1 ", "interactions", "flex");
-      assertThat(received.getLast())
-          .startsWith("Bearer k2")
+          .run(it ->
+              it.getBean("bedrock", InferenceProvider.class)
+                  .infer(InferenceContext.of("Be brief.", "hi"), InferenceOptions.of("m")));
+      assertThat(received)
+          .singleElement()
+          .asString()
+          .startsWith("Bearer k ")
           .contains("/model/m/converse", "\"serviceTier\":{\"type\":\"flex\"}");
     } finally {
       server.stop(0);
@@ -328,10 +313,11 @@ class VarveAutoConfigurationTest {
         });
     server.start();
     String url = "http://127.0.0.1:" + server.getAddress().getPort();
-    var context = InferenceContext.of("Be brief.", "hi");
-    var options =
-        InferenceOptions.of("m")
-            .withAnswer(new Schema("{\"type\":\"object\",\"properties\":{},\"required\":[]}"));
+    var nothing = new Schema("{\"type\":\"object\",\"properties\":{},\"required\":[]}");
+    var context =
+        InferenceContext.of("Be brief.", "hi")
+            .withTools(List.of(new ToolDescriptor("look", "Looks.", nothing)));
+    var options = InferenceOptions.of("m").withAnswer(nothing);
     var kept = new CopyOnWriteArrayList<InferenceProvider>();
     try {
       app.withPropertyValues(
@@ -385,6 +371,28 @@ class VarveAutoConfigurationTest {
   private static ResolvedProvider openai(Wire wire) {
     var settings = said(Optional.ofNullable(wire), Optional.of("k"), Optional.empty());
     return ProviderCatalogue.resolve(Map.of("openai", settings), _ -> Optional.empty()).getFirst();
+  }
+
+  @ParameterizedTest
+  @CsvSource({
+    "openai, false",
+    "xai, false",
+    "ollama, false",
+    "groq, true",
+    "cerebras, true",
+    "mistral, true",
+    "nvidia, true",
+    "openrouter, true",
+    "lmstudio, true"
+  })
+  void whose_models_have_to_be_told_the_shape_of_an_answer(String id, boolean told) {
+    assertThat(Preset.of(id)).get().extracting(Preset::stateShapes).isEqualTo(told);
+  }
+
+  /** It turns away tools of which only some are strict. */
+  @Test
+  void cerebras_is_not_asked_for_strict_tools() {
+    assertThat(Preset.of("cerebras")).get().extracting(Preset::properties).isEqualTo(Map.of());
   }
 
   @Test

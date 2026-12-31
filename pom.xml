@@ -52,18 +52,16 @@
         <module>varve-tool-annotation</module>
         <module>varve-openai</module>
         <module>varve-anthropic</module>
-        <module>varve-gemini</module>
         <module>varve-bedrock</module>
         <module>varve-autoconfigure</module>
         <module>varve-spring-boot-starter</module>
+        <module>varve-live-tests</module>
     </modules>
 
     <properties>
         <java.release>25</java.release>
         <aws.version>2.61.8</aws.version>
         <anthropic.version>3.27.0</anthropic.version>
-        <google-genai.version>2.12.0</google-genai.version>
-        <guava.version>33.8.0-jre</guava.version>
         <jackson.version>3.3.1</jackson.version>
         <mcp.version>2.2.1</mcp.version>
         <methodical.version>0.15.0</methodical.version>
@@ -79,12 +77,8 @@
         <!-- Only what the vendors' own libraries bring, which do not agree among themselves. -->
         <jackson2.version>2.23.1</jackson2.version>
         <kotlin.version>2.5.0</kotlin.version>
-        <commons-codec.version>1.23.0</commons-codec.version>
-        <gson.version>2.15.0</gson.version>
-        <grpc.version>1.86.0</grpc.version>
-        <jspecify.version>1.0.1</jspecify.version>
         <error-prone.version>2.54.0</error-prone.version>
-        <j2objc.version>3.1</j2objc.version>
+        <jspecify.version>1.0.1</jspecify.version>
 
         <!-- SonarQube Cloud -->
         <sonar.organization>jwcarman</sonar.organization>
@@ -130,41 +124,16 @@
                 <artifactId>slf4j-api</artifactId>
                 <version>${slf4j.version}</version>
             </dependency>
-            <!-- Google's client asks for several versions of each of these. -->
-            <dependency>
-                <groupId>commons-codec</groupId>
-                <artifactId>commons-codec</artifactId>
-                <version>${commons-codec.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.google.code.gson</groupId>
-                <artifactId>gson</artifactId>
-                <version>${gson.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.google.guava</groupId>
-                <artifactId>guava</artifactId>
-                <version>${guava.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>io.grpc</groupId>
-                <artifactId>grpc-context</artifactId>
-                <version>${grpc.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.jspecify</groupId>
-                <artifactId>jspecify</artifactId>
-                <version>${jspecify.version}</version>
-            </dependency>
+            <!-- The vendors' clients and the tests ask for several versions of each of these. -->
             <dependency>
                 <groupId>com.google.errorprone</groupId>
                 <artifactId>error_prone_annotations</artifactId>
                 <version>${error-prone.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.google.j2objc</groupId>
-                <artifactId>j2objc-annotations</artifactId>
-                <version>${j2objc.version}</version>
+                <groupId>org.jspecify</groupId>
+                <artifactId>jspecify</artifactId>
+                <version>${jspecify.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

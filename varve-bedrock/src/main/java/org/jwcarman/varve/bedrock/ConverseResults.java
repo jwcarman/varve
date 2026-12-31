@@ -33,6 +33,7 @@ import org.jwcarman.varve.InferenceResult.Failure.Kind;
 import org.jwcarman.varve.InferenceResult.Refusal;
 import org.jwcarman.varve.InferenceResult.ToolCalls;
 import org.jwcarman.varve.InferenceResult.Truncated;
+import org.jwcarman.varve.Rendering;
 import org.jwcarman.varve.Usage;
 import software.amazon.awssdk.core.document.Document;
 import software.amazon.awssdk.services.bedrockruntime.model.ContentBlock;
@@ -45,8 +46,9 @@ import software.amazon.awssdk.services.bedrockruntime.model.ToolUseBlock;
  *
  * @param model as it was asked for, since Bedrock never says
  * @param mustAnswer whether it was told not to call a tool
+ * @param unfence whether its answer is JSON that may be in a code block
  */
-record ConverseResults(String model, boolean mustAnswer) {
+record ConverseResults(String model, boolean mustAnswer, boolean unfence) {
 
   private static final Set<String> REFUSED =
       Set.of("guardrail_intervened", "content_filtered", "refusal");
@@ -141,7 +143,10 @@ record ConverseResults(String model, boolean mustAnswer) {
   private List<AnswerContent> answering(List<ContentBlock> blocks) {
     List<AnswerContent> content = new ArrayList<>();
     for (var block : blocks) {
-      words(block).ifPresent(it -> content.add(new Text(it)));
+      words(block)
+          .map(it -> unfence ? Rendering.unfenced(it) : it)
+          .filter(it -> !it.isBlank())
+          .ifPresent(it -> content.add(new Text(it)));
       thought(block).ifPresent(content::add);
     }
     return content;

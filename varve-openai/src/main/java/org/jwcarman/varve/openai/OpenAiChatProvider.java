@@ -34,6 +34,7 @@ import org.jwcarman.varve.InferenceProvider;
 import org.jwcarman.varve.InferenceResult;
 import org.jwcarman.varve.InferenceResult.Failure;
 import org.jwcarman.varve.InferenceResult.Failure.Kind;
+import org.jwcarman.varve.Rendering;
 import org.jwcarman.varve.Usage;
 import org.jwcarman.varve.VendorProperties;
 
@@ -94,7 +95,9 @@ public final class OpenAiChatProvider implements InferenceProvider, AutoCloseabl
     var params = params(context, options).build();
     try {
       return ChatResults.read(
-          connection.client().chat().completions().create(params), options.model());
+          connection.client().chat().completions().create(params),
+          options.model(),
+          statesShape(context, options));
     } catch (OpenAIException e) {
       return OpenAiFailures.of(e, Usage.unreported(options.model()));
     }
@@ -107,12 +110,13 @@ public final class OpenAiChatProvider implements InferenceProvider, AutoCloseabl
         params(context, options)
             .streamOptions(ChatCompletionStreamOptions.builder().includeUsage(true).build())
             .build();
-    var heard = new Heard(narrator);
+    boolean statesShape = statesShape(context, options);
+    var heard = new Heard(statesShape ? Rendering.unfenced(narrator) : narrator);
     try (var stream = connection.client().chat().completions().createStreaming(params)) {
       stream.stream().forEach(heard::chunk);
       return heard
           .whole()
-          .map(completion -> ChatResults.read(completion, options.model()))
+          .map(completion -> ChatResults.read(completion, options.model(), statesShape))
           .orElseGet(() ->
               new Failure(
                   Kind.UNKNOWN,
@@ -126,7 +130,12 @@ public final class OpenAiChatProvider implements InferenceProvider, AutoCloseabl
   private ChatCompletionCreateParams.Builder params(
       InferenceContext context, InferenceOptions options) {
     var settings = OpenAiSettings.chat(VendorProperties.merged(properties, options));
-    return ChatRequests.params(context, options, stateShapes, settings);
+    return ChatRequests.params(context, options, statesShape(context, options), settings);
+  }
+
+  /** Without tools there is nothing that enforcing it could get in the way of. */
+  private boolean statesShape(InferenceContext context, InferenceOptions options) {
+    return stateShapes && options.answer().isPresent() && !context.tools().isEmpty();
   }
 
   /** Puts the pieces back together. */
@@ -146,7 +155,8 @@ public final class OpenAiChatProvider implements InferenceProvider, AutoCloseabl
      * OpenAI sends the usage last and alone. Others send it with the last words, or twice, or
      * repeat the end, and the SDK would stop listening too soon. So it is kept apart.
      */
-    void chunk(ChatCompletionChunk chunk) {
+    void chunk(ChatCompletionChunk arrived) {
+      var chunk = readable(arrived);
       usage = chunk._usage().asKnown().or(() -> usage);
       model = chunk._model().asString().filter(it -> !it.isBlank()).or(() -> model);
       if (finished || chunk.choicesOrThrow().isEmpty()) {
@@ -157,6 +167,29 @@ public final class OpenAiChatProvider implements InferenceProvider, AutoCloseabl
       chunk.choicesOrThrow().stream()
           .filter(it -> it.indexOrThrow() == 0)
           .forEach(it -> tell(it.deltaOrThrow()));
+    }
+
+    /** The SDK can only put strings back together. What was thought is told, and then left out. */
+    private ChatCompletionChunk readable(ChatCompletionChunk chunk) {
+      if (chunk.choicesOrThrow().stream()
+          .noneMatch(it -> Said.inParts(it.deltaOrThrow()._content()))) {
+        return chunk;
+      }
+      return chunk.toBuilder()
+          .choices(chunk.choicesOrThrow().stream().map(this::readable).toList())
+          .build();
+    }
+
+    private ChatCompletionChunk.Choice readable(ChatCompletionChunk.Choice choice) {
+      var delta = choice.deltaOrThrow();
+      if (!Said.inParts(delta._content())) {
+        return choice;
+      }
+      var said = Said.of(delta._content());
+      if (choice.indexOrThrow() == 0 && !said.thought().isEmpty()) {
+        narrator.thinking(said.thought());
+      }
+      return choice.toBuilder().delta(delta.toBuilder().content(said.text()).build()).build();
     }
 
     private void tell(ChatCompletionChunk.Choice.Delta delta) {

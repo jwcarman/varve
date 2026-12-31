@@ -42,6 +42,14 @@ final class OpenAiFailures {
   /** Comes as if it were a rate limit, but waiting does not help. */
   private static final String NO_MONEY = "insufficient_quota";
 
+  /**
+   * Groq's, when its model calls a tool that nobody offered, which it may not do next time. It does
+   * not always say the code.
+   */
+  private static final String MADE_UP_CODE = "tool_use_failed";
+
+  private static final String MADE_UP = "not in request.tools";
+
   /** It is what was asked that is not allowed, and it would not be next time. */
   private static final Set<String> REFUSED =
       Set.of(
@@ -67,7 +75,12 @@ final class OpenAiFailures {
     if (e instanceof OpenAIServiceException it && refused(code(it), reason)) {
       return new Refusal(reason, usage);
     }
-    return new Failure(kind(e), reason, usage);
+    return new Failure(madeUp(e, reason) ? Kind.TRANSIENT : kind(e), reason, usage);
+  }
+
+  private static boolean madeUp(OpenAIException e, String reason) {
+    return reason.contains(MADE_UP)
+        || e instanceof OpenAIServiceException it && code(it).equals(MADE_UP_CODE);
   }
 
   private static Kind kind(OpenAIException e) {

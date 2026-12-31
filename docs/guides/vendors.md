@@ -1,5 +1,5 @@
 ---
-description: How to set up OpenAI, Anthropic, Gemini and Bedrock, and what is particular to each.
+description: How to set up OpenAI, Anthropic and Bedrock, and what is particular to each.
 ---
 # Vendors
 
@@ -29,6 +29,10 @@ sent. A call's options may hold the properties of several vendors, since each re
 
 `OpenAiChatProvider` speaks Chat Completions, and `OpenAiResponsesProvider` speaks Responses.
 
+For OpenAI's own models, use Responses. Since GPT-5.4, Chat Completions refuses tools unless
+`openai.reasoning.effort` is `NONE`, and some models, such as `gpt-6.2-sol`, do not allow `NONE`. Such a
+refusal is a permanent failure.
+
 Many servers speak Chat Completions. Say where one is, and who is really behind it:
 
 ```java
@@ -41,8 +45,9 @@ var provider =
             .stateShapes());
 ```
 
-`stateShapes()` is for a server whose models stop calling tools when it enforces the shape of an answer.
-The model is told the shape instead.
+`stateShapes()` is for a server that cannot both offer tools and enforce the shape of an answer, or whose
+models then make up an answer instead of calling a tool. When there are tools, the model is told the shape
+instead, and a code block around its answer is taken away. Without tools, the shape is still enforced.
 
 | Property | Values |
 |---|---|
@@ -66,16 +71,6 @@ Newer Claude models reject `ToolChoice.REQUIRED`, which is a permanent failure.
 | `anthropic.cache_control.ttl` | `FIVE_MINUTES`, `ONE_HOUR`, `DISABLED` |
 | `anthropic.service_tier` | `AUTO`, `STANDARD_ONLY` |
 
-## Gemini
-
-`GeminiProvider` speaks the Interactions API, and asks Google not to store what is sent.
-
-| Property | Values |
-|---|---|
-| `gemini.thinking_level` | `MINIMAL`, `LOW`, `MEDIUM`, `HIGH`, `XHIGH` |
-| `gemini.thinking_summaries` | `AUTO`, `NONE` |
-| `gemini.service_tier` | `FLEX`, `STANDARD`, `PRIORITY` |
-
 ## Bedrock
 
 `BedrockProvider` speaks Converse. It needs a region, and either a Bedrock API key or credentials:
@@ -86,6 +81,11 @@ var provider = BedrockProvider.of(config -> config.region("us-east-1").apiKey(ke
 
 Converse cannot forbid tool calls. For `ToolChoice.ANSWER` the model is asked in words, and a call it
 makes anyway is a transient failure.
+
+Only Claude is made to answer in a shape while it has tools. Other models then make up an answer instead of
+calling a tool, or reject the request, so they are told the shape instead. Check what they answer. Without
+tools, the shape is enforced for every model, and one that cannot do it, such as Nova 2 Lite, rejects the
+request.
 
 Caching is off unless you turn it on, because some models reject a request that asks for it.
 

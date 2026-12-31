@@ -36,6 +36,14 @@ public final class Rendering {
   /** Stands where the answer to a turn that failed would be. */
   public static final String FAILED_TURN = "The previous attempt to answer did not complete.";
 
+  /**
+   * For the very end of a request in which {@link #shape} was said, since some models have
+   * forgotten it by then.
+   */
+  public static final String SHAPE_REMINDER =
+      "If you have what you need, answer with nothing but the JSON, with no words around it and no"
+          + " code block.";
+
   /** Space, or what nobody sees. It never gives any back, or a long one would take forever. */
   private static final String GAP = "[\\s\\p{Z}\\p{C}]*+";
 
@@ -99,6 +107,31 @@ public final class Rendering {
   /** Those that say anything, with a blank line between. */
   public static String joined(String... parts) {
     return Stream.of(parts).filter(it -> !it.isEmpty()).collect(Collectors.joining("\n\n"));
+  }
+
+  /**
+   * The shape of an answer, for the instructions of a model that would no longer call tools, or
+   * make up what they would have told it, if the vendor enforced it.
+   */
+  public static String shape(Schema shape) {
+    return "Your answer is read by a program. Call whatever tools you need first. Then answer with"
+        + " nothing but JSON, with no words around it and no code block. It has to be your answer"
+        + " itself, filled in, and not a schema. This is the JSON Schema that it has to match:\n"
+        + shape.json();
+  }
+
+  /**
+   * JSON that a model was only told the shape of, without the code block it may have put around.
+   */
+  public static String unfenced(String json) {
+    var bare = new StringBuilder();
+    unfenced(bare::append).text(json);
+    return bare.toString();
+  }
+
+  /** The same for one that hears it piece by piece. Good for a single result. */
+  public static InferenceNarrator unfenced(InferenceNarrator narrator) {
+    return new Unfenced(narrator);
   }
 
   /** Better than an error, which would come again on every call while it is in the history. */

@@ -13,11 +13,29 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.jwcarman.varve.gemini;
+package org.jwcarman.varve.live;
 
-/** How soon it gets to a call, and what that costs. */
-public enum GeminiServiceTier {
-  FLEX,
-  STANDARD,
-  PRIORITY
+import org.junit.jupiter.api.condition.EnabledIf;
+
+@EnabledIf("asked")
+class NvidiaLiveTest extends PresetLiveChecks {
+
+  NvidiaLiveTest() {
+    super("nvidia", "NVIDIA_API_KEY");
+  }
+
+  static boolean asked() {
+    return asked("NVIDIA_API_KEY");
+  }
+
+  @Override
+  String model() {
+    return model("nvidia", "nvidia/nemotron-3.5-super-vl-120b-a12b");
+  }
+
+  /** It does not promise to. */
+  @Override
+  boolean promisesToRemember() {
+    return false;
+  }
 }

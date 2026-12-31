@@ -55,7 +55,6 @@ order, every year.
 | `varve-tool-mcp` | The tools of an MCP server, whether it [speaks 2026-07-28 or an earlier version](https://jwcarman.org/varve/guides/getting-started/#tools-of-an-mcp-server) |
 | `varve-openai` | OpenAI's Chat Completions and Responses APIs, and the many servers that speak the first |
 | `varve-anthropic` | Anthropic's Messages API |
-| `varve-gemini` | Google's Interactions API |
 | `varve-bedrock` | Amazon Bedrock's Converse API |
 | `varve-spring-boot-starter` | What a Spring Boot application adds. It has no code of its own. |
 | `varve-autoconfigure` | Providers by name, from an application's configuration. The starter brings it. |

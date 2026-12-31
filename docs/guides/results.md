@@ -24,7 +24,7 @@ description: What each kind of result means, and which failures are worth anothe
 | `UNKNOWN` | nobody knows if the model answered. It may have, and been charged for. |
 
 Varve never tries again by itself, and it turns off retries in the clients it makes. If you give the
-Gemini or Bedrock provider a client of your own, that client's retries stay as you set them.
+Bedrock provider a client of your own, that client's retries stay as you set them.
 
 ## What is thrown
 

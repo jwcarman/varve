@@ -51,6 +51,7 @@ import org.jwcarman.varve.InferenceResult.Failure.Kind;
 import org.jwcarman.varve.InferenceResult.Refusal;
 import org.jwcarman.varve.InferenceResult.ToolCalls;
 import org.jwcarman.varve.InferenceResult.Truncated;
+import org.jwcarman.varve.Rendering;
 import org.jwcarman.varve.Schema;
 import org.jwcarman.varve.Section;
 import org.jwcarman.varve.ToolChoice;
@@ -325,6 +326,13 @@ class OpenAiChatProviderTest {
   class Content {
 
     @Test
+    void of_a_result_is_never_blank() throws Exception {
+      var call = new ToolCall("c1", "read", "{}");
+      var done = new ToolCalls(List.of(call), USAGE).with(List.of(ToolResult.of(call, List.of())));
+      assertThat(messages(sent(HOW_MANY.with(done)))).last().isEqualTo("tool: (nothing)");
+    }
+
+    @Test
     void of_a_turn_that_is_over_has_the_calls_it_made() throws Exception {
       var call = new ToolCall("c0", "read", "{}");
       var earlier =
@@ -437,14 +445,107 @@ class OpenAiChatProviderTest {
       assertThat(messages(body)).first().isEqualTo("system: Count things.");
     }
 
-    @Test
-    void or_in_one_it_is_only_told_of() throws Exception {
-      try (var vendor = new FakeOpenAi(it -> respond(it, 200, whole(TEN, "stop")))) {
-        OpenAiChatProvider.of(it -> it.client(vendor.client).stateShapes())
-            .infer(HOW_MANY, OPTIONS.withAnswer(COUNT));
-        var body = vendor.received.getFirst();
+    @Nested
+    class Or_in_one_it_is_only_told_of {
+
+      private static final String FENCED =
+          "{\"role\":\"assistant\",\"content\":\"```json\\n{\\\"count\\\":10}\\n```\"}";
+      private static final Text BARE = new Text("{\"count\":10}");
+
+      private final InferenceContext reading = HOW_MANY.withTools(List.of(READ));
+      private final InferenceOptions counting = OPTIONS.withAnswer(COUNT);
+
+      private JsonNode told(InferenceContext context, InferenceOptions options) throws Exception {
+        try (var vendor = new FakeOpenAi(it -> respond(it, 200, whole(TEN, "stop")))) {
+          OpenAiChatProvider.of(it -> it.client(vendor.client).stateShapes())
+              .infer(context, options);
+          return vendor.received.getFirst();
+        }
+      }
+
+      @Test
+      void at_the_beginning_and_again_at_the_very_end() throws Exception {
+        var body = told(reading, counting);
         assertThat(body.has("response_format")).isFalse();
-        assertThat(messages(body).getFirst()).contains(COUNT.json());
+        assertThat(messages(body))
+            .containsExactly(
+                "system: Count things.\n\n" + Rendering.shape(COUNT),
+                "user: How many?\n\n" + Rendering.SHAPE_REMINDER);
+        assertThat(Rendering.shape(COUNT)).endsWith(COUNT.json());
+      }
+
+      @Test
+      void after_what_a_tool_said() throws Exception {
+        var call = new ToolCall("c1", "read", "{\"count\":1}");
+        var exchange = new ToolCalls(List.of(call), USAGE).with(List.of(ToolResult.of(call, "10")));
+        var body = told(reading.with(exchange), counting);
+        assertThat(messages(body))
+            .endsWith(
+                "user: How many?", "assistant: ", "tool: 10", "user: " + Rendering.SHAPE_REMINDER);
+      }
+
+      @Test
+      void but_not_if_there_are_no_tools_for_it_to_get_in_the_way_of() throws Exception {
+        var body = told(HOW_MANY, counting);
+        assertThat(body.has("response_format")).isTrue();
+        assertThat(messages(body)).containsExactly("system: Count things.", "user: How many?");
+      }
+
+      @Test
+      void and_not_if_no_shape_was_asked_for() throws Exception {
+        assertThat(messages(told(reading, OPTIONS)))
+            .containsExactly("system: Count things.", "user: How many?");
+      }
+
+      @ParameterizedTest
+      @ValueSource(strings = {"stop", "length"})
+      void and_a_code_block_around_it_is_taken_away(String reason) throws Exception {
+        try (var vendor = new FakeOpenAi(it -> respond(it, 200, whole(FENCED, reason)))) {
+          var stating = OpenAiChatProvider.of(it -> it.client(vendor.client).stateShapes());
+          assertThat(stating.infer(reading, counting))
+              .isEqualTo(
+                  reason.equals("stop")
+                      ? new Answer(List.of(BARE), USAGE)
+                      : new Truncated(List.of(BARE), USAGE));
+          var enforcing = OpenAiChatProvider.of(it -> it.client(vendor.client));
+          assertThat(enforcing.infer(reading, counting).toString()).contains("```json");
+        }
+      }
+
+      @Test
+      void but_whoever_listens_hears_one_in_any_other_answer() throws Exception {
+        try (var vendor =
+            new FakeOpenAi(it ->
+                stream(
+                    it,
+                    piece("{\"content\":\"```json\"}", "null"),
+                    piece("{}", "\"stop\""),
+                    USED,
+                    "[DONE]"))) {
+          var page = new Page();
+          OpenAiChatProvider.of(it -> it.client(vendor.client).stateShapes())
+              .infer(reading, OPTIONS, page);
+          assertThat(page.heard).containsExactly("```json");
+        }
+      }
+
+      @Test
+      void also_for_whoever_listens() throws Exception {
+        try (var vendor =
+            new FakeOpenAi(it ->
+                stream(
+                    it,
+                    piece("{\"content\":\"```json\\n{\\\"count\\\":\"}", "null"),
+                    piece("{\"content\":\"10}\\n```\"}", "null"),
+                    piece("{}", "\"stop\""),
+                    USED,
+                    "[DONE]"))) {
+          var page = new Page();
+          var provider = OpenAiChatProvider.of(it -> it.client(vendor.client).stateShapes());
+          assertThat(provider.infer(reading, counting, page))
+              .isEqualTo(new Answer(List.of(BARE), USAGE));
+          assertThat(page.heard).containsExactly("{\"count\":", "10}");
+        }
       }
     }
   }
@@ -465,6 +566,28 @@ class OpenAiChatProviderTest {
               .isInstanceOfSatisfying(Failure.class, it -> assertThat(it.kind()).isEqualTo(kind));
         }
         assertThat(vendor.received).hasSize(2);
+      }
+    }
+
+    /** Groq's model does this, and Groq tells us in one of these ways. */
+    @ParameterizedTest
+    @ValueSource(
+        strings = {
+          "{\"error\":{\"message\":\"Failed to call a function.\",\"code\":\"tool_use_failed\"}}",
+          "{\"error\":{\"message\":\"attempted to call tool 'json' which was not in request.tools\"}}"
+        })
+    void is_worth_trying_again_if_the_model_made_up_a_tool(String error) throws Exception {
+      try (var refused = new FakeOpenAi(it -> respond(it, 400, error));
+          var halfway = new FakeOpenAi(it -> stream(it, error))) {
+        for (var result :
+            List.of(
+                OpenAiChatProvider.of(it -> it.client(refused.client)).infer(HOW_MANY, OPTIONS),
+                OpenAiChatProvider.of(it -> it.client(halfway.client))
+                    .infer(HOW_MANY, OPTIONS, new Page()))) {
+          assertThat(result)
+              .isInstanceOfSatisfying(
+                  Failure.class, it -> assertThat(it.kind()).isEqualTo(Kind.TRANSIENT));
+        }
       }
     }
 
@@ -571,6 +694,83 @@ class OpenAiChatProviderTest {
             .isInstanceOfSatisfying(
                 Failure.class, it -> assertThat(it.kind()).isEqualTo(Kind.UNKNOWN));
       }
+    }
+  }
+
+  /** Mistral's sends what the model thought together with what it said, in a list. */
+  @Nested
+  class A_server_that_sends_parts {
+
+    private static final String THINKING =
+        "{\"type\":\"thinking\",\"thinking\":[{\"type\":\"text\",\"text\":\"%s\"}]}";
+
+    private static String parts(String... parts) {
+      return "{\"role\":\"assistant\",\"content\":[" + String.join(",", parts) + "]}";
+    }
+
+    private static final String SAYS = "{\"type\":\"text\",\"text\":\"%s\"}";
+
+    /** Nobody knows these, or they are not what they should be. */
+    private static final String[] STRANGE = {
+      "{\"type\":\"reference\",\"reference_ids\":[1],\"text\":\"no\"}",
+      "{\"type\":\"thinking\",\"thinking\":\"no\"}",
+      "{\"type\":\"text\"}",
+      "{}",
+      "\"no\""
+    };
+
+    private static InferenceResult heard(Page page, String... events) throws Exception {
+      try (var vendor = new FakeOpenAi(it -> stream(it, events))) {
+        return OpenAiChatProvider.of(it -> it.client(vendor.client)).infer(HOW_MANY, OPTIONS, page);
+      }
+    }
+
+    @Test
+    void is_understood_whole() throws Exception {
+      String message = parts(THINKING.formatted("hmm"), SAYS.formatted("Te"), SAYS.formatted("n."));
+      assertThat(asked(it -> respond(it, 200, whole(message, "stop"))))
+          .isEqualTo(new Answer(List.of(new Text("Ten.")), USAGE));
+    }
+
+    @Test
+    void may_send_parts_that_nobody_knows() throws Exception {
+      String message = parts(String.join(",", STRANGE), SAYS.formatted("Ten."));
+      assertThat(asked(it -> respond(it, 200, whole(message, "stop"))))
+          .isEqualTo(new Answer(List.of(new Text("Ten.")), USAGE));
+    }
+
+    @Test
+    void is_understood_as_it_goes_from_parts_to_words() throws Exception {
+      var page = new Page();
+      var result =
+          heard(
+              page,
+              piece(parts(THINKING.formatted("h")), "null"),
+              piece(parts(THINKING.formatted("mm")), "null"),
+              piece(parts(THINKING.formatted(""), SAYS.formatted("Te")), "null"),
+              piece("{\"content\":\"n.\"}", "null"),
+              piece("{}", "\"stop\""),
+              USED,
+              "[DONE]");
+      assertThat(result).isEqualTo(new Answer(List.of(new Text("Ten.")), USAGE));
+      assertThat(page.heard).containsExactly("(h)", "(mm)", "Te", "n.");
+    }
+
+    @Test
+    void may_think_before_it_calls_a_tool() throws Exception {
+      var page = new Page();
+      var result =
+          heard(
+              page,
+              piece(parts(THINKING.formatted("hmm")), "null"),
+              piece(
+                  "{\"tool_calls\":[{\"index\":0,\"id\":\"c1\",\"type\":\"function\",\"function\":"
+                      + "{\"name\":\"read\",\"arguments\":\"{}\"}}]}",
+                  "\"tool_calls\""),
+              USED,
+              "[DONE]");
+      assertThat(result).isEqualTo(new ToolCalls(List.of(new ToolCall("c1", "read", "{}")), USAGE));
+      assertThat(page.heard).containsExactly("(hmm)");
     }
   }
 

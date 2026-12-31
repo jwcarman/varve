@@ -13,13 +13,23 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.jwcarman.varve.gemini;
+package org.jwcarman.varve.live;
 
-/** How hard it thinks before it answers. Not every model has every level. */
-public enum GeminiThinkingLevel {
-  MINIMAL,
-  LOW,
-  MEDIUM,
-  HIGH,
-  XHIGH
+import org.junit.jupiter.api.condition.EnabledIf;
+
+@EnabledIf("asked")
+class XaiLiveTest extends PresetLiveChecks {
+
+  XaiLiveTest() {
+    super("xai", "XAI_API_KEY");
+  }
+
+  static boolean asked() {
+    return asked("XAI_API_KEY");
+  }
+
+  @Override
+  String model() {
+    return model("xai", "grok-4.7");
+  }
 }

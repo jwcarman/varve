@@ -22,7 +22,6 @@ enum Wire {
   OPENAI_CHAT("openai", "org.jwcarman.varve.openai.OpenAiChatProvider", "varve-openai"),
   OPENAI_RESPONSES("openai", "org.jwcarman.varve.openai.OpenAiResponsesProvider", "varve-openai"),
   ANTHROPIC("anthropic", "org.jwcarman.varve.anthropic.AnthropicProvider", "varve-anthropic"),
-  GEMINI("gcp.gemini", "org.jwcarman.varve.gemini.GeminiProvider", "varve-gemini"),
   BEDROCK("aws.bedrock", "org.jwcarman.varve.bedrock.BedrockProvider", "varve-bedrock");
 
   private final String vendor;

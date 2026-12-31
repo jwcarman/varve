@@ -84,7 +84,7 @@ plugins:
       full_output: llms-full.txt
       markdown_description: |
         Varve is a Java 25 library that calls large language models through one API: OpenAI,
-        Anthropic, Gemini, Amazon Bedrock, and servers that speak OpenAI's Chat Completions. A
+        Anthropic, Amazon Bedrock, and servers that speak OpenAI's Chat Completions. A
         context has seven strata, ordered for prompt caching, and a call returns a sealed
         InferenceResult. Varve makes one call each time it is asked, and never runs tools or tries
         again. Maven coordinates: `org.jwcarman.varve`. Until 1.0, a new minor version may change

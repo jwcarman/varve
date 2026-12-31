@@ -15,7 +15,9 @@
  */
 package org.jwcarman.varve.bedrock;
 
+import static org.jwcarman.varve.Rendering.SHAPE_REMINDER;
 import static org.jwcarman.varve.Rendering.ambient;
+import static org.jwcarman.varve.Rendering.joined;
 import static org.jwcarman.varve.Rendering.known;
 import static org.jwcarman.varve.Rendering.written;
 
@@ -113,6 +115,8 @@ final class ConverseRequests {
   private final List<Draft> drafts = new ArrayList<>();
   private final List<Tool> tools;
   private final boolean mustAnswer;
+  private final Optional<Schema> stated;
+  private final Optional<Schema> enforced;
 
   ConverseRequests(InferenceContext context, InferenceOptions options, BedrockSettings settings) {
     this.context = context;
@@ -122,6 +126,20 @@ final class ConverseRequests {
     this.mustAnswer =
         !tools.isEmpty()
             && (options.toolChoice() == ToolChoice.ANSWER || context.tools().isEmpty());
+    // With an enforced shape, every other model that was tried made up an answer instead of calling
+    // a tool, or wrote something that was not in that shape.
+    boolean states = !tools.isEmpty() && !claude();
+    this.stated = options.answer().filter(_ -> states);
+    this.enforced = options.answer().filter(_ -> !states);
+  }
+
+  private boolean claude() {
+    return options.model().contains("claude");
+  }
+
+  /** Whether the model is only told the shape of the answer. */
+  boolean statesShape() {
+    return stated.isPresent();
   }
 
   /** Whether a call would be against what was asked. */
@@ -162,7 +180,10 @@ final class ConverseRequests {
   ConverseRequest request() {
     // On Claude tools come before this, whatever the order here, so they are remembered too.
     List<SystemContentBlock> system =
-        new ArrayList<>(List.of(SystemContentBlock.fromText(context.instructions())));
+        new ArrayList<>(
+            List.of(
+                SystemContentBlock.fromText(
+                    joined(context.instructions(), stated.map(Rendering::shape).orElse("")))));
     marker().map(SystemContentBlock::fromCachePoint).ifPresent(system::add);
     var request =
         ConverseRequest.builder().modelId(options.model()).system(system).messages(messages());
@@ -182,17 +203,15 @@ final class ConverseRequests {
       settings.topP().ifPresent(inference::topP);
       request.inferenceConfig(inference.build());
     }
-    if (options.answer().isPresent() || settings.effort().isPresent()) {
+    if (enforced.isPresent() || settings.effort().isPresent()) {
       var output = OutputConfig.builder();
       settings.effort().ifPresent(it -> output.effort(sent(it)));
-      options
-          .answer()
-          .ifPresent(schema ->
-              output.textFormat(format ->
-                  format
-                      .type(OutputFormatType.JSON_SCHEMA)
-                      .structure(it ->
-                          it.jsonSchema(json -> json.name("answer").schema(Json.closed(schema))))));
+      enforced.ifPresent(schema ->
+          output.textFormat(format ->
+              format
+                  .type(OutputFormatType.JSON_SCHEMA)
+                  .structure(it ->
+                      it.jsonSchema(json -> json.name("answer").schema(Json.closed(schema))))));
       request.outputConfig(output.build());
     }
     settings
@@ -224,7 +243,7 @@ final class ConverseRequests {
     // It thought without being asked to. Going on like that has to be asked for, since there is
     // no other way to say what to do with a thought that is no longer good.
     boolean thought =
-        options.model().contains("claude")
+        claude()
             && context.activeTurn().exchanges().stream()
                 .flatMap(it -> it.request().stream())
                 .anyMatch(it -> it instanceof VendorData data && thought(data).isPresent());
@@ -291,6 +310,9 @@ final class ConverseRequests {
     steps.subList(Math.max(0, steps.size() - 2), steps.size()).forEach(this::mark);
     if (mustAnswer) {
       steps.getLast().say(ANSWER_NOW);
+    }
+    if (statesShape()) {
+      steps.getLast().say(SHAPE_REMINDER);
     }
     return drafts.stream().map(Draft::message).toList();
   }
