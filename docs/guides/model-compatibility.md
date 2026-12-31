@@ -115,6 +115,19 @@ Many services speak Chat Completions, each with habits of its own:
   "Provider returned error". It stopped once Varve sent `(nothing)` in place of an empty result.
 - **OpenAI itself refuses tools with reasoning** on Chat Completions. Use Responses for OpenAI's own models.
 
+## Limits on what a model fills in
+
+A tool can say that a number is from 1 to 12, or that a text is not blank. On December 31, 2026 we asked with a tool
+that has limits of ten kinds. OpenAI, Anthropic, Gemini, Mistral, Groq, Cerebras, NVIDIA, xAI, everything we tried on
+Bedrock, and most of what we tried on OpenRouter took it and filled it in correctly, once each. Two things to know:
+
+- **Command A+ rejected the tool** through OpenRouter. The error said only "Provider returned error". Cohere's
+  documentation says that it does not support most limits.
+- **Grok takes a pattern for the whole text.** In JSON Schema, a pattern may match any part of it. With the pattern
+  `[a-z]`, Grok writes one letter, and nothing says that anything is wrong. Varve's own patterns and those of
+  `@Pattern` allow for that. If you write one in a schema or in `@Schema(pattern = "...")`, make it match all of the
+  text, such as `^[a-z]+$`.
+
 ## Where you put things decides what is cached
 
 With `gpt-6.2-sol` on Responses, text in the `instructions` field was never read from the cache in four turns.
