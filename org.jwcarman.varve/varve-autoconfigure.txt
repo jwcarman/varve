@@ -62,22 +62,23 @@ classPath:
 - {name: org.jwcarman.varve.anthropic.Thoughts, hash: 2137545428, hierarchicalHash: 7f685ad4}
 - {name: org.jwcarman.varve.autoconfigure.ConfigurationMetadataTest, hash: 3801617649,
   hierarchicalHash: e29814f1}
-- {name: org.jwcarman.varve.autoconfigure.Preset, hash: 3615194880, hierarchicalHash: d77b7f00}
+- {name: org.jwcarman.varve.autoconfigure.Preset, hash: 2334366393, hierarchicalHash: 8b239ab9}
 - {name: org.jwcarman.varve.autoconfigure.ProviderCatalogue, hash: 1123534978, hierarchicalHash: 42f7c882}
 - {name: org.jwcarman.varve.autoconfigure.ProviderRegistrar, hash: 3168783344, hierarchicalHash: bcdfcbf0}
 - {name: org.jwcarman.varve.autoconfigure.ProviderSettings, hash: 2616004518, hierarchicalHash: 9bed0fa6}
 - {name: org.jwcarman.varve.autoconfigure.ResolvedProvider, hash: 3238127413, hierarchicalHash: c101e735}
 - {name: org.jwcarman.varve.autoconfigure.VarveAutoConfiguration, hash: 2579379500,
   hierarchicalHash: 99be352c}
-- {name: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest, hash: 4032774714,
-  hierarchicalHash: f05f423a}
-- {name: org.jwcarman.varve.autoconfigure.Wire, hash: 3926332174, hierarchicalHash: ea07130e}
-- {name: org.jwcarman.varve.autoconfigure.WireProviders, hash: 564098003, hierarchicalHash: 219f73d3}
-- {name: org.jwcarman.varve.autoconfigure.WireProviders$1, hash: 319412787, hierarchicalHash: 34a94e06}
-- {name: org.jwcarman.varve.autoconfigure.WireProviders$Anthropic, hash: 1017289055,
-  hierarchicalHash: 5e420d32}
-- {name: org.jwcarman.varve.autoconfigure.WireProviders$Bedrock, hash: 3998724852, hierarchicalHash: 10ff726c7}
-- {name: org.jwcarman.varve.autoconfigure.WireProviders$OpenAi, hash: 2746682501, hierarchicalHash: c5568058}
+- {name: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest, hash: 647263748,
+  hierarchicalHash: '26947604'}
+- {name: org.jwcarman.varve.autoconfigure.Wire, hash: 1886534036, hierarchicalHash: '70723994'}
+- {name: org.jwcarman.varve.autoconfigure.WireProviders, hash: 4064188502, hierarchicalHash: f23e9856}
+- {name: org.jwcarman.varve.autoconfigure.WireProviders$1, hash: 1694687689, hierarchicalHash: 157417a1f}
+- {name: org.jwcarman.varve.autoconfigure.WireProviders$Anthropic, hash: 1178638701,
+  hierarchicalHash: 1387f31c3}
+- {name: org.jwcarman.varve.autoconfigure.WireProviders$Bedrock, hash: 1605809024, hierarchicalHash: 151f54bd6}
+- {name: org.jwcarman.varve.autoconfigure.WireProviders$Gemini, hash: 4042685501, hierarchicalHash: '1e3351493'}
+- {name: org.jwcarman.varve.autoconfigure.WireProviders$OpenAi, hash: 3292335263, hierarchicalHash: 1b67ba4f5}
 - {name: org.jwcarman.varve.bedrock.BedrockCacheTtl, hash: 1527975199, hierarchicalHash: 5b130d1f}
 - {name: org.jwcarman.varve.bedrock.BedrockEffort, hash: 3570340796, hierarchicalHash: d4cf13bc}
 - {name: org.jwcarman.varve.bedrock.BedrockFailures, hash: 3017907932, hierarchicalHash: b3e19edc}
@@ -99,6 +100,27 @@ classPath:
 - {name: org.jwcarman.varve.bedrock.Pieces, hash: 2141803526, hierarchicalHash: 7fa95406}
 - {name: org.jwcarman.varve.bedrock.Pieces$Part, hash: 1086073558, hierarchicalHash: c0657edc}
 - {name: org.jwcarman.varve.bedrock.Thoughts, hash: 3986637868, hierarchicalHash: ed9f442c}
+- {name: org.jwcarman.varve.gemini.GeminiFailures, hash: 3533456699, hierarchicalHash: d29c453b}
+- {name: org.jwcarman.varve.gemini.GeminiMedia, hash: 120935274, hierarchicalHash: 735536a}
+- {name: org.jwcarman.varve.gemini.GeminiMedia$Shown, hash: 670664474, hierarchicalHash: 2f2eda84}
+- {name: org.jwcarman.varve.gemini.GeminiMedia$Shown$Document, hash: 4252878962, hierarchicalHash: 125774f8c}
+- {name: org.jwcarman.varve.gemini.GeminiMedia$Shown$Image, hash: 4208049169, hierarchicalHash: 122cb432b}
+- {name: org.jwcarman.varve.gemini.GeminiMedia$Shown$Words, hash: 2636627056, hierarchicalHash: c521438a}
+- {name: org.jwcarman.varve.gemini.GeminiProperties, hash: 300528525, hierarchicalHash: 11e9b38d}
+- {name: org.jwcarman.varve.gemini.GeminiProvider, hash: 2413004794, hierarchicalHash: 8fd387fa}
+- {name: org.jwcarman.varve.gemini.GeminiProviderConfig, hash: 3271394339, hierarchicalHash: c2fd8423}
+- {name: org.jwcarman.varve.gemini.GeminiRequests, hash: 1749053621, hierarchicalHash: 684070b5}
+- {name: org.jwcarman.varve.gemini.GeminiRequests$1, hash: 3218914082, hierarchicalHash: 1281d2bd7}
+- {name: org.jwcarman.varve.gemini.GeminiResults, hash: 451894566, hierarchicalHash: 1aef5d26}
+- {name: org.jwcarman.varve.gemini.GeminiServiceTier, hash: 323817305, hierarchicalHash: 134d0f59}
+- {name: org.jwcarman.varve.gemini.GeminiSettings, hash: 3225810499, hierarchicalHash: c045f643}
+- {name: org.jwcarman.varve.gemini.GeminiThinkingLevel, hash: 4282655674, hierarchicalHash: ff4423ba}
+- {name: org.jwcarman.varve.gemini.GeminiThinkingSummaries, hash: 2029721429, hierarchicalHash: 78fb1755}
+- {name: org.jwcarman.varve.gemini.Pieces, hash: 1566057320, hierarchicalHash: 5d582368}
+- {name: org.jwcarman.varve.gemini.Pieces$Broken, hash: 1857330854, hierarchicalHash: cc0cc20e}
+- {name: org.jwcarman.varve.gemini.Reply, hash: 1729598249, hierarchicalHash: '67179329'}
+- {name: org.jwcarman.varve.gemini.Thoughts, hash: 618060269, hierarchicalHash: 24d6d9ed}
+- {name: org.jwcarman.varve.gemini.Thoughts$1, hash: 3109726208, hierarchicalHash: 1129c072e}
 - {name: org.jwcarman.varve.openai.ChatRequests, hash: 3423033586, hierarchicalHash: cc0758f2}
 - {name: org.jwcarman.varve.openai.ChatResults, hash: 3900971780, hierarchicalHash: e8841b04}
 - {name: org.jwcarman.varve.openai.OpenAiChatProvider, hash: 1526932079, hierarchicalHash: 5b03226f}
@@ -132,7 +154,7 @@ files:
   classes:
   - name: org.jwcarman.varve.autoconfigure.Preset
     mutants:
-    - line: 103
+    - line: 111
       method: lambda$of$0
       methodDesc: (Ljava/lang/String;Lorg/jwcarman/varve/autoconfigure/Preset;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -141,7 +163,7 @@ files:
       killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:what_was_measured_on_one_wire_is_not_assumed_of_another()]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 103
+    - line: 111
       method: lambda$of$0
       methodDesc: (Ljava/lang/String;Lorg/jwcarman/varve/autoconfigure/Preset;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -150,7 +172,7 @@ files:
       killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:one_of_its_own_must_say_how_to_reach_it()]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 103
+    - line: 111
       method: of
       methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -602,7 +624,7 @@ files:
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [5]
       status: KILLED
-      killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:every_preset_can_be_built()]
+      killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:bedrock_must_be_turned_on_and_may_be_there_once_for_each_region()]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
     - line: 59
@@ -697,7 +719,7 @@ files:
   classes:
   - name: org.jwcarman.varve.autoconfigure.Wire
     mutants:
-    - line: 38
+    - line: 39
       method: vendor
       methodDesc: ()Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -706,7 +728,7 @@ files:
       killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:the_same_vendor_can_be_there_twice_on_different_wires()]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 43
+    - line: 44
       method: adapter
       methodDesc: ()Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -715,7 +737,7 @@ files:
       killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:neither_a_key_nor_a_value_is_ever_in_the_log(org.springframework.boot.test.system.CapturedOutput)]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 48
+    - line: 49
       method: module
       methodDesc: ()Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -724,7 +746,7 @@ files:
       killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:one_whose_module_is_missing_is_left_out(org.springframework.boot.test.system.CapturedOutput)]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 54
+    - line: 55
       method: toString
       methodDesc: ()Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -737,7 +759,7 @@ files:
   classes:
   - name: org.jwcarman.varve.autoconfigure.WireProviders
     mutants:
-    - line: 37
+    - line: 38
       method: build
       methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;)Lorg/jwcarman/varve/InferenceProvider;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -746,7 +768,7 @@ files:
       killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:what_is_wrong_is_found_while_starting()]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 37
+    - line: 38
       method: build
       methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;)Lorg/jwcarman/varve/InferenceProvider;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -755,7 +777,7 @@ files:
       killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:what_is_wrong_is_found_while_starting()]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 43
+    - line: 44
       method: build
       methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;)Lorg/jwcarman/varve/InferenceProvider;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -764,7 +786,7 @@ files:
       killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:bedrock_must_be_turned_on_and_may_be_there_once_for_each_region()]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 43
+    - line: 44
       method: build
       methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;)Lorg/jwcarman/varve/InferenceProvider;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -773,7 +795,7 @@ files:
       killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:bedrock_must_be_turned_on_and_may_be_there_once_for_each_region()]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 48
+    - line: 49
       method: build
       methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;)Lorg/jwcarman/varve/InferenceProvider;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
@@ -782,18 +804,18 @@ files:
       killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:neither_a_key_nor_a_value_is_ever_in_the_log(org.springframework.boot.test.system.CapturedOutput)]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 48
+    - line: 49
       method: build
       methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;)Lorg/jwcarman/varve/InferenceProvider;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [126]
+      indexes: [132]
       status: KILLED
       killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:neither_a_key_nor_a_value_is_ever_in_the_log(org.springframework.boot.test.system.CapturedOutput)]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
   - name: org.jwcarman.varve.autoconfigure.WireProviders$Anthropic
     mutants:
-    - line: 82
+    - line: 84
       method: messages
       methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;)Lorg/jwcarman/varve/InferenceProvider;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -802,21 +824,21 @@ files:
       killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:neither_a_key_nor_a_value_is_ever_in_the_log(org.springframework.boot.test.system.CapturedOutput)]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 84
+    - line: 86
       method: lambda$messages$0
       methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;Lorg/jwcarman/varve/anthropic/AnthropicProviderConfig;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [20]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 85
+    - line: 87
       method: lambda$messages$0
       methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;Lorg/jwcarman/varve/anthropic/AnthropicProviderConfig;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [30]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 86
+    - line: 88
       method: lambda$messages$0
       methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;Lorg/jwcarman/varve/anthropic/AnthropicProviderConfig;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -827,7 +849,7 @@ files:
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
   - name: org.jwcarman.varve.autoconfigure.WireProviders$Bedrock
     mutants:
-    - line: 95
+    - line: 109
       method: converse
       methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;)Lorg/jwcarman/varve/InferenceProvider;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -836,14 +858,14 @@ files:
       killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:every_preset_can_be_built()]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 96
+    - line: 110
       method: lambda$converse$0
       methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;Lorg/jwcarman/varve/bedrock/BedrockProviderConfig;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [6]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 96
+    - line: 110
       method: lambda$converse$0
       methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;Lorg/jwcarman/varve/bedrock/BedrockProviderConfig;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -852,16 +874,16 @@ files:
       killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:every_preset_can_be_built()]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 99
+    - line: 113
       method: lambda$converse$0
       methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;Lorg/jwcarman/varve/bedrock/BedrockProviderConfig;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [27]
       status: KILLED
-      killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:every_preset_can_be_built()]
+      killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:bedrock_must_be_turned_on_and_may_be_there_once_for_each_region()]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 100
+    - line: 114
       method: lambda$converse$0
       methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;Lorg/jwcarman/varve/bedrock/BedrockProviderConfig;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -870,34 +892,70 @@ files:
       killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:bedrock_must_be_turned_on_and_may_be_there_once_for_each_region()]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 101
+    - line: 115
       method: lambda$converse$0
       methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;Lorg/jwcarman/varve/bedrock/BedrockProviderConfig;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [47]
       status: KILLED
-      killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:what_was_said_of_bedrock_is_what_is_sent()]
+      killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:what_was_said_of_gemini_and_bedrock_is_what_is_sent()]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 102
+    - line: 116
       method: lambda$converse$0
       methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;Lorg/jwcarman/varve/bedrock/BedrockProviderConfig;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [57]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 103
+    - line: 117
       method: lambda$converse$0
       methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;Lorg/jwcarman/varve/bedrock/BedrockProviderConfig;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [67]
       status: KILLED
-      killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:what_was_said_of_bedrock_is_what_is_sent()]
+      killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:what_was_said_of_gemini_and_bedrock_is_what_is_sent()]
+      killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
+      coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
+  - name: org.jwcarman.varve.autoconfigure.WireProviders$Gemini
+    mutants:
+    - line: 96
+      method: interactions
+      methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;)Lorg/jwcarman/varve/InferenceProvider;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [6]
+      status: KILLED
+      killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:gemini_needs_only_a_key()]
+      killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
+      coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
+    - line: 98
+      method: lambda$interactions$0
+      methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;Lorg/jwcarman/varve/gemini/GeminiProviderConfig;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [20]
+      status: KILLED
+      killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:what_was_said_of_gemini_and_bedrock_is_what_is_sent()]
+      killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
+      coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
+    - line: 99
+      method: lambda$interactions$0
+      methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;Lorg/jwcarman/varve/gemini/GeminiProviderConfig;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [30]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
+    - line: 100
+      method: lambda$interactions$0
+      methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;Lorg/jwcarman/varve/gemini/GeminiProviderConfig;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [40]
+      status: KILLED
+      killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:what_was_said_of_gemini_and_bedrock_is_what_is_sent()]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
   - name: org.jwcarman.varve.autoconfigure.WireProviders$OpenAi
     mutants:
-    - line: 59
+    - line: 61
       method: chat
       methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;)Lorg/jwcarman/varve/InferenceProvider;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -906,7 +964,7 @@ files:
       killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:one_whose_module_is_missing_is_left_out(org.springframework.boot.test.system.CapturedOutput)]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 60
+    - line: 62
       method: lambda$chat$0
       methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;Lorg/jwcarman/varve/openai/OpenAiChatProviderConfig;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -915,7 +973,7 @@ files:
       killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:one_whose_module_is_missing_is_left_out(org.springframework.boot.test.system.CapturedOutput)]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 61
+    - line: 63
       method: lambda$chat$0
       methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;Lorg/jwcarman/varve/openai/OpenAiChatProviderConfig;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -924,7 +982,7 @@ files:
       killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:what_was_said_is_what_is_sent_and_it_is_closed_with_the_application()]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 61
+    - line: 63
       method: lambda$chat$0
       methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;Lorg/jwcarman/varve/openai/OpenAiChatProviderConfig;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -933,7 +991,7 @@ files:
       killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:what_was_said_is_what_is_sent_and_it_is_closed_with_the_application()]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 68
+    - line: 70
       method: lambda$responses$0
       methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;Lorg/jwcarman/varve/openai/OpenAiResponsesProviderConfig;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -942,7 +1000,7 @@ files:
       killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:the_same_vendor_can_be_there_twice_on_different_wires()]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 68
+    - line: 70
       method: responses
       methodDesc: (Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;)Lorg/jwcarman/varve/InferenceProvider;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -951,7 +1009,7 @@ files:
       killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:the_same_vendor_can_be_there_twice_on_different_wires()]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 73
+    - line: 75
       method: configure
       methodDesc: (Lorg/jwcarman/varve/openai/OpenAiProviderConfig;Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -960,14 +1018,14 @@ files:
       killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:what_was_said_is_what_is_sent_and_it_is_closed_with_the_application()]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 74
+    - line: 76
       method: configure
       methodDesc: (Lorg/jwcarman/varve/openai/OpenAiProviderConfig;Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [33]
       status: TIMED_OUT
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 75
+    - line: 77
       method: configure
       methodDesc: (Lorg/jwcarman/varve/openai/OpenAiProviderConfig;Lorg/jwcarman/varve/autoconfigure/ResolvedProvider;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
