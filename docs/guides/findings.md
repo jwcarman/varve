@@ -25,6 +25,7 @@ Four checks, the same for everyone:
 | OpenAI Responses | `gpt-6.2-sol` | 4 of 4 |
 | OpenAI Chat Completions | `gpt-6.1-terra` | 3 of 3; reasoning does not apply |
 | Anthropic | `claude-opus-5-6` | 4 of 4 |
+| Gemini | `gemini-3.8-flash` | 4 of 4 |
 | xAI | `grok-4.7` | 4 of 4 |
 | Mistral | `mistral-large-4-0` | 4 of 4 |
 | Cerebras | `gpt-oss-120b` | 4 of 4 |
@@ -83,7 +84,7 @@ With the shape explained in the words above, on the Interactions API, it was rig
 
 Half of those runs also asked for JSON without giving a schema. It made no difference.
 
-Varve had a Gemini module, and took it out over this before we had found those words. It has none for now.
+So that is what Varve's Gemini module does.
 
 ## Some models call tools that do not exist
 
