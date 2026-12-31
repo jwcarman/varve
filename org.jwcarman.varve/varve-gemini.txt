@@ -51,8 +51,8 @@ classPath:
 - {name: org.jwcarman.varve.gemini.GeminiProvider, hash: 2413004794, hierarchicalHash: 8fd387fa}
 - {name: org.jwcarman.varve.gemini.GeminiProviderConfig, hash: 3271394339, hierarchicalHash: c2fd8423}
 - {name: org.jwcarman.varve.gemini.GeminiProviderTest, hash: 3174107158, hierarchicalHash: bd310816}
-- {name: org.jwcarman.varve.gemini.GeminiProviderTest$A_reply_that_makes_no_sense, hash: 1809035906,
-  hierarchicalHash: 12904ba98}
+- {name: org.jwcarman.varve.gemini.GeminiProviderTest$A_reply_that_makes_no_sense, hash: 1080361117,
+  hierarchicalHash: fd9608b3}
 - {name: org.jwcarman.varve.gemini.GeminiProviderTest$Listening, hash: 2788667870, hierarchicalHash: 16368b9f4}
 - {name: org.jwcarman.varve.gemini.GeminiProviderTest$Listening$1, hash: 2115972383,
   hierarchicalHash: 12456defd}
@@ -66,7 +66,7 @@ classPath:
   hierarchicalHash: 108e902f4}
 - {name: org.jwcarman.varve.gemini.GeminiRequests, hash: 1749053621, hierarchicalHash: 684070b5}
 - {name: org.jwcarman.varve.gemini.GeminiRequests$1, hash: 3218914082, hierarchicalHash: 1281d2bd7}
-- {name: org.jwcarman.varve.gemini.GeminiResults, hash: 451894566, hierarchicalHash: 1aef5d26}
+- {name: org.jwcarman.varve.gemini.GeminiResults, hash: 3824891569, hierarchicalHash: e3fb36b1}
 - {name: org.jwcarman.varve.gemini.GeminiServiceTier, hash: 323817305, hierarchicalHash: 134d0f59}
 - {name: org.jwcarman.varve.gemini.GeminiSettings, hash: 3225810499, hierarchicalHash: c045f643}
 - {name: org.jwcarman.varve.gemini.GeminiThinkingLevel, hash: 4282655674, hierarchicalHash: ff4423ba}
@@ -1678,7 +1678,7 @@ files:
   classes:
   - name: org.jwcarman.varve.gemini.GeminiResults
     mutants:
-    - line: 50
+    - line: 51
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1687,7 +1687,7 @@ files:
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:What_came_back]/[method:may_say_what_went_wrong_in_the_answer_itself()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 50
+    - line: 51
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1696,7 +1696,7 @@ files:
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[test-template:does_not_say_the_model_never_answered(java.lang.String)]/[test-template-invocation:#4]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 51
+    - line: 52
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1705,7 +1705,7 @@ files:
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:What_came_back]/[method:may_say_what_went_wrong_in_the_answer_itself()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 53
+    - line: 54
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1714,7 +1714,7 @@ files:
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[test-template:does_not_say_the_model_never_answered(java.lang.String)]/[test-template-invocation:#4]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 53
+    - line: 54
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1723,7 +1723,7 @@ files:
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[method:may_call_a_tool_without_saying_which()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 54
+    - line: 55
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1732,7 +1732,7 @@ files:
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[test-template:does_not_say_the_model_never_answered(java.lang.String)]/[test-template-invocation:#4]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 59
+    - line: 60
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1742,7 +1742,7 @@ files:
         java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#13]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 59
+    - line: 60
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1752,7 +1752,7 @@ files:
         java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#6]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 60
+    - line: 61
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1762,7 +1762,7 @@ files:
         java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 60
+    - line: 61
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1772,7 +1772,7 @@ files:
         java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#13]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 61
+    - line: 62
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1782,7 +1782,7 @@ files:
         java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#13]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 61
+    - line: 62
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1792,7 +1792,7 @@ files:
         java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#6]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 62
+    - line: 63
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1802,7 +1802,7 @@ files:
         java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#13]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 62
+    - line: 63
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1812,7 +1812,7 @@ files:
         java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#7]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 63
+    - line: 64
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1822,7 +1822,7 @@ files:
         java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#13]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 63
+    - line: 64
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1831,7 +1831,7 @@ files:
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[method:may_call_a_tool_without_saying_which()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 64
+    - line: 65
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1841,7 +1841,7 @@ files:
         java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#13]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 72
+    - line: 73
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1850,7 +1850,7 @@ files:
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[method:may_call_a_tool_without_saying_which()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 72
+    - line: 73
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1860,7 +1860,7 @@ files:
         java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#7]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 74
+    - line: 75
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1870,7 +1870,7 @@ files:
         java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#4]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 74
+    - line: 75
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1879,7 +1879,7 @@ files:
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[method:may_call_a_tool_without_saying_which()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 75
+    - line: 76
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1889,7 +1889,7 @@ files:
         java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#4]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 77
+    - line: 78
       method: lambda$read$0
       methodDesc: (Lcom/google/genai/gaos/models/interactions/FunctionCallStep;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -1898,7 +1898,7 @@ files:
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[method:may_call_a_tool_without_saying_which()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 77
+    - line: 78
       method: lambda$read$0
       methodDesc: (Lcom/google/genai/gaos/models/interactions/FunctionCallStep;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1908,7 +1908,7 @@ files:
         java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#9]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 77
+    - line: 78
       method: lambda$read$1
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1918,7 +1918,7 @@ files:
         java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#9]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 77
+    - line: 78
       method: lambda$read$1
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1927,7 +1927,7 @@ files:
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[method:may_call_a_tool_without_saying_which()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 77
+    - line: 78
       method: lambda$read$1
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -1936,7 +1936,7 @@ files:
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[method:may_call_a_tool_without_saying_which()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 77
+    - line: 78
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -1945,7 +1945,7 @@ files:
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[method:may_call_a_tool_without_saying_which()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 77
+    - line: 78
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -1955,7 +1955,7 @@ files:
         java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#9]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 78
+    - line: 79
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -1964,88 +1964,115 @@ files:
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[method:may_call_a_tool_without_saying_which()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 80
+    - line: 81
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [176]
+      indexes: [174]
       status: KILLED
-      killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:What_came_back]/[test-template:is_only_an_answer_if_it_is_whole(java.lang.String,
-        java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#9]
-      killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
-      coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 83
-      method: read
-      methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [194]
-      status: KILLED
-      killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:What_came_back]/[test-template:is_only_an_answer_if_it_is_whole(java.lang.String,
-        java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#6]
-      killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
-      coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 83
-      method: read
-      methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [194]
-      status: KILLED
-      killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:What_came_back]/[method:still_comes_through_a_client_that_somebody_else_made_and_we_were_told_to_close()]
+      killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[method:may_give_two_calls_the_same_id()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
     - line: 84
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [215]
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [192]
       status: KILLED
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:What_came_back]/[test-template:is_only_an_answer_if_it_is_whole(java.lang.String,
-        java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#6]
+        java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#7]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 86
-      method: read
-      methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [203]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 86
+    - line: 84
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [203]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 89
-      method: read
-      methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [220]
-      status: KILLED
-      killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:What_came_back]/[test-template:is_only_an_answer_if_it_is_whole(java.lang.String,
-        java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#3]
-      killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
-      coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 89
-      method: read
-      methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [220]
+      indexes: [192]
       status: KILLED
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:What_came_back]/[method:still_comes_through_a_client_that_somebody_else_made_and_we_were_told_to_close()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 89
+    - line: 85
       method: read
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [236]
+      indexes: [213]
+      status: KILLED
+      killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:What_came_back]/[test-template:is_only_an_answer_if_it_is_whole(java.lang.String,
+        java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#7]
+      killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
+      coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
+    - line: 87
+      method: read
+      methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [201]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
+    - line: 87
+      method: read
+      methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [201]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
+    - line: 90
+      method: read
+      methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [218]
+      status: KILLED
+      killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:What_came_back]/[test-template:is_only_an_answer_if_it_is_whole(java.lang.String,
+        java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
+      coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
+    - line: 90
+      method: read
+      methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [218]
       status: KILLED
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:What_came_back]/[method:still_comes_through_a_client_that_somebody_else_made_and_we_were_told_to_close()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 96
+    - line: 90
+      method: read
+      methodDesc: (Lorg/jwcarman/varve/gemini/Reply;Z)Lorg/jwcarman/varve/InferenceResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [234]
+      status: KILLED
+      killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:What_came_back]/[method:still_comes_through_a_client_that_somebody_else_made_and_we_were_told_to_close()]
+      killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
+      coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
+    - line: 97
+      method: wanting
+      methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Usage;)Lorg/jwcarman/varve/InferenceResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+      indexes: [27]
+      status: KILLED
+      killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:What_came_back]/[test-template:is_only_an_answer_if_it_is_whole(java.lang.String,
+        java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#9]
+      killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
+      coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
+    - line: 97
+      method: wanting
+      methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Usage;)Lorg/jwcarman/varve/InferenceResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [27]
+      status: KILLED
+      killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[method:may_give_two_calls_the_same_id()]
+      killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
+      coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
+    - line: 97
+      method: wanting
+      methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Usage;)Lorg/jwcarman/varve/InferenceResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [44]
+      status: KILLED
+      killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[method:may_give_two_calls_the_same_id()]
+      killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
+      coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
+    - line: 106
       method: asking
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
@@ -2055,7 +2082,7 @@ files:
         java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#9]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 98
+    - line: 108
       method: asking
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -2064,7 +2091,7 @@ files:
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:What_came_back]/[method:goes_back_just_as_it_came_when_it_asks_for_tools()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 103
+    - line: 113
       method: lambda$asking$0
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2073,7 +2100,7 @@ files:
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:Listening]/[method:puts_the_calls_together_too()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 103
+    - line: 113
       method: lambda$asking$0
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -2082,7 +2109,7 @@ files:
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:What_came_back]/[method:goes_back_just_as_it_came_when_it_asks_for_tools()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 104
+    - line: 114
       method: lambda$asking$1
       methodDesc: ()Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -2091,7 +2118,7 @@ files:
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:What_came_back]/[method:goes_back_just_as_it_came_when_it_asks_for_tools()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 112
+    - line: 122
       method: asking
       methodDesc: (Lorg/jwcarman/varve/gemini/Reply;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -2101,7 +2128,7 @@ files:
         java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#9]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 118
+    - line: 128
       method: answering
       methodDesc: (Ljava/util/List;Z)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
@@ -2110,7 +2137,7 @@ files:
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:What_came_back]/[method:still_comes_through_a_client_that_somebody_else_made_and_we_were_told_to_close()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 122
+    - line: 132
       method: lambda$answering$0
       methodDesc: (ZLjava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2119,7 +2146,7 @@ files:
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:The_shape_of_an_answer_when_there_are_tools]/[method:may_come_in_a_code_block_that_nobody_has_to_see()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 122
+    - line: 132
       method: lambda$answering$0
       methodDesc: (ZLjava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -2128,7 +2155,7 @@ files:
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:The_shape_of_an_answer_when_there_are_tools]/[method:may_come_in_a_code_block_that_nobody_has_to_see()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 122
+    - line: 132
       method: lambda$answering$0
       methodDesc: (ZLjava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -2137,7 +2164,7 @@ files:
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:What_came_back]/[method:still_comes_through_a_client_that_somebody_else_made_and_we_were_told_to_close()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 124
+    - line: 134
       method: answering
       methodDesc: (Ljava/util/List;Z)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -2146,7 +2173,7 @@ files:
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:What_came_back]/[method:still_comes_through_a_client_that_somebody_else_made_and_we_were_told_to_close()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 130
+    - line: 140
       method: answering
       methodDesc: (Ljava/util/List;Z)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -2155,7 +2182,7 @@ files:
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:What_came_back]/[method:still_comes_through_a_client_that_somebody_else_made_and_we_were_told_to_close()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 134
+    - line: 144
       method: lambda$said$0
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -2164,14 +2191,14 @@ files:
       killingTest: org.jwcarman.varve.gemini.GeminiProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.gemini.GeminiProviderTest]/[nested-class:What_came_back]/[method:still_comes_through_a_client_that_somebody_else_made_and_we_were_told_to_close()]
       killingTestClass: org.jwcarman.varve.gemini.GeminiProviderTest
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 134
+    - line: 144
       method: lambda$said$0
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
       indexes: [13]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.gemini.GeminiProviderTest]
-    - line: 134
+    - line: 144
       method: said
       methodDesc: (Lcom/google/genai/gaos/models/interactions/ModelOutputStep;)Ljava/util/stream/Stream;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator

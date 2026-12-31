@@ -49,7 +49,7 @@ classPath:
 - {name: org.jwcarman.varve.bedrock.BedrockProviderConfig$Key, hash: 2646651159, hierarchicalHash: b1f4ac00}
 - {name: org.jwcarman.varve.bedrock.BedrockProviderTest, hash: 3188613745, hierarchicalHash: be0e6271}
 - {name: org.jwcarman.varve.bedrock.BedrockProviderTest$A_reply_that_makes_no_sense,
-  hash: 2385373379, hierarchicalHash: 14c3c4b34}
+  hash: 2393264270, hierarchicalHash: 14cb4b2ff}
 - {name: org.jwcarman.varve.bedrock.BedrockProviderTest$Listening, hash: 2722136241,
   hierarchicalHash: 1604ee322}
 - {name: org.jwcarman.varve.bedrock.BedrockProviderTest$Listening$1, hash: 918108734,
@@ -71,8 +71,8 @@ classPath:
 - {name: org.jwcarman.varve.bedrock.ConverseRequests, hash: 320496103, hierarchicalHash: 131a61e7}
 - {name: org.jwcarman.varve.bedrock.ConverseRequests$1, hash: 651285953, hierarchicalHash: 39ec37a8}
 - {name: org.jwcarman.varve.bedrock.ConverseRequests$Draft, hash: 458308473, hierarchicalHash: 2e6b9d60}
-- {name: org.jwcarman.varve.bedrock.ConverseResults, hash: 3735958046, hierarchicalHash: deae321e}
-- {name: org.jwcarman.varve.bedrock.ConverseResults$Problem, hash: 1259796848, hierarchicalHash: 129c52b8e}
+- {name: org.jwcarman.varve.bedrock.ConverseResults, hash: 214355931, hierarchicalHash: cc6cfdb}
+- {name: org.jwcarman.varve.bedrock.ConverseResults$Problem, hash: 1259796848, hierarchicalHash: 57ddc94b}
 - {name: org.jwcarman.varve.bedrock.FakeBedrock, hash: 3077320473, hierarchicalHash: b76c2f19}
 - {name: org.jwcarman.varve.bedrock.FakeBedrock$Reply, hash: 1493790738, hierarchicalHash: 110759f2b}
 - {name: org.jwcarman.varve.bedrock.Json, hash: 1184322789, hierarchicalHash: '469754e5'}
@@ -2823,7 +2823,7 @@ files:
       method: lambda$read$2
       methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Usage;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [10]
+      indexes: [8]
       status: KILLED
       killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:Listening]/[method:puts_a_tool_call_back_together()]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
@@ -3212,44 +3212,28 @@ files:
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
     - line: 129
-      method: asking
-      methodDesc: (Ljava/util/List;)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      method: wanting
+      methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Usage;)Lorg/jwcarman/varve/InferenceResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
       indexes: [27]
-      status: KILLED
-      killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:What_came_back]/[method:is_kept_in_order_when_it_asks_for_a_tool()]
-      killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
-      coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 130
-      method: asking
-      methodDesc: (Ljava/util/List;)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [32]
       status: KILLED
       killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:Listening]/[method:puts_a_tool_call_back_together()]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 130
-      method: asking
-      methodDesc: (Ljava/util/List;)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [32]
+    - line: 129
+      method: wanting
+      methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Usage;)Lorg/jwcarman/varve/InferenceResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+      indexes: [27]
       status: KILLED
-      killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:What_came_back]/[method:is_kept_in_order_when_it_asks_for_a_tool()]
+      killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[method:may_give_two_calls_the_same_id()]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 136
-      method: asking
-      methodDesc: (Ljava/util/List;)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [57]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 136
-      method: asking
-      methodDesc: (Ljava/util/List;)Ljava/util/List;
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [57]
+    - line: 129
+      method: wanting
+      methodDesc: (Ljava/util/List;Lorg/jwcarman/varve/Usage;)Lorg/jwcarman/varve/InferenceResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [44]
       status: KILLED
       killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:Listening]/[method:puts_a_tool_call_back_together()]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
@@ -3258,12 +3242,55 @@ files:
       method: asking
       methodDesc: (Ljava/util/List;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [27]
+      status: KILLED
+      killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:What_came_back]/[method:is_kept_in_order_when_it_asks_for_a_tool()]
+      killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
+      coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
+    - line: 139
+      method: asking
+      methodDesc: (Ljava/util/List;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [32]
+      status: KILLED
+      killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:Listening]/[method:puts_a_tool_call_back_together()]
+      killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
+      coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
+    - line: 139
+      method: asking
+      methodDesc: (Ljava/util/List;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [32]
+      status: KILLED
+      killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:What_came_back]/[method:is_kept_in_order_when_it_asks_for_a_tool()]
+      killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
+      coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
+    - line: 145
+      method: asking
+      methodDesc: (Ljava/util/List;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [57]
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
+    - line: 145
+      method: asking
+      methodDesc: (Ljava/util/List;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [57]
+      status: KILLED
+      killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:Listening]/[method:puts_a_tool_call_back_together()]
+      killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
+      coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
+    - line: 147
+      method: asking
+      methodDesc: (Ljava/util/List;)Ljava/util/List;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [84]
       status: KILLED
       killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:What_came_back]/[method:is_kept_in_order_when_it_asks_for_a_tool()]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 140
+    - line: 149
       method: asking
       methodDesc: (Ljava/util/List;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -3272,7 +3299,7 @@ files:
       killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:Listening]/[method:puts_a_tool_call_back_together()]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 147
+    - line: 156
       method: lambda$answering$0
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -3281,7 +3308,7 @@ files:
       killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:The_shape_of_an_answer]/[method:is_missing_if_the_code_block_is_empty()]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 147
+    - line: 156
       method: lambda$answering$0
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -3290,7 +3317,7 @@ files:
       killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:The_shape_of_an_answer]/[method:comes_without_the_code_block_around_it()]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 147
+    - line: 156
       method: lambda$answering$0
       methodDesc: (Ljava/lang/String;)Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -3300,7 +3327,7 @@ files:
         java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#4]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 148
+    - line: 157
       method: lambda$answering$1
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -3310,7 +3337,7 @@ files:
         java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#4]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 148
+    - line: 157
       method: lambda$answering$1
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -3319,7 +3346,7 @@ files:
       killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:The_shape_of_an_answer]/[method:is_missing_if_the_code_block_is_empty()]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 149
+    - line: 158
       method: answering
       methodDesc: (Ljava/util/List;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -3328,7 +3355,7 @@ files:
       killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:Listening]/[method:changes_how_it_is_asked_but_not_what_comes_back()]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 150
+    - line: 159
       method: answering
       methodDesc: (Ljava/util/List;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
@@ -3337,7 +3364,7 @@ files:
       killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:Listening]/[method:changes_how_it_is_asked_but_not_what_comes_back()]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 152
+    - line: 161
       method: answering
       methodDesc: (Ljava/util/List;)Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -3347,7 +3374,7 @@ files:
         java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#4]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 157
+    - line: 166
       method: lambda$words$0
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -3357,7 +3384,7 @@ files:
         java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#4]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 157
+    - line: 166
       method: lambda$words$0
       methodDesc: (Ljava/lang/String;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -3366,7 +3393,7 @@ files:
       killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:What_came_back]/[method:is_kept_in_order_when_it_asks_for_a_tool()]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 157
+    - line: 166
       method: words
       methodDesc: (Lsoftware/amazon/awssdk/services/bedrockruntime/model/ContentBlock;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -3376,7 +3403,7 @@ files:
         java.lang.String, java.lang.String, org.jwcarman.varve.InferenceResult$Failure$Kind)]/[test-template-invocation:#4]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 161
+    - line: 170
       method: lambda$thought$0
       methodDesc: (Lsoftware/amazon/awssdk/services/bedrockruntime/model/ReasoningContentBlock;)Lorg/jwcarman/varve/Block$VendorData;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -3385,7 +3412,7 @@ files:
       killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:Listening]/[method:changes_how_it_is_asked_but_not_what_comes_back()]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 161
+    - line: 170
       method: thought
       methodDesc: (Lsoftware/amazon/awssdk/services/bedrockruntime/model/ContentBlock;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -3394,7 +3421,7 @@ files:
       killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:Listening]/[method:changes_how_it_is_asked_but_not_what_comes_back()]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 169
+    - line: 178
       method: usage
       methodDesc: (Ljava/lang/String;Lsoftware/amazon/awssdk/services/bedrockruntime/model/TokenUsage;)Lorg/jwcarman/varve/Usage;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -3403,7 +3430,7 @@ files:
       killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[test-template:does_not_say_the_model_never_answered(java.lang.String)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 169
+    - line: 178
       method: usage
       methodDesc: (Ljava/lang/String;Lsoftware/amazon/awssdk/services/bedrockruntime/model/TokenUsage;)Lorg/jwcarman/varve/Usage;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -3412,7 +3439,7 @@ files:
       killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:What_came_back]/[test-template:may_be_a_refusal(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 170
+    - line: 179
       method: usage
       methodDesc: (Ljava/lang/String;Lsoftware/amazon/awssdk/services/bedrockruntime/model/TokenUsage;)Lorg/jwcarman/varve/Usage;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -3421,14 +3448,14 @@ files:
       killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[test-template:does_not_say_the_model_never_answered(java.lang.String)]/[test-template-invocation:#3]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 176
+    - line: 185
       method: usage
       methodDesc: (Ljava/lang/String;Lsoftware/amazon/awssdk/services/bedrockruntime/model/TokenUsage;)Lorg/jwcarman/varve/Usage;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [39]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 176
+    - line: 185
       method: usage
       methodDesc: (Ljava/lang/String;Lsoftware/amazon/awssdk/services/bedrockruntime/model/TokenUsage;)Lorg/jwcarman/varve/Usage;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -3437,14 +3464,14 @@ files:
       killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:What_came_back]/[test-template:may_be_a_refusal(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 177
+    - line: 186
       method: usage
       methodDesc: (Ljava/lang/String;Lsoftware/amazon/awssdk/services/bedrockruntime/model/TokenUsage;)Lorg/jwcarman/varve/Usage;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [51]
       status: NO_COVERAGE
       coveringTestClasses: []
-    - line: 180
+    - line: 189
       method: usage
       methodDesc: (Ljava/lang/String;Lsoftware/amazon/awssdk/services/bedrockruntime/model/TokenUsage;)Lorg/jwcarman/varve/Usage;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -3453,7 +3480,7 @@ files:
       killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:What_came_back]/[test-template:may_be_a_refusal(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 180
+    - line: 189
       method: usage
       methodDesc: (Ljava/lang/String;Lsoftware/amazon/awssdk/services/bedrockruntime/model/TokenUsage;)Lorg/jwcarman/varve/Usage;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.MathMutator
@@ -3462,7 +3489,7 @@ files:
       killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:What_came_back]/[test-template:may_be_a_refusal(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 181
+    - line: 190
       method: usage
       methodDesc: (Ljava/lang/String;Lsoftware/amazon/awssdk/services/bedrockruntime/model/TokenUsage;)Lorg/jwcarman/varve/Usage;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
@@ -3471,7 +3498,7 @@ files:
       killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:What_came_back]/[test-template:may_be_a_refusal(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 192
+    - line: 201
       method: known
       methodDesc: (Ljava/lang/Integer;)Ljava/util/OptionalInt;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -3480,7 +3507,7 @@ files:
       killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:What_came_back]/[test-template:may_be_a_refusal(java.lang.String)]/[test-template-invocation:#2]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 192
+    - line: 201
       method: known
       methodDesc: (Ljava/lang/Integer;)Ljava/util/OptionalInt;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -3489,14 +3516,14 @@ files:
       killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:What_came_back]/[method:says_nothing_of_a_cache_that_was_not_used_but_none_is_a_number()]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 192
+    - line: 201
       method: known
       methodDesc: (Ljava/lang/Integer;)Ljava/util/OptionalInt;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
       indexes: [7]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 192
+    - line: 201
       method: known
       methodDesc: (Ljava/lang/Integer;)Ljava/util/OptionalInt;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
@@ -3505,7 +3532,7 @@ files:
       killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:A_reply_that_makes_no_sense]/[method:may_miscount_without_costing_us_the_answer()]
       killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
       coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
-    - line: 192
+    - line: 201
       method: known
       methodDesc: (Ljava/lang/Integer;)Ljava/util/OptionalInt;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator

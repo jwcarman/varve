@@ -44,8 +44,8 @@ classPath:
 - {name: org.jwcarman.varve.anthropic.AnthropicFailures, hash: 1139702513, hierarchicalHash: 43ee7af1}
 - {name: org.jwcarman.varve.anthropic.AnthropicMedia, hash: 4062875097, hierarchicalHash: f22a8dd9}
 - {name: org.jwcarman.varve.anthropic.AnthropicProperties, hash: 4092811130, hierarchicalHash: f3f3577a}
-- {name: org.jwcarman.varve.anthropic.AnthropicProvider, hash: 2639463224, hierarchicalHash: 9d530338}
-- {name: org.jwcarman.varve.anthropic.AnthropicProvider$Heard, hash: 324798536, hierarchicalHash: b0af0b80}
+- {name: org.jwcarman.varve.anthropic.AnthropicProvider, hash: 2706070406, hierarchicalHash: a14b5b86}
+- {name: org.jwcarman.varve.anthropic.AnthropicProvider$Heard, hash: 1917077643, hierarchicalHash: 1138fa411}
 - {name: org.jwcarman.varve.anthropic.AnthropicProviderConfig, hash: 2833623203, hierarchicalHash: a8e5a8a3}
 - {name: org.jwcarman.varve.anthropic.AnthropicSchemas, hash: 75846453, hierarchicalHash: '4855335'}
 - {name: org.jwcarman.varve.anthropic.AnthropicSchemas$1, hash: 4058954019, hierarchicalHash: 12ade9199}
@@ -57,9 +57,9 @@ classPath:
 - {name: org.jwcarman.varve.anthropic.MessagesRequests$1, hash: 2358383239, hierarchicalHash: 1485d46d2}
 - {name: org.jwcarman.varve.anthropic.MessagesRequests$2, hash: 1836866580, hierarchicalHash: f4dd0b1e}
 - {name: org.jwcarman.varve.anthropic.MessagesRequests$Draft, hash: 449311912, hierarchicalHash: a228a3b2}
-- {name: org.jwcarman.varve.anthropic.MessagesResults, hash: 3378961125, hierarchicalHash: c966dae5}
+- {name: org.jwcarman.varve.anthropic.MessagesResults, hash: 2186394483, hierarchicalHash: 8251bb73}
 - {name: org.jwcarman.varve.anthropic.Surroundings, hash: 3327517195, hierarchicalHash: c655e20b}
-- {name: org.jwcarman.varve.anthropic.Thoughts, hash: 2137545428, hierarchicalHash: 7f685ad4}
+- {name: org.jwcarman.varve.anthropic.Thoughts, hash: 386153961, hierarchicalHash: 17043de9}
 - {name: org.jwcarman.varve.autoconfigure.ConfigurationMetadataTest, hash: 3801617649,
   hierarchicalHash: e29814f1}
 - {name: org.jwcarman.varve.autoconfigure.Preset, hash: 2367660226, hierarchicalHash: 8d1fa0c2}
@@ -93,8 +93,8 @@ classPath:
 - {name: org.jwcarman.varve.bedrock.ConverseRequests, hash: 320496103, hierarchicalHash: 131a61e7}
 - {name: org.jwcarman.varve.bedrock.ConverseRequests$1, hash: 651285953, hierarchicalHash: 39ec37a8}
 - {name: org.jwcarman.varve.bedrock.ConverseRequests$Draft, hash: 458308473, hierarchicalHash: 2e6b9d60}
-- {name: org.jwcarman.varve.bedrock.ConverseResults, hash: 3735958046, hierarchicalHash: deae321e}
-- {name: org.jwcarman.varve.bedrock.ConverseResults$Problem, hash: 1259796848, hierarchicalHash: 129c52b8e}
+- {name: org.jwcarman.varve.bedrock.ConverseResults, hash: 214355931, hierarchicalHash: cc6cfdb}
+- {name: org.jwcarman.varve.bedrock.ConverseResults$Problem, hash: 1259796848, hierarchicalHash: 57ddc94b}
 - {name: org.jwcarman.varve.bedrock.Json, hash: 1184322789, hierarchicalHash: '469754e5'}
 - {name: org.jwcarman.varve.bedrock.Json$1, hash: 695180269, hierarchicalHash: 169746d07}
 - {name: org.jwcarman.varve.bedrock.Pieces, hash: 2141803526, hierarchicalHash: 7fa95406}
@@ -111,7 +111,7 @@ classPath:
 - {name: org.jwcarman.varve.gemini.GeminiProviderConfig, hash: 3271394339, hierarchicalHash: c2fd8423}
 - {name: org.jwcarman.varve.gemini.GeminiRequests, hash: 1749053621, hierarchicalHash: 684070b5}
 - {name: org.jwcarman.varve.gemini.GeminiRequests$1, hash: 3218914082, hierarchicalHash: 1281d2bd7}
-- {name: org.jwcarman.varve.gemini.GeminiResults, hash: 451894566, hierarchicalHash: 1aef5d26}
+- {name: org.jwcarman.varve.gemini.GeminiResults, hash: 3824891569, hierarchicalHash: e3fb36b1}
 - {name: org.jwcarman.varve.gemini.GeminiServiceTier, hash: 323817305, hierarchicalHash: 134d0f59}
 - {name: org.jwcarman.varve.gemini.GeminiSettings, hash: 3225810499, hierarchicalHash: c045f643}
 - {name: org.jwcarman.varve.gemini.GeminiThinkingLevel, hash: 4282655674, hierarchicalHash: ff4423ba}
@@ -122,7 +122,7 @@ classPath:
 - {name: org.jwcarman.varve.gemini.Thoughts, hash: 618060269, hierarchicalHash: 24d6d9ed}
 - {name: org.jwcarman.varve.gemini.Thoughts$1, hash: 3109726208, hierarchicalHash: 1129c072e}
 - {name: org.jwcarman.varve.openai.ChatRequests, hash: 3423033586, hierarchicalHash: cc0758f2}
-- {name: org.jwcarman.varve.openai.ChatResults, hash: 3900971780, hierarchicalHash: e8841b04}
+- {name: org.jwcarman.varve.openai.ChatResults, hash: 607052163, hierarchicalHash: 242ee183}
 - {name: org.jwcarman.varve.openai.OpenAiChatProvider, hash: 1526932079, hierarchicalHash: 5b03226f}
 - {name: org.jwcarman.varve.openai.OpenAiChatProvider$Heard, hash: 1881454417, hierarchicalHash: cb27d9c0}
 - {name: org.jwcarman.varve.openai.OpenAiChatProviderConfig, hash: 3481762855, hierarchicalHash: 1ba560c18}
@@ -147,7 +147,7 @@ classPath:
 - {name: org.jwcarman.varve.openai.ResponsesReasoning, hash: 532122517, hierarchicalHash: 1fb78b95}
 - {name: org.jwcarman.varve.openai.ResponsesReasoning$Kept, hash: 1697182968, hierarchicalHash: 84e0808d}
 - {name: org.jwcarman.varve.openai.ResponsesRequests, hash: 3251919509, hierarchicalHash: c1d45a95}
-- {name: org.jwcarman.varve.openai.ResponsesResults, hash: 1606004836, hierarchicalHash: 5fb9b064}
+- {name: org.jwcarman.varve.openai.ResponsesResults, hash: 1398389709, hierarchicalHash: 5359bbcd}
 - {name: org.jwcarman.varve.openai.Said, hash: 4111646079, hierarchicalHash: f512bd7f}
 files:
 - name: Preset.java
