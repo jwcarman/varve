@@ -1,0 +1,93 @@
+classPath:
+- {name: org.jwcarman.varve.Block, hash: 1130965363, hierarchicalHash: '43692973'}
+- {name: org.jwcarman.varve.Block$AnswerContent, hash: 411005095, hierarchicalHash: 5be89a1a}
+- {name: org.jwcarman.varve.Block$Commentary, hash: 2234813194, hierarchicalHash: c89db47d}
+- {name: org.jwcarman.varve.Block$InputContent, hash: 3494140292, hierarchicalHash: 113ad82f7}
+- {name: org.jwcarman.varve.Block$Media, hash: 3230455219, hierarchicalHash: 103f5ff26}
+- {name: org.jwcarman.varve.Block$Text, hash: 243831434, hierarchicalHash: 51f1bbfd}
+- {name: org.jwcarman.varve.Block$ToolCall, hash: 1121247454, hierarchicalHash: 863e0a51}
+- {name: org.jwcarman.varve.Block$ToolCallContent, hash: 437679345, hierarchicalHash: 5d7f9e64}
+- {name: org.jwcarman.varve.Block$ToolResultContent, hash: 435117480, hierarchicalHash: 5d58871b}
+- {name: org.jwcarman.varve.Block$VendorData, hash: 2337749079, hierarchicalHash: cec061ca}
+- {name: org.jwcarman.varve.Check, hash: 3478959123, hierarchicalHash: cf5cb413}
+- {name: org.jwcarman.varve.Customizer, hash: 2195674281, hierarchicalHash: 82df54a9}
+- {name: org.jwcarman.varve.Exchange, hash: 4112124572, hierarchicalHash: f51a0a9c}
+- {name: org.jwcarman.varve.InferenceContext, hash: 1157171327, hierarchicalHash: 44f9087f}
+- {name: org.jwcarman.varve.InferenceNarrator, hash: 2082233032, hierarchicalHash: 7c1c5ac8}
+- {name: org.jwcarman.varve.InferenceOptions, hash: 2534885853, hierarchicalHash: 971749dd}
+- {name: org.jwcarman.varve.InferenceProvider, hash: 1769318561, hierarchicalHash: 6975a8a1}
+- {name: org.jwcarman.varve.InferenceResult, hash: 1189329693, hierarchicalHash: 46e3bb1d}
+- {name: org.jwcarman.varve.InferenceResult$Answer, hash: 4138628030, hierarchicalHash: 13d922edb}
+- {name: org.jwcarman.varve.InferenceResult$Failure, hash: 4117378978, hierarchicalHash: 13c4df2bf}
+- {name: org.jwcarman.varve.InferenceResult$Failure$Kind, hash: 4195239863, hierarchicalHash: 1ef787f59}
+- {name: org.jwcarman.varve.InferenceResult$Refusal, hash: 2723994295, hierarchicalHash: e94095d4}
+- {name: org.jwcarman.varve.InferenceResult$ToolCalls, hash: 2162378081, hierarchicalHash: c7c7007e}
+- {name: org.jwcarman.varve.InferenceResult$Truncated, hash: 2355264779, hierarchicalHash: d3463828}
+- {name: org.jwcarman.varve.Rendering, hash: 1589791673, hierarchicalHash: 5ec24bb9}
+- {name: org.jwcarman.varve.Schema, hash: 3196473737, hierarchicalHash: be865189}
+- {name: org.jwcarman.varve.Section, hash: 3709886658, hierarchicalHash: dd2060c2}
+- {name: org.jwcarman.varve.ToolChoice, hash: 354544280, hierarchicalHash: 1521ea98}
+- {name: org.jwcarman.varve.ToolDescriptor, hash: 353620593, hierarchicalHash: 1513d271}
+- {name: org.jwcarman.varve.ToolResult, hash: 4229178883, hierarchicalHash: fc142603}
+- {name: org.jwcarman.varve.Turn, hash: 374639311, hierarchicalHash: 16548acf}
+- {name: org.jwcarman.varve.Turn$Result, hash: 1128885912, hierarchicalHash: 599df967}
+- {name: org.jwcarman.varve.Turn$Result$Answered, hash: 2232356777, hierarchicalHash: c8587e41}
+- {name: org.jwcarman.varve.Turn$Result$Failed, hash: 3625011192, hierarchicalHash: 11b5ab690}
+- {name: org.jwcarman.varve.Turn$Result$Refused, hash: 3771353932, hierarchicalHash: 12413b9e4}
+- {name: org.jwcarman.varve.Unfenced, hash: 374314903, hierarchicalHash: 164f9797}
+- {name: org.jwcarman.varve.Unfenced$Place, hash: 4215867203, hierarchicalHash: 111989eda}
+- {name: org.jwcarman.varve.Usage, hash: 4068621485, hierarchicalHash: f2823cad}
+- {name: org.jwcarman.varve.VendorProperties, hash: 13959815, hierarchicalHash: d50287}
+- {name: org.jwcarman.varve.VendorProperty, hash: 297605356, hierarchicalHash: 11bd18ec}
+- {name: org.jwcarman.varve.jackson.mixins.VarveMixins, hash: 3693086012, hierarchicalHash: dc20053c}
+- {name: org.jwcarman.varve.jackson.mixins.VarveMixins$Blocks, hash: 730770687, hierarchicalHash: 107aeb23b}
+- {name: org.jwcarman.varve.jackson.mixins.VarveMixins$Call, hash: 2612512178, hierarchicalHash: 177d7caee}
+- {name: org.jwcarman.varve.jackson.mixins.VarveMixins$CallResult, hash: 2877362346,
+  hierarchicalHash: 187a115e6}
+- {name: org.jwcarman.varve.jackson.mixins.VarveMixins$Data, hash: 1705624566, hierarchicalHash: 141c9c932}
+- {name: org.jwcarman.varve.jackson.mixins.VarveMixins$Exchanged, hash: 2640521943,
+  hierarchicalHash: '179833013'}
+- {name: org.jwcarman.varve.jackson.mixins.VarveMixins$Failing, hash: 1066146733, hierarchicalHash: 11bac20e9}
+- {name: org.jwcarman.varve.jackson.mixins.VarveMixins$File, hash: 2269110623, hierarchicalHash: 1635fe69b}
+- {name: org.jwcarman.varve.jackson.mixins.VarveMixins$InferenceResults, hash: 1867375928,
+  hierarchicalHash: 14b6dea74}
+- {name: org.jwcarman.varve.jackson.mixins.VarveMixins$Labelled, hash: 1124713762, hierarchicalHash: 11f29ca5e}
+- {name: org.jwcarman.varve.jackson.mixins.VarveMixins$Reason, hash: 493342533, hierarchicalHash: f987d481}
+- {name: org.jwcarman.varve.jackson.mixins.VarveMixins$SaidByModel, hash: 684657395,
+  hierarchicalHash: 104ef102f}
+- {name: org.jwcarman.varve.jackson.mixins.VarveMixins$TurnAnswer, hash: 812776819,
+  hierarchicalHash: 10c9202af}
+- {name: org.jwcarman.varve.jackson.mixins.VarveMixins$TurnResults, hash: 2330232670,
+  hierarchicalHash: 167048c9a}
+- {name: org.jwcarman.varve.jackson.mixins.VarveMixins$Turned, hash: 4235287820, hierarchicalHash: 1d8916248}
+- {name: org.jwcarman.varve.jackson.mixins.VarveMixins$Used, hash: 919920005, hierarchicalHash: 112f4e2c1}
+- {name: org.jwcarman.varve.jackson.mixins.VarveMixins$WantedByModel, hash: 1203179199,
+  hierarchicalHash: 123d713fb}
+- {name: org.jwcarman.varve.jackson.mixins.VarveMixins$Words, hash: 3933126811, hierarchicalHash: 1c68ec5d7}
+- {name: org.jwcarman.varve.jackson2.VarveJackson2Module, hash: 3184131766, hierarchicalHash: 19061f8a8}
+- {name: org.jwcarman.varve.jackson2.VarveJackson2ModuleTest, hash: 3202710289, hierarchicalHash: bee57b11}
+- {name: org.jwcarman.varve.jackson2.VarveJackson2ModuleTest$1, hash: 11148495, hierarchicalHash: f3fa1d21}
+- {name: org.jwcarman.varve.jackson2.VarveJackson2ModuleTest$2, hash: 81797067, hierarchicalHash: f830201d}
+files:
+- name: VarveJackson2Module.java
+  classes:
+  - name: org.jwcarman.varve.jackson2.VarveJackson2Module
+    mutants:
+    - line: 36
+      method: <init>
+      methodDesc: ()V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.varve.jackson2.VarveJackson2ModuleTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.jackson2.VarveJackson2ModuleTest]/[test-template:saves_turns_however_they_ended(com.fasterxml.jackson.databind.json.JsonMapper)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.varve.jackson2.VarveJackson2ModuleTest
+      coveringTestClasses: [org.jwcarman.varve.jackson2.VarveJackson2ModuleTest]
+    - line: 42
+      method: getDependencies
+      methodDesc: ()Ljava/lang/Iterable;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.varve.jackson2.VarveJackson2ModuleTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.jackson2.VarveJackson2ModuleTest]/[test-template:saves_turns_however_they_ended(com.fasterxml.jackson.databind.json.JsonMapper)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.varve.jackson2.VarveJackson2ModuleTest
+      coveringTestClasses: [org.jwcarman.varve.jackson2.VarveJackson2ModuleTest]
