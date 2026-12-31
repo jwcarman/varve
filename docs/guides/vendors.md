@@ -3,7 +3,7 @@ description: How to set up OpenAI, Anthropic, Gemini and Bedrock, and what is pa
 ---
 # Vendors
 
-How real models behave behind each of these is in [What We Found](findings.md).
+How real models behave behind each of these is in [Model Compatibility](model-compatibility.md).
 
 Each vendor's module has a provider that is made in the same way:
 

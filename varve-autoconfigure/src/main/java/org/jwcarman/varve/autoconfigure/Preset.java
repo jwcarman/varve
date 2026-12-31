@@ -89,8 +89,8 @@ record Preset(
               Optional.of("cerebras.api-key"),
               true,
               Map.of()),
-          onThisComputer("lmstudio", "http://localhost:1234/v1", true),
-          onThisComputer("ollama", "http://localhost:11434/v1", false));
+          onThisComputer("lmstudio", "http://localhost:1234/v1"),
+          onThisComputer("ollama", "http://localhost:11434/v1"));
 
   private static Preset likeOpenAi(String id, String baseUrl, String vendor, boolean stateShapes) {
     return new Preset(
@@ -103,9 +103,10 @@ record Preset(
         STRICT_TOOLS);
   }
 
-  private static Preset onThisComputer(String id, String baseUrl, boolean stateShapes) {
+  /** Told the shape, or it would make up an answer instead of calling a tool. */
+  private static Preset onThisComputer(String id, String baseUrl) {
     return new Preset(
-        id, Wire.OPENAI_CHAT, Optional.of(baseUrl), id, Optional.empty(), stateShapes, Map.of());
+        id, Wire.OPENAI_CHAT, Optional.of(baseUrl), id, Optional.empty(), true, Map.of());
   }
 
   static Optional<Preset> of(String id) {

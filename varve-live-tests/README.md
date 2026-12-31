@@ -52,3 +52,12 @@ LM Studio costs nothing, so it needs only the name of a model it has:
 ```bash
 ./mvnw -pl varve-live-tests -am test -Dlive.lmstudio.model=qwen/qwen4-35b-a3b -Dtest='LmStudioLiveTest' -Dsurefire.failIfNoSpecifiedTests=false
 ```
+
+So does Ollama:
+
+```bash
+./mvnw -pl varve-live-tests -am test -Dlive.ollama.model=qwen4:35b-a3b -Dtest='OllamaLiveTest' -Dsurefire.failIfNoSpecifiedTests=false
+```
+
+It is told the shape of its answer. To see whether a model can be made to keep to it while it has tools, add
+`-Dlive.ollama.state-shapes=false`. Qwen 4 could not: it made up an order instead of reading it.

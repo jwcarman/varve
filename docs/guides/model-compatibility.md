@@ -1,7 +1,7 @@
 ---
 description: What real models do with tools, answer shapes, reasoning and caching, and what Varve does about it.
 ---
-# What We Found
+# Model Compatibility
 
 Varve is checked against real models, not only against made-up servers. This page says what those
 checks turned up, since much of it is hard to find in a vendor's documentation.
@@ -36,6 +36,7 @@ Four checks, the same for everyone:
 | OpenRouter | Grok 4.7, Muse Spark 1.3, Mistral Large 4, Command A+ | 4 of 4 each |
 | OpenRouter | Nemotron 3.5 Super | 3 of 4 |
 | NVIDIA | Nemotron 3.5 Super | 3 of 4 |
+| Ollama | `qwen4:35b-a3b` | 4 of 4 |
 
 Nova was not run again after the last changes. What still fails is the model's own doing. Nova picked the wrong order to read. Nemotron 3.5 Super wrote
 "None" in an optional field that it should have left empty.
@@ -67,6 +68,12 @@ it enforces the shape for everyone.
 **What you should do:** check the answer against your shape. Nothing guarantees it when the shape was only
 explained. For a server of your own, turn this on with
 [`stateShapes()`](vendors.md#openai).
+
+### So does Ollama
+
+With the shape enforced, `qwen4:35b-a3b` never called the tool in four tries. It made up an order each time, such as
+3 couches, or 10,000 chairs. With the shape explained it read the order, and was right, four times of four. The
+`ollama` preset explains it.
 
 ### Gemini has the same trouble
 
