@@ -1,0 +1,7 @@
+[
+  {"type": "answer", "content": [{"type": "text", "text": "37."}], "usage": {"model": "m", "input": 7, "output": 3, "cacheRead": 0, "cacheWrite": null, "reasoning": null}},
+  {"type": "tool_calls", "content": [{"type": "tool_call", "id": "c1", "tool": "t", "arguments": "{}"}], "usage": {"model": "m", "input": 7, "output": 3, "cacheRead": 0, "cacheWrite": null, "reasoning": null}},
+  {"type": "truncated", "content": [{"type": "text", "text": "3"}], "usage": {"model": "m", "input": 7, "output": 3, "cacheRead": 0, "cacheWrite": null, "reasoning": null}},
+  {"type": "refusal", "reason": "No.", "usage": {"model": "m", "input": 7, "output": 3, "cacheRead": 0, "cacheWrite": null, "reasoning": null}},
+  {"type": "failure", "kind": "UNKNOWN", "reason": "It hung up.", "usage": {"model": "m", "input": 7, "output": 3, "cacheRead": 0, "cacheWrite": null, "reasoning": null}}
+]

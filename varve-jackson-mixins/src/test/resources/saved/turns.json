@@ -1,0 +1,5 @@
+[
+  {"input": [{"type": "text", "text": "Hi"}], "ambient": [], "exchanges": [], "result": null},
+  {"input": [{"type": "text", "text": "Hi"}], "ambient": [], "exchanges": [], "result": {"type": "failed"}},
+  {"input": [{"type": "text", "text": "Hi"}], "ambient": [], "exchanges": [], "result": {"type": "refused"}}
+]

@@ -48,7 +48,7 @@ It is kept with the newest thing in the turn and stays there. A section that has
 sent again. If something is no longer so, say so: the model can still see what it was told before.
 None of it is sent once the turn is over.
 
-If you save a turn between calls, save it with its ambient sections.
+If you save a turn between calls, save it with its ambient sections. See [Saving a Conversation](saving.md).
 
 ## When a turn is over
 

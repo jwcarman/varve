@@ -41,6 +41,9 @@ the repository `https://central.sonatype.com/repository/maven-snapshots/`. Until
   `activeTurn`. During a turn, leave everything before `activeTurn` as it was.
 - For a `Refusal`, end the turn with `new Refused()`, not `new Failed()`, and add it to your own list of turns. An
   `InferenceContext` leaves refused turns out of its history, so do not use `context.history()` as the record.
+- To save turns as JSON, add `varve-jackson` and `new VarveJacksonModule()` to a Jackson 3 `JsonMapper` (Spring Boot finds
+  it by itself), or `varve-jackson2` and `new VarveJackson2Module()` for Jackson 2. For a bare list of content, use
+  `mapper.writerFor(new TypeReference<List<Block>>() {})`, or every `type` is left out. Never drop `vendor_data`.
 - What changes between calls, such as the time, goes in `context.withAmbient(sections)`.
 - A `Section`'s kind is lowercase words joined by hyphens.
 - `ToolChoice.ANSWER` keeps showing the tools but asks for an answer. `ToolChoice.REQUIRED` is rejected by newer Claude

@@ -19,6 +19,8 @@ All notable changes to Varve are documented here. The format follows
 - **`varve-tool-mcp`**: `McpToolSource`, the tools of an MCP server, by way of either of the MCP Java SDK's sync
   clients: the one for servers up to 2025-11-25, and the one for 2026-07-28, an API the SDK says may still change
   until its 3.0.
+- **`varve-jackson`** and **`varve-jackson2`**: `VarveJacksonModule` and `VarveJackson2Module`, which save turns and
+  results as JSON and read them back. Both write the same, which later versions will read.
 - **`varve-openai`**: Chat Completions and Responses, which is told the shape of a tool's result if a
   `ToolDescriptor` has one.
 - **`varve-anthropic`**: Messages.

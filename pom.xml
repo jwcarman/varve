@@ -50,6 +50,9 @@
         <module>varve-tool</module>
         <module>varve-tool-mcp</module>
         <module>varve-tool-annotation</module>
+        <module>varve-jackson-mixins</module>
+        <module>varve-jackson</module>
+        <module>varve-jackson2</module>
         <module>varve-openai</module>
         <module>varve-anthropic</module>
         <module>varve-gemini</module>
