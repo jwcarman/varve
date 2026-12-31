@@ -319,6 +319,32 @@ class BedrockProviderTest {
     }
 
     @Test
+    void keeps_a_thought_that_nobody_may_read() throws Exception {
+      String hidden = "{\"reasoningContent\":{\"redactedContent\":\"AQID\"}}";
+      var whole = asked(it -> respond(it, 200, message("end_turn", hidden, TEN)));
+      var page = new Page();
+      assertThat(
+              listened(
+                  it ->
+                      stream(
+                          it,
+                          DELTA,
+                          delta(0, hidden),
+                          DELTA,
+                          delta(1, TEN),
+                          "messageStop",
+                          stop("end_turn"),
+                          "metadata",
+                          METADATA),
+                  page))
+          .isEqualTo(whole)
+          .isInstanceOfSatisfying(
+              Answer.class,
+              it -> assertThat(it.content()).hasSize(2).first().isInstanceOf(VendorData.class));
+      assertThat(page.heard).containsExactly("Ten.");
+    }
+
+    @Test
     void does_not_pass_on_arguments_that_nobody_can_read() throws Exception {
       assertThat(
               listened(
