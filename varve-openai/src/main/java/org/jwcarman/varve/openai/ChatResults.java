@@ -64,7 +64,7 @@ final class ChatResults {
     }
     // The only other reason to stop that is believed. Servers are careless with the rest.
     boolean cutOff = choice.finishReason().filter(FinishReason.LENGTH::equals).isPresent();
-    String text = message.content().orElse("");
+    String text = Said.of(message._content()).text();
     var functions =
         message.toolCalls().orElseGet(List::of).stream()
             .flatMap(it -> it.function().stream())

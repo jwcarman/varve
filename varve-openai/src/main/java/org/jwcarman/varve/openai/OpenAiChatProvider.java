@@ -155,7 +155,8 @@ public final class OpenAiChatProvider implements InferenceProvider, AutoCloseabl
      * OpenAI sends the usage last and alone. Others send it with the last words, or twice, or
      * repeat the end, and the SDK would stop listening too soon. So it is kept apart.
      */
-    void chunk(ChatCompletionChunk chunk) {
+    void chunk(ChatCompletionChunk arrived) {
+      var chunk = readable(arrived);
       usage = chunk._usage().asKnown().or(() -> usage);
       model = chunk._model().asString().filter(it -> !it.isBlank()).or(() -> model);
       if (finished || chunk.choicesOrThrow().isEmpty()) {
@@ -166,6 +167,29 @@ public final class OpenAiChatProvider implements InferenceProvider, AutoCloseabl
       chunk.choicesOrThrow().stream()
           .filter(it -> it.indexOrThrow() == 0)
           .forEach(it -> tell(it.deltaOrThrow()));
+    }
+
+    /** The SDK can only put strings back together. What was thought is told, and then left out. */
+    private ChatCompletionChunk readable(ChatCompletionChunk chunk) {
+      if (chunk.choicesOrThrow().stream()
+          .noneMatch(it -> Said.inParts(it.deltaOrThrow()._content()))) {
+        return chunk;
+      }
+      return chunk.toBuilder()
+          .choices(chunk.choicesOrThrow().stream().map(this::readable).toList())
+          .build();
+    }
+
+    private ChatCompletionChunk.Choice readable(ChatCompletionChunk.Choice choice) {
+      var delta = choice.deltaOrThrow();
+      if (!Said.inParts(delta._content())) {
+        return choice;
+      }
+      var said = Said.of(delta._content());
+      if (choice.indexOrThrow() == 0 && !said.thought().isEmpty()) {
+        narrator.thinking(said.thought());
+      }
+      return choice.toBuilder().delta(delta.toBuilder().content(said.text()).build()).build();
     }
 
     private void tell(ChatCompletionChunk.Choice.Delta delta) {

@@ -697,6 +697,83 @@ class OpenAiChatProviderTest {
     }
   }
 
+  /** Mistral's sends what the model thought together with what it said, in a list. */
+  @Nested
+  class A_server_that_sends_parts {
+
+    private static final String THINKING =
+        "{\"type\":\"thinking\",\"thinking\":[{\"type\":\"text\",\"text\":\"%s\"}]}";
+
+    private static String parts(String... parts) {
+      return "{\"role\":\"assistant\",\"content\":[" + String.join(",", parts) + "]}";
+    }
+
+    private static final String SAYS = "{\"type\":\"text\",\"text\":\"%s\"}";
+
+    /** Nobody knows these, or they are not what they should be. */
+    private static final String[] STRANGE = {
+      "{\"type\":\"reference\",\"reference_ids\":[1],\"text\":\"no\"}",
+      "{\"type\":\"thinking\",\"thinking\":\"no\"}",
+      "{\"type\":\"text\"}",
+      "{}",
+      "\"no\""
+    };
+
+    private static InferenceResult heard(Page page, String... events) throws Exception {
+      try (var vendor = new FakeOpenAi(it -> stream(it, events))) {
+        return OpenAiChatProvider.of(it -> it.client(vendor.client)).infer(HOW_MANY, OPTIONS, page);
+      }
+    }
+
+    @Test
+    void is_understood_whole() throws Exception {
+      String message = parts(THINKING.formatted("hmm"), SAYS.formatted("Te"), SAYS.formatted("n."));
+      assertThat(asked(it -> respond(it, 200, whole(message, "stop"))))
+          .isEqualTo(new Answer(List.of(new Text("Ten.")), USAGE));
+    }
+
+    @Test
+    void may_send_parts_that_nobody_knows() throws Exception {
+      String message = parts(String.join(",", STRANGE), SAYS.formatted("Ten."));
+      assertThat(asked(it -> respond(it, 200, whole(message, "stop"))))
+          .isEqualTo(new Answer(List.of(new Text("Ten.")), USAGE));
+    }
+
+    @Test
+    void is_understood_as_it_goes_from_parts_to_words() throws Exception {
+      var page = new Page();
+      var result =
+          heard(
+              page,
+              piece(parts(THINKING.formatted("h")), "null"),
+              piece(parts(THINKING.formatted("mm")), "null"),
+              piece(parts(THINKING.formatted(""), SAYS.formatted("Te")), "null"),
+              piece("{\"content\":\"n.\"}", "null"),
+              piece("{}", "\"stop\""),
+              USED,
+              "[DONE]");
+      assertThat(result).isEqualTo(new Answer(List.of(new Text("Ten.")), USAGE));
+      assertThat(page.heard).containsExactly("(h)", "(mm)", "Te", "n.");
+    }
+
+    @Test
+    void may_think_before_it_calls_a_tool() throws Exception {
+      var page = new Page();
+      var result =
+          heard(
+              page,
+              piece(parts(THINKING.formatted("hmm")), "null"),
+              piece(
+                  "{\"tool_calls\":[{\"index\":0,\"id\":\"c1\",\"type\":\"function\",\"function\":"
+                      + "{\"name\":\"read\",\"arguments\":\"{}\"}}]}",
+                  "\"tool_calls\""),
+              USED,
+              "[DONE]");
+      assertThat(result).isEqualTo(new ToolCalls(List.of(new ToolCall("c1", "read", "{}")), USAGE));
+      assertThat(page.heard).containsExactly("(hmm)");
+    }
+  }
+
   @Nested
   class A_careless_server {
 
