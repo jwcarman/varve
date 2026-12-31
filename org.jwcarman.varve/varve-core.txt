@@ -18,7 +18,7 @@ classPath:
 - {name: org.jwcarman.varve.InferenceContextTest$Listening, hash: 3273650323, hierarchicalHash: 19260aa9b}
 - {name: org.jwcarman.varve.InferenceNarrator, hash: 2082233032, hierarchicalHash: 7c1c5ac8}
 - {name: org.jwcarman.varve.InferenceOptions, hash: 2534885853, hierarchicalHash: 971749dd}
-- {name: org.jwcarman.varve.InferenceOptionsTest, hash: 695803263, hierarchicalHash: 29791d7f}
+- {name: org.jwcarman.varve.InferenceOptionsTest, hash: 1887641305, hierarchicalHash: 70831ed9}
 - {name: org.jwcarman.varve.InferenceProvider, hash: 1769318561, hierarchicalHash: 6975a8a1}
 - {name: org.jwcarman.varve.InferenceResult, hash: 1189329693, hierarchicalHash: 46e3bb1d}
 - {name: org.jwcarman.varve.InferenceResult$Answer, hash: 4138628030, hierarchicalHash: 13d922edb}
