@@ -49,22 +49,22 @@ classPath:
 - {name: org.jwcarman.varve.bedrock.BedrockProviderConfig$Key, hash: 2646651159, hierarchicalHash: b1f4ac00}
 - {name: org.jwcarman.varve.bedrock.BedrockProviderTest, hash: 3188613745, hierarchicalHash: be0e6271}
 - {name: org.jwcarman.varve.bedrock.BedrockProviderTest$A_reply_that_makes_no_sense,
-  hash: 317056777, hierarchicalHash: d0f4497a}
-- {name: org.jwcarman.varve.bedrock.BedrockProviderTest$Listening, hash: 1220302461,
-  hierarchicalHash: 106cab8ee}
-- {name: org.jwcarman.varve.bedrock.BedrockProviderTest$Listening$1, hash: 127482352,
-  hierarchicalHash: 5055906d}
-- {name: org.jwcarman.varve.bedrock.BedrockProviderTest$Listening$2, hash: 2402846415,
-  hierarchicalHash: d7f4dd4c}
+  hash: 2385373379, hierarchicalHash: 14c3c4b34}
+- {name: org.jwcarman.varve.bedrock.BedrockProviderTest$Listening, hash: 2722136241,
+  hierarchicalHash: 1604ee322}
+- {name: org.jwcarman.varve.bedrock.BedrockProviderTest$Listening$1, hash: 918108734,
+  hierarchicalHash: d8f9baef}
+- {name: org.jwcarman.varve.bedrock.BedrockProviderTest$Listening$2, hash: 3498477367,
+  hierarchicalHash: 172c707e8}
 - {name: org.jwcarman.varve.bedrock.BedrockProviderTest$Page, hash: 3973275009, hierarchicalHash: 1aae1bff2}
-- {name: org.jwcarman.varve.bedrock.BedrockProviderTest$Settings, hash: 1736074466,
-  hierarchicalHash: 12588c753}
-- {name: org.jwcarman.varve.bedrock.BedrockProviderTest$The_context, hash: 3445157271,
-  hierarchicalHash: 18b675008}
-- {name: org.jwcarman.varve.bedrock.BedrockProviderTest$The_shape_of_an_answer, hash: 943111183,
-  hierarchicalHash: f6451e80}
-- {name: org.jwcarman.varve.bedrock.BedrockProviderTest$What_came_back, hash: 1300203483,
-  hierarchicalHash: 10b8dea4c}
+- {name: org.jwcarman.varve.bedrock.BedrockProviderTest$Settings, hash: 3059374492,
+  hierarchicalHash: 17468bc0d}
+- {name: org.jwcarman.varve.bedrock.BedrockProviderTest$The_context, hash: 1249046673,
+  hierarchicalHash: '108815302'}
+- {name: org.jwcarman.varve.bedrock.BedrockProviderTest$The_shape_of_an_answer, hash: 1469039221,
+  hierarchicalHash: 1159e24e6}
+- {name: org.jwcarman.varve.bedrock.BedrockProviderTest$What_came_back, hash: 2325185672,
+  hierarchicalHash: 148a5e6f9}
 - {name: org.jwcarman.varve.bedrock.BedrockServiceTier, hash: 3393133825, hierarchicalHash: ca3f1d01}
 - {name: org.jwcarman.varve.bedrock.BedrockSettings, hash: 983545909, hierarchicalHash: 3a9fb835}
 - {name: org.jwcarman.varve.bedrock.BedrockThinkingType, hash: 741019592, hierarchicalHash: 2c2b0fc8}
@@ -4102,8 +4102,10 @@ files:
       methodDesc: (Lorg/jwcarman/varve/bedrock/Pieces$Part;Lsoftware/amazon/awssdk/services/bedrockruntime/model/ReasoningContentBlockDelta;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [30]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:Listening]/[method:keeps_a_thought_that_nobody_may_read()]
+      killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
+      coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
     - line: 136
       method: thought
       methodDesc: (Lorg/jwcarman/varve/bedrock/Pieces$Part;Lsoftware/amazon/awssdk/services/bedrockruntime/model/ReasoningContentBlockDelta;)V
@@ -4255,8 +4257,10 @@ files:
       methodDesc: ()Lsoftware/amazon/awssdk/services/bedrockruntime/model/ContentBlock;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [55]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.bedrock.BedrockProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.bedrock.BedrockProviderTest]/[nested-class:Listening]/[method:keeps_a_thought_that_nobody_may_read()]
+      killingTestClass: org.jwcarman.varve.bedrock.BedrockProviderTest
+      coveringTestClasses: [org.jwcarman.varve.bedrock.BedrockProviderTest]
     - line: 68
       method: whole
       methodDesc: ()Lsoftware/amazon/awssdk/services/bedrockruntime/model/ContentBlock;

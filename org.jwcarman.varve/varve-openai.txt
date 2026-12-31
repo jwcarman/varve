@@ -70,7 +70,7 @@ classPath:
 - {name: org.jwcarman.varve.openai.OpenAiProviderConfig, hash: 3939405809, hierarchicalHash: eace8ff1}
 - {name: org.jwcarman.varve.openai.OpenAiProviderConfig$Connection, hash: 2082724009,
   hierarchicalHash: 166f2689a}
-- {name: org.jwcarman.varve.openai.OpenAiProvidersTest, hash: 4276579623, hierarchicalHash: fee76d27}
+- {name: org.jwcarman.varve.openai.OpenAiProvidersTest, hash: 2344085117, hierarchicalHash: 8bb7e67d}
 - {name: org.jwcarman.varve.openai.OpenAiReasoningEffort, hash: 4031134035, hierarchicalHash: f0463953}
 - {name: org.jwcarman.varve.openai.OpenAiReasoningSummary, hash: 3466534274, hierarchicalHash: ce9f1d82}
 - {name: org.jwcarman.varve.openai.OpenAiResponsesProvider, hash: 3960201915, hierarchicalHash: ec0be2bb}
@@ -78,12 +78,17 @@ classPath:
   hierarchicalHash: 1b31b9ec8}
 - {name: org.jwcarman.varve.openai.OpenAiResponsesProviderConfig, hash: 3208348302,
   hierarchicalHash: 1aa0a127f}
-- {name: org.jwcarman.varve.openai.OpenAiResponsesProviderTest, hash: 52268722, hierarchicalHash: 31d8eb2}
-- {name: org.jwcarman.varve.openai.OpenAiResponsesProviderTest$Page, hash: 273770636,
-  hierarchicalHash: 136ef73e}
+- {name: org.jwcarman.varve.openai.OpenAiResponsesProviderTest, hash: 3449504883, hierarchicalHash: cd9b4473}
+- {name: org.jwcarman.varve.openai.OpenAiResponsesProviderTest$Page, hash: 340224146,
+  hierarchicalHash: e1e2ad05}
 - {name: org.jwcarman.varve.openai.OpenAiSchemas, hash: 3483861262, hierarchicalHash: cfa7810e}
 - {name: org.jwcarman.varve.openai.OpenAiSchemas$1, hash: 4286951303, hierarchicalHash: 20397b5d6}
 - {name: org.jwcarman.varve.openai.OpenAiSchemas$Projected, hash: 655506001, hierarchicalHash: f6b9bb5f}
+- {name: org.jwcarman.varve.openai.OpenAiSchemasTest, hash: 4063779536, hierarchicalHash: f2385ad0}
+- {name: org.jwcarman.varve.openai.OpenAiSchemasTest$A_property_that_is_always_there,
+  hash: 1104444370, hierarchicalHash: 1340cd6a2}
+- {name: org.jwcarman.varve.openai.OpenAiSchemasTest$A_property_that_may_be_left_out,
+  hash: 891481002, hierarchicalHash: 1275b467a}
 - {name: org.jwcarman.varve.openai.OpenAiServiceTier, hash: 876621955, hierarchicalHash: '34403083'}
 - {name: org.jwcarman.varve.openai.OpenAiSettings, hash: 308263377, hierarchicalHash: 125fb9d1}
 - {name: org.jwcarman.varve.openai.ResponsesReasoning, hash: 532122517, hierarchicalHash: 1fb78b95}
@@ -2030,7 +2035,7 @@ files:
       indexes: [9]
       status: SURVIVED
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiProvidersTest,
-        org.jwcarman.varve.openai.UsageTest]
+        org.jwcarman.varve.openai.OpenAiResponsesProviderTest, org.jwcarman.varve.openai.UsageTest]
     - line: 108
       method: said
       methodDesc: (Ljava/util/function/Supplier;)Ljava/util/Optional;
@@ -2225,7 +2230,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiProvidersTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiProvidersTest]/[method:a_client_belongs_to_whoever_made_it()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiProvidersTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 73
       method: baseUrl
       methodDesc: (Ljava/lang/String;)Lorg/jwcarman/varve/openai/OpenAiProviderConfig;
@@ -2234,20 +2239,24 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiProvidersTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiProvidersTest]/[method:many_are_live_at_once_and_none_hears_of_another()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiProvidersTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 78
       method: organization
       methodDesc: (Ljava/lang/String;)Lorg/jwcarman/varve/openai/OpenAiProviderConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [10]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_vendor_that_is_down_is_a_failure_however_it_is_asked()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 83
       method: timeout
       methodDesc: (Ljava/time/Duration;)Lorg/jwcarman/varve/openai/OpenAiProviderConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [5]
-      status: SURVIVED
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiProvidersTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiProvidersTest]/[method:what_makes_no_sense_is_turned_away_at_once()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiProvidersTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest]
     - line: 83
       method: timeout
@@ -2280,8 +2289,10 @@ files:
       methodDesc: (Ljava/lang/String;)Lorg/jwcarman/varve/openai/OpenAiProviderConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [5]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiProvidersTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiProvidersTest]/[method:what_makes_no_sense_is_turned_away_at_once()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiProvidersTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 98
       method: vendor
       methodDesc: (Ljava/lang/String;)Lorg/jwcarman/varve/openai/OpenAiProviderConfig;
@@ -2290,7 +2301,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiProvidersTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiProvidersTest]/[method:many_are_live_at_once_and_none_hears_of_another()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiProvidersTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 102
       method: vendor
       methodDesc: (Ljava/lang/String;)Lorg/jwcarman/varve/openai/OpenAiProviderConfig;
@@ -2299,7 +2310,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiProvidersTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiProvidersTest]/[method:many_are_live_at_once_and_none_hears_of_another()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiProvidersTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 107
       method: property
       methodDesc: (Lorg/jwcarman/varve/VendorProperty;Ljava/lang/Object;)Lorg/jwcarman/varve/openai/OpenAiProviderConfig;
@@ -2383,15 +2394,17 @@ files:
       methodDesc: ()Lcom/openai/client/OpenAIClient;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [5]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiProvidersTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiProvidersTest]/[method:what_makes_no_sense_is_turned_away_at_once()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiProvidersTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 132
       method: newClient
       methodDesc: ()Lcom/openai/client/OpenAIClient;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [5]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 132
       method: newClient
       methodDesc: ()Lcom/openai/client/OpenAIClient;
@@ -2400,7 +2413,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiProvidersTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiProvidersTest]/[method:a_client_belongs_to_whoever_made_it()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiProvidersTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 132
       method: newClient
       methodDesc: ()Lcom/openai/client/OpenAIClient;
@@ -2409,14 +2422,16 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiProvidersTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiProvidersTest]/[method:a_key_is_asked_for_at_once()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiProvidersTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 132
       method: newClient
       methodDesc: ()Lcom/openai/client/OpenAIClient;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [12]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiProvidersTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiProvidersTest]/[method:what_makes_no_sense_is_turned_away_at_once()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiProvidersTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 132
       method: newClient
       methodDesc: ()Lcom/openai/client/OpenAIClient;
@@ -2425,21 +2440,21 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiProvidersTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiProvidersTest]/[method:a_client_belongs_to_whoever_made_it()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiProvidersTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 136
       method: newClient
       methodDesc: ()Lcom/openai/client/OpenAIClient;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [30]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 136
       method: newClient
       methodDesc: ()Lcom/openai/client/OpenAIClient;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [30]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 139
       method: newClient
       methodDesc: ()Lcom/openai/client/OpenAIClient;
@@ -2448,14 +2463,14 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiProvidersTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiProvidersTest]/[method:a_client_belongs_to_whoever_made_it()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiProvidersTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 139
       method: newClient
       methodDesc: ()Lcom/openai/client/OpenAIClient;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [41]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 142
       method: newClient
       methodDesc: ()Lcom/openai/client/OpenAIClient;
@@ -2464,42 +2479,42 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiProvidersTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiProvidersTest]/[method:a_client_belongs_to_whoever_made_it()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiProvidersTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 142
       method: newClient
       methodDesc: ()Lcom/openai/client/OpenAIClient;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [54]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 145
       method: newClient
       methodDesc: ()Lcom/openai/client/OpenAIClient;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [67]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 145
       method: newClient
       methodDesc: ()Lcom/openai/client/OpenAIClient;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [67]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 148
       method: newClient
       methodDesc: ()Lcom/openai/client/OpenAIClient;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [80]
       status: TIMED_OUT
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 148
       method: newClient
       methodDesc: ()Lcom/openai/client/OpenAIClient;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [80]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 151
       method: newClient
       methodDesc: ()Lcom/openai/client/OpenAIClient;
@@ -2508,7 +2523,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiProvidersTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiProvidersTest]/[method:a_client_belongs_to_whoever_made_it()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiProvidersTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
   - name: org.jwcarman.varve.openai.OpenAiProviderConfig$Connection
     mutants:
     - line: 40
@@ -2519,7 +2534,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiProvidersTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiProvidersTest]/[method:a_client_belongs_to_whoever_made_it()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiProvidersTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 40
       method: close
       methodDesc: ()V
@@ -2528,7 +2543,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiProvidersTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiProvidersTest]/[method:a_client_belongs_to_whoever_made_it()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiProvidersTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 41
       method: close
       methodDesc: ()V
@@ -2537,7 +2552,7 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiProvidersTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiProvidersTest]/[method:a_client_belongs_to_whoever_made_it()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiProvidersTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiProvidersTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
 - name: OpenAiResponsesProvider.java
   classes:
   - name: org.jwcarman.varve.openai.OpenAiResponsesProvider
@@ -2583,8 +2598,10 @@ files:
       methodDesc: ()Ljava/lang/String;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [5]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_vendor_that_is_down_is_a_failure_however_it_is_asked()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 76
       method: validate
       methodDesc: (Lorg/jwcarman/varve/InferenceOptions;)V
@@ -2597,8 +2614,8 @@ files:
       methodDesc: ()V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [5]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 86
       method: requests
       methodDesc: (Lorg/jwcarman/varve/InferenceOptions;)Lorg/jwcarman/varve/openai/ResponsesRequests;
@@ -2642,22 +2659,24 @@ files:
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;Lorg/jwcarman/varve/InferenceNarrator;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [77]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 110
       method: infer
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;Lorg/jwcarman/varve/InferenceNarrator;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [77]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 111
       method: infer
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;Lorg/jwcarman/varve/InferenceNarrator;)Lorg/jwcarman/varve/InferenceResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [85]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_vendor_that_is_down_is_a_failure_however_it_is_asked()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 114
       method: infer
       methodDesc: (Lorg/jwcarman/varve/InferenceContext;Lorg/jwcarman/varve/InferenceOptions;Lorg/jwcarman/varve/InferenceNarrator;)Lorg/jwcarman/varve/InferenceResult;
@@ -2840,7 +2859,9 @@ files:
       methodDesc: ()Lorg/jwcarman/varve/openai/OpenAiResponsesProviderConfig;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [4]
-      status: SURVIVED
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_vendor_that_is_down_is_a_failure_however_it_is_asked()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 31
       method: build
@@ -2867,8 +2888,12 @@ files:
       methodDesc: (Lorg/jwcarman/varve/Schema;)Lorg/jwcarman/varve/openai/OpenAiSchemas$Projected;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [18]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#5]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 98
       method: strict
       methodDesc: (Lorg/jwcarman/varve/Schema;)Lorg/jwcarman/varve/openai/OpenAiSchemas$Projected;
@@ -2877,7 +2902,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:chat_enforces_the_shape_of_arguments_only_if_asked()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 100
       method: strict
       methodDesc: (Lorg/jwcarman/varve/Schema;)Lorg/jwcarman/varve/openai/OpenAiSchemas$Projected;
@@ -2886,7 +2912,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_shape_that_cannot_be_enforced_goes_as_it_is()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 102
       method: strict
       methodDesc: (Lorg/jwcarman/varve/Schema;)Lorg/jwcarman/varve/openai/OpenAiSchemas$Projected;
@@ -2895,7 +2922,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:chat_enforces_the_shape_of_arguments_only_if_asked()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 107
       method: values
       methodDesc: (Lorg/jwcarman/varve/Schema;)Ljava/util/Map;
@@ -2913,7 +2941,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:What_it_may_do]/[method:is_described_to_it()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 113
       method: values
       methodDesc: (Ljava/util/Map;)Ljava/util/Map;
@@ -2922,7 +2951,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:What_it_may_do]/[method:is_described_to_it()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 118
       method: read
       methodDesc: (Lorg/jwcarman/varve/Schema;)Ljava/util/Map;
@@ -2931,7 +2961,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:What_it_may_do]/[method:is_described_to_it()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 129
       method: rootRefused
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
@@ -2940,7 +2971,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:chat_enforces_the_shape_of_arguments_only_if_asked()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 129
       method: rootRefused
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
@@ -2949,42 +2981,62 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_shape_that_cannot_be_enforced_goes_as_it_is()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 133
       method: rootRefused
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [33]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#6]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 133
       method: rootRefused
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [33]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#6]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 134
       method: rootRefused
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [39]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#6]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 138
       method: rootRefused
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [54]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#3]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 138
       method: rootRefused
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [54]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 138
       method: rootRefused
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
@@ -2993,42 +3045,60 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_shape_that_cannot_be_enforced_goes_as_it_is()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 142
       method: refused
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [6]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#9]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 142
       method: refused
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [10]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#9]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 143
       method: refused
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [15]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#9]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 148
       method: refused
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [48]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#7]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 148
       method: refused
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [52]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#13]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 149
       method: refused
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
@@ -3037,21 +3107,30 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:chat_enforces_the_shape_of_arguments_only_if_asked()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 149
       method: refused
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [66]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#7]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 149
       method: refused
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [70]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#8]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 149
       method: refused
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
@@ -3060,14 +3139,18 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:chat_enforces_the_shape_of_arguments_only_if_asked()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 149
       method: refused
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [74]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#8]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 149
       method: refused
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
@@ -3076,119 +3159,164 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiChatProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiChatProviderTest]/[nested-class:What_it_may_do]/[method:includes_answering_in_a_shape_the_vendor_enforces()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiChatProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 150
       method: refused
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [80]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#7]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 153
       method: refused
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [92]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#11]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 153
       method: refused
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [92]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#7]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 154
       method: refused
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [96]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#11]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 162
       method: refusedWithin
       methodDesc: (Ljava/lang/String;Ljava/lang/Object;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
       indexes: [57]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#11]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 164
       method: refusedWithin
       methodDesc: (Ljava/lang/String;Ljava/lang/Object;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [63]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#11]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 164
       method: refusedWithin
       methodDesc: (Ljava/lang/String;Ljava/lang/Object;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [63]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 166
       method: refusedWithin
       methodDesc: (Ljava/lang/String;Ljava/lang/Object;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [81]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#12]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 166
       method: refusedWithin
       methodDesc: (Ljava/lang/String;Ljava/lang/Object;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [81]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 167
       method: refusedWithin
       methodDesc: (Ljava/lang/String;Ljava/lang/Object;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [98]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#14]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 167
       method: refusedWithin
       methodDesc: (Ljava/lang/String;Ljava/lang/Object;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [98]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 174
       method: firstRefused
       methodDesc: (Ljava/lang/Iterable;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [18]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#11]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 174
       method: firstRefused
       methodDesc: (Ljava/lang/Iterable;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [18]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 176
       method: firstRefused
       methodDesc: (Ljava/lang/Iterable;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [31]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#11]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 176
       method: firstRefused
       methodDesc: (Ljava/lang/Iterable;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [31]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#10]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 177
       method: firstRefused
       methodDesc: (Ljava/lang/Iterable;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [35]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#11]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 186
       method: strict
       methodDesc: (Ljava/util/Map;)Ljava/util/Map;
@@ -3197,98 +3325,122 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:every_setting_arrives()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 188
       method: lambda$strict$1
       methodDesc: (Ljava/util/Map;Ljava/lang/Object;Ljava/lang/Object;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
       indexes: [16]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:may_be_null_instead(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#9]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
+    - line: 188
+      method: lambda$strict$1
+      methodDesc: (Ljava/util/Map;Ljava/lang/Object;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [22]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[method:whatever_is_inside_is_closed_too()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
+    - line: 188
+      method: lambda$strict$1
+      methodDesc: (Ljava/util/Map;Ljava/lang/Object;Ljava/lang/Object;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [22]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
-    - line: 188
-      method: lambda$strict$1
-      methodDesc: (Ljava/util/Map;Ljava/lang/Object;Ljava/lang/Object;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [22]
-      status: NO_COVERAGE
-      coveringTestClasses: []
-    - line: 188
-      method: lambda$strict$1
-      methodDesc: (Ljava/util/Map;Ljava/lang/Object;Ljava/lang/Object;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [22]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 188
       method: lambda$strict$1
       methodDesc: (Ljava/util/Map;Ljava/lang/Object;Ljava/lang/Object;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [31]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[method:whatever_is_inside_is_closed_too()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 188
       method: lambda$strict$1
       methodDesc: (Ljava/util/Map;Ljava/lang/Object;Ljava/lang/Object;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [31]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 188
       method: lambda$strict$1
       methodDesc: (Ljava/util/Map;Ljava/lang/Object;Ljava/lang/Object;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [40]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 188
       method: lambda$strict$1
       methodDesc: (Ljava/util/Map;Ljava/lang/Object;Ljava/lang/Object;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [40]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 188
       method: lambda$strict$1
       methodDesc: (Ljava/util/Map;Ljava/lang/Object;Ljava/lang/Object;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [49]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:may_be_null_instead(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#9]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 188
       method: lambda$strict$1
       methodDesc: (Ljava/util/Map;Ljava/lang/Object;Ljava/lang/Object;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [49]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 188
       method: lambda$strict$1
       methodDesc: (Ljava/util/Map;Ljava/lang/Object;Ljava/lang/Object;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
       indexes: [55]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:may_be_null_instead(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#9]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 195
       method: strict
       methodDesc: (Ljava/util/Map;)Ljava/util/Map;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [18]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_is_always_there]/[test-template:is_given_the_type_that_its_values_have(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#4]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 195
       method: strict
       methodDesc: (Ljava/util/Map;)Ljava/util/Map;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [18]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 196
       method: strict
       methodDesc: (Ljava/util/Map;)Ljava/util/Map;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [25]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_is_always_there]/[test-template:is_given_the_type_that_its_values_have(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#4]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 198
       method: strict
       methodDesc: (Ljava/util/Map;)Ljava/util/Map;
@@ -3297,7 +3449,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:chat_enforces_the_shape_of_arguments_only_if_asked()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 198
       method: strict
       methodDesc: (Ljava/util/Map;)Ljava/util/Map;
@@ -3306,7 +3459,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:chat_enforces_the_shape_of_arguments_only_if_asked()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 199
       method: strict
       methodDesc: (Ljava/util/Map;)Ljava/util/Map;
@@ -3315,21 +3469,28 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:chat_enforces_the_shape_of_arguments_only_if_asked()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 200
       method: strict
       methodDesc: (Ljava/util/Map;)Ljava/util/Map;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [54]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[method:an_object_with_nothing_in_it_is_closed()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 200
       method: strict
       methodDesc: (Ljava/util/Map;)Ljava/util/Map;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [54]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_is_always_there]/[test-template:is_given_no_type_if_that_would_be_a_guess(java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 203
       method: strict
       methodDesc: (Ljava/util/Map;)Ljava/util/Map;
@@ -3338,7 +3499,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:chat_enforces_the_shape_of_arguments_only_if_asked()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 213
       method: putStrictProperties
       methodDesc: (Ljava/util/Map;Ljava/util/Map;Ljava/util/Set;)V
@@ -3347,14 +3509,18 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:chat_enforces_the_shape_of_arguments_only_if_asked()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 217
       method: lambda$putStrictProperties$0
       methodDesc: (Ljava/util/Map;Ljava/util/Set;Ljava/lang/Object;Ljava/lang/Object;)V
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [19]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_is_always_there]/[test-template:is_given_no_type_if_that_would_be_a_guess(java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 217
       method: lambda$putStrictProperties$0
       methodDesc: (Ljava/util/Map;Ljava/util/Set;Ljava/lang/Object;Ljava/lang/Object;)V
@@ -3363,140 +3529,186 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:every_setting_arrives()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 232
       method: typeOf
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [6]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_is_always_there]/[test-template:is_given_the_type_that_its_values_have(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#4]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 232
       method: typeOf
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [6]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_is_always_there]/[test-template:is_given_the_type_that_its_values_have(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#7]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 233
       method: typeOf
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [13]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_is_always_there]/[test-template:is_given_the_type_that_its_values_have(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#4]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 235
       method: typeOf
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [23]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_is_always_there]/[test-template:is_given_the_type_that_its_values_have(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#7]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 235
       method: typeOf
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [30]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_is_always_there]/[test-template:is_given_the_type_that_its_values_have(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#7]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 238
       method: lambda$typeOf$0
       methodDesc: (Ljava/util/Optional;Ljava/lang/Object;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
       indexes: [7]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_is_always_there]/[test-template:is_given_the_type_that_its_values_have(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#7]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 238
       method: lambda$typeOf$0
       methodDesc: (Ljava/util/Optional;Ljava/lang/Object;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
       indexes: [7]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_is_always_there]/[test-template:is_given_no_type_if_that_would_be_a_guess(java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 238
       method: typeOf
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [43]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_is_always_there]/[test-template:is_given_the_type_that_its_values_have(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#7]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 238
       method: typeOf
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [43]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 238
       method: typeOf
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [49]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_is_always_there]/[test-template:is_given_the_type_that_its_values_have(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#7]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 238
       method: typeOf
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [49]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_is_always_there]/[test-template:is_given_no_type_if_that_would_be_a_guess(java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 239
       method: typeOf
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [61]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_is_always_there]/[test-template:is_given_the_type_that_its_values_have(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#7]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 239
       method: typeOf
       methodDesc: (Ljava/util/Map;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [61]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_is_always_there]/[test-template:is_given_no_type_if_that_would_be_a_guess(java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 245
       method: jsonType
       methodDesc: (Ljava/lang/Object;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.experimental.SwitchMutator
       indexes: [12]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_is_always_there]/[test-template:is_given_the_type_that_its_values_have(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#4]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 257
       method: strictBranches
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [5]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[method:whatever_is_inside_is_closed_too()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 257
       method: strictBranches
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [5]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 257
       method: strictBranches
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [24]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:stays_as_it_was_if_it_already_could(java.lang.String)]/[test-template-invocation:#4]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 263
       method: strictOrSelf
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [5]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_is_always_there]/[test-template:is_given_the_type_that_its_values_have(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#4]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 263
       method: strictOrSelf
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [5]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 263
       method: strictOrSelf
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
@@ -3505,21 +3717,24 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:every_setting_arrives()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 267
       method: eachStrict
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [5]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[method:whatever_is_inside_is_closed_too()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 267
       method: eachStrict
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [5]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 268
       method: eachStrict
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
@@ -3532,15 +3747,19 @@ files:
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [28]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[method:whatever_is_inside_is_closed_too()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 272
       method: eachStrict
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [32]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[method:whatever_is_inside_is_closed_too()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 277
       method: isObject
       methodDesc: (Ljava/util/Map;)Z
@@ -3549,7 +3768,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_shape_that_cannot_be_enforced_goes_as_it_is()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 277
       method: isObject
       methodDesc: (Ljava/util/Map;)Z
@@ -3558,14 +3778,18 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:chat_enforces_the_shape_of_arguments_only_if_asked()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 277
       method: isObject
       methodDesc: (Ljava/util/Map;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [15]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[method:an_object_with_nothing_in_it_is_closed()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 277
       method: isObject
       methodDesc: (Ljava/util/Map;)Z
@@ -3574,21 +3798,27 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:chat_enforces_the_shape_of_arguments_only_if_asked()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 277
       method: isObject
       methodDesc: (Ljava/util/Map;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [23]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[method:an_object_with_nothing_in_it_is_closed()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 277
       method: isObject
       methodDesc: (Ljava/util/Map;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [23]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[test-template:what_cannot_be_enforced_is_sent_as_it_was(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 277
       method: isObject
       methodDesc: (Ljava/util/Map;)Z
@@ -3597,14 +3827,18 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_shape_that_cannot_be_enforced_goes_as_it_is()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 282
       method: names
       methodDesc: (Ljava/lang/Object;)Ljava/util/Set;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [11]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_is_always_there]/[test-template:is_given_no_type_if_that_would_be_a_guess(java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 282
       method: names
       methodDesc: (Ljava/lang/Object;)Ljava/util/Set;
@@ -3613,21 +3847,28 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:every_setting_arrives()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 283
       method: names
       methodDesc: (Ljava/lang/Object;)Ljava/util/Set;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [20]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_is_always_there]/[test-template:is_given_no_type_if_that_would_be_a_guess(java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 285
       method: names
       methodDesc: (Ljava/lang/Object;)Ljava/util/Set;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
       indexes: [25]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_is_always_there]/[test-template:is_given_no_type_if_that_would_be_a_guess(java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 296
       method: admittingNull
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
@@ -3636,21 +3877,27 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:every_setting_arrives()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 296
       method: admittingNull
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [12]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:stays_as_it_was_if_it_already_could(java.lang.String)]/[test-template-invocation:#4]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 297
       method: admittingNull
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [17]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:stays_as_it_was_if_it_already_could(java.lang.String)]/[test-template-invocation:#1]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 300
       method: admittingNull
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
@@ -3659,14 +3906,19 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:every_setting_arrives()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 301
       method: admittingNull
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [39]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:may_be_null_instead(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#3]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 301
       method: admittingNull
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
@@ -3675,28 +3927,38 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:chat_enforces_the_shape_of_arguments_only_if_asked()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 303
       method: admittingNull
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [55]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:may_be_null_instead(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#3]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 303
       method: admittingNull
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [55]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:may_be_null_instead(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#4]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 308
       method: admittingNull
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [78]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:may_be_null_instead(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#4]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 310
       method: admittingNull
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
@@ -3705,14 +3967,19 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:every_setting_arrives()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 310
       method: admittingNull
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [85]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:may_be_null_instead(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#7]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 310
       method: admittingNull
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
@@ -3721,14 +3988,16 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:every_setting_arrives()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 310
       method: admittingNull
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [89]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 310
       method: admittingNull
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
@@ -3737,14 +4006,19 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:every_setting_arrives()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 310
       method: admittingNull
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [92]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:may_be_null_instead(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#9]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 311
       method: admittingNull
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
@@ -3753,14 +4027,18 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:every_setting_arrives()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 313
       method: admittingNull
       methodDesc: (Ljava/lang/Object;)Ljava/lang/Object;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [107]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:may_be_null_instead(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#8]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 319
       method: widenType
       methodDesc: (Ljava/util/Map;)Z
@@ -3769,21 +4047,27 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:every_setting_arrives()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 319
       method: widenType
       methodDesc: (Ljava/util/Map;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [11]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:may_be_null_instead(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 320
       method: widenType
       methodDesc: (Ljava/util/Map;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [22]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 320
       method: widenType
       methodDesc: (Ljava/util/Map;)Z
@@ -3792,7 +4076,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:every_setting_arrives()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 321
       method: widenType
       methodDesc: (Ljava/util/Map;)Z
@@ -3801,56 +4086,78 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:every_setting_arrives()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 323
       method: widenType
       methodDesc: (Ljava/util/Map;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [43]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:may_be_null_instead(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 323
       method: widenType
       methodDesc: (Ljava/util/Map;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [43]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:may_be_null_instead(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#6]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 325
       method: widenType
       methodDesc: (Ljava/util/Map;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [59]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:may_be_null_instead(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 325
       method: widenType
       methodDesc: (Ljava/util/Map;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [59]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:may_be_null_instead(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#5]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 329
       method: widenType
       methodDesc: (Ljava/util/Map;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
       indexes: [77]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:may_be_null_instead(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 331
       method: widenType
       methodDesc: (Ljava/util/Map;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
       indexes: [82]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:may_be_null_instead(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#9]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 335
       method: admitsNull
       methodDesc: (Ljava/util/Map;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [9]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:stays_as_it_was_if_it_already_could(java.lang.String)]/[test-template-invocation:#4]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 335
       method: admitsNull
       methodDesc: (Ljava/util/Map;)Z
@@ -3859,56 +4166,72 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:chat_enforces_the_shape_of_arguments_only_if_asked()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 336
       method: admitsNull
       methodDesc: (Ljava/util/Map;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
       indexes: [23]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:stays_as_it_was_if_it_already_could(java.lang.String)]/[test-template-invocation:#4]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 336
       method: admitsNull
       methodDesc: (Ljava/util/Map;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
       indexes: [23]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:may_be_null_instead(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#9]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 337
       method: lambda$admitsNull$0
       methodDesc: (Ljava/lang/Object;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [5]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:stays_as_it_was_if_it_already_could(java.lang.String)]/[test-template-invocation:#4]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 337
       method: lambda$admitsNull$0
       methodDesc: (Ljava/lang/Object;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [5]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 337
       method: lambda$admitsNull$0
       methodDesc: (Ljava/lang/Object;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [15]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:stays_as_it_was_if_it_already_could(java.lang.String)]/[test-template-invocation:#4]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 337
       method: lambda$admitsNull$0
       methodDesc: (Ljava/lang/Object;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [15]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:may_be_null_instead(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#9]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 337
       method: lambda$admitsNull$0
       methodDesc: (Ljava/lang/Object;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
       indexes: [23]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:may_be_null_instead(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#9]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 341
       method: admitsNull
       methodDesc: (Ljava/util/Map;)Z
@@ -3917,21 +4240,24 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:every_setting_arrives()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 341
       method: admitsNull
       methodDesc: (Ljava/util/Map;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [36]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 341
       method: admitsNull
       methodDesc: (Ljava/util/Map;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [39]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 341
       method: admitsNull
       methodDesc: (Ljava/util/Map;)Z
@@ -3940,42 +4266,51 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:chat_enforces_the_shape_of_arguments_only_if_asked()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 341
       method: admitsNull
       methodDesc: (Ljava/util/Map;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [47]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 341
       method: admitsNull
       methodDesc: (Ljava/util/Map;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [47]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:may_be_null_instead(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#2]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 342
       method: admitsNull
       methodDesc: (Ljava/util/Map;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [66]
-      status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:may_be_null_instead(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#5]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 342
       method: admitsNull
       methodDesc: (Ljava/util/Map;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [74]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 343
       method: admitsNull
       methodDesc: (Ljava/util/Map;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [88]
       status: SURVIVED
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 343
       method: admitsNull
       methodDesc: (Ljava/util/Map;)Z
@@ -3984,35 +4319,39 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:every_setting_arrives()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 343
       method: admitsNull
       methodDesc: (Ljava/util/Map;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [90]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 343
       method: admitsNull
       methodDesc: (Ljava/util/Map;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [90]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiSchemasTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiSchemasTest]/[nested-class:A_property_that_may_be_left_out]/[test-template:may_be_null_instead(java.lang.String,
+        java.lang.String)]/[test-template-invocation:#5]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiSchemasTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 343
       method: admitsNull
       methodDesc: (Ljava/util/Map;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [94]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 343
       method: admitsNull
       methodDesc: (Ljava/util/Map;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [94]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 343
       method: admitsNull
       methodDesc: (Ljava/util/Map;)Z
@@ -4021,7 +4360,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:every_setting_arrives()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
   - name: org.jwcarman.varve.openai.OpenAiSchemas$Projected
     mutants:
     - line: 90
@@ -4032,7 +4372,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:chat_enforces_the_shape_of_arguments_only_if_asked()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
     - line: 90
       method: strict
       methodDesc: ()Z
@@ -4041,7 +4382,8 @@ files:
       status: KILLED
       killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_shape_that_cannot_be_enforced_goes_as_it_is()]
       killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
-      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiChatProviderTest, org.jwcarman.varve.openai.OpenAiResponsesProviderTest,
+        org.jwcarman.varve.openai.OpenAiSchemasTest]
 - name: OpenAiSettings.java
   classes:
   - name: org.jwcarman.varve.openai.OpenAiSettings
@@ -4659,15 +5001,17 @@ files:
       methodDesc: (Ljava/lang/Object;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [19]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_result_may_hold_what_can_be_shown_and_what_cannot()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 219
       method: canBeShown
       methodDesc: (Ljava/lang/Object;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [19]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: SURVIVED
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 223
       method: output
       methodDesc: (Lorg/jwcarman/varve/Block$ToolResultContent;)Lcom/openai/models/responses/ResponseFunctionCallOutputItem;
@@ -4691,7 +5035,9 @@ files:
       methodDesc: (Lorg/jwcarman/varve/Block$ToolResultContent;)Lcom/openai/models/responses/ResponseFunctionCallOutputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [50]
-      status: SURVIVED
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_result_may_hold_what_can_be_shown_and_what_cannot()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 225
       method: output
@@ -4707,15 +5053,19 @@ files:
       methodDesc: (Lorg/jwcarman/varve/Block$ToolResultContent;)Lcom/openai/models/responses/ResponseFunctionCallOutputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [75]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_result_may_hold_what_can_be_shown_and_what_cannot()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 228
       method: output
       methodDesc: (Lorg/jwcarman/varve/Block$ToolResultContent;)Lcom/openai/models/responses/ResponseFunctionCallOutputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
       indexes: [75]
-      status: NO_COVERAGE
-      coveringTestClasses: []
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:a_result_may_hold_what_can_be_shown_and_what_cannot()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
+      coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 239
       method: output
       methodDesc: (Ljava/lang/String;)Lcom/openai/models/responses/ResponseFunctionCallOutputItem;
@@ -4757,7 +5107,9 @@ files:
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/openai/models/responses/ResponseInputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [40]
-      status: SURVIVED
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:what_is_known_goes_around_a_picture()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 248
       method: user
@@ -4782,7 +5134,9 @@ files:
       methodDesc: (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/openai/models/responses/ResponseInputItem;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
       indexes: [59]
-      status: SURVIVED
+      status: KILLED
+      killingTest: org.jwcarman.varve.openai.OpenAiResponsesProviderTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.openai.OpenAiResponsesProviderTest]/[method:what_is_known_goes_around_a_picture()]
+      killingTestClass: org.jwcarman.varve.openai.OpenAiResponsesProviderTest
       coveringTestClasses: [org.jwcarman.varve.openai.OpenAiResponsesProviderTest]
     - line: 252
       method: user
