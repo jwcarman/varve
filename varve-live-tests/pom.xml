@@ -73,6 +73,12 @@
         </dependency>
         <dependency>
             <groupId>org.jwcarman.varve</groupId>
+            <artifactId>varve-gemini</artifactId>
+            <version>${project.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.jwcarman.varve</groupId>
             <artifactId>varve-bedrock</artifactId>
             <version>${project.version}</version>
             <scope>test</scope>

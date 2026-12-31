@@ -22,6 +22,7 @@ All notable changes to Varve are documented here. The format follows
 - **`varve-openai`**: Chat Completions and Responses, which is told the shape of a tool's result if a
   `ToolDescriptor` has one.
 - **`varve-anthropic`**: Messages.
+- **`varve-gemini`**: Interactions.
 - **`varve-bedrock`**: Converse.
 - **`varve-autoconfigure`**: any number of providers, by name, from a Spring Boot application's configuration.
 - **`varve-spring-boot-starter`**: brings that, and Spring Boot.

@@ -17,6 +17,9 @@
           "value": "anthropic"
         },
         {
+          "value": "gemini"
+        },
+        {
           "value": "bedrock"
         },
         {

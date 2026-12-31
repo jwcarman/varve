@@ -83,7 +83,7 @@ With the shape explained in the words above, on the Interactions API, it was rig
 
 Half of those runs also asked for JSON without giving a schema. It made no difference.
 
-Varve had a Gemini module, and took it out over this before we had found those words. It has none for now.
+So that is what Varve's Gemini module does.
 
 ## Some models call tools that do not exist
 

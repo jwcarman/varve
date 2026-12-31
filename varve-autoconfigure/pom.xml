@@ -57,6 +57,12 @@
         </dependency>
         <dependency>
             <groupId>org.jwcarman.varve</groupId>
+            <artifactId>varve-gemini</artifactId>
+            <version>${project.version}</version>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.jwcarman.varve</groupId>
             <artifactId>varve-bedrock</artifactId>
             <version>${project.version}</version>
             <optional>true</optional>

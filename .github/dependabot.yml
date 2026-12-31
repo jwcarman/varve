@@ -23,6 +23,7 @@ updates:
         patterns:
           - "com.openai*"
           - "com.anthropic*"
+          - "com.google.genai*"
           - "software.amazon.awssdk*"
         update-types:
           - "minor"

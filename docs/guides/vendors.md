@@ -1,5 +1,5 @@
 ---
-description: How to set up OpenAI, Anthropic and Bedrock, and what is particular to each.
+description: How to set up OpenAI, Anthropic, Gemini and Bedrock, and what is particular to each.
 ---
 # Vendors
 
@@ -72,6 +72,20 @@ Newer Claude models reject `ToolChoice.REQUIRED`, which is a permanent failure.
 | `anthropic.effort` | `LOW`, `MEDIUM`, `HIGH`, `XHIGH`, `MAX` |
 | `anthropic.cache_control.ttl` | `FIVE_MINUTES`, `ONE_HOUR`, `DISABLED` |
 | `anthropic.service_tier` | `AUTO`, `STANDARD_ONLY` |
+
+## Gemini
+
+`GeminiProvider` speaks the Interactions API, and asks Google not to store what is sent.
+
+When there are tools, the model is told the shape of its answer instead of being made to answer in it, since
+it otherwise often goes on calling tools and never answers. A code block around the answer is taken away.
+Check what it answers. Without tools, the shape is enforced.
+
+| Property | Values |
+|---|---|
+| `gemini.thinking_level` | `MINIMAL`, `LOW`, `MEDIUM`, `HIGH`, `XHIGH` |
+| `gemini.thinking_summaries` | `AUTO`, `NONE` |
+| `gemini.service_tier` | `FLEX`, `STANDARD`, `PRIORITY` |
 
 ## Bedrock
 

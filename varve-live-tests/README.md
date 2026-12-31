@@ -21,6 +21,7 @@ For one vendor, say `-Dtest='AnthropicLiveTest'`.
 | OpenAI Responses | `OPENAI_API_KEY` | `gpt-6.2-sol`, or `-Dlive.openai.model=...` |
 | OpenAI Chat Completions | `OPENAI_API_KEY` | `gpt-6.1-terra`, or `-Dlive.openai-chat.model=...` |
 | Anthropic | `ANTHROPIC_API_KEY` | `claude-opus-5-6`, or `-Dlive.anthropic.model=...` |
+| Gemini | `GEMINI_API_KEY` | `gemini-3.8-flash`, or `-Dlive.gemini.model=...` |
 | Bedrock | `AWS_BEARER_TOKEN_BEDROCK` and `AWS_REGION` | Ergo 1.0, Mistral Large 3, Nemotron 3 Super and GPT-OSS 120B, or `-Dlive.bedrock.model=...` with commas between them |
 | Grok | `XAI_API_KEY` | `grok-4.7`, or `-Dlive.xai.model=...` |
 | Groq | `GROQ_API_KEY` | `openai/gpt-oss-120b`, or `-Dlive.groq.model=...` |
