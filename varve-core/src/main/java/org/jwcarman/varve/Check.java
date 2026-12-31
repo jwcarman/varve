@@ -36,7 +36,7 @@ final class Check {
     Objects.requireNonNull(usage, "usage");
   }
 
-  static String textOf(List<AnswerContent> content) {
+  static String textOf(List<? extends Block> content) {
     return content.stream()
         .<String>mapMulti((block, found) -> {
           if (block instanceof Text(String text)) {

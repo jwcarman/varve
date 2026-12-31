@@ -36,6 +36,7 @@ import org.jwcarman.varve.InferenceResult.Failure.Kind;
 import org.jwcarman.varve.InferenceResult.Refusal;
 import org.jwcarman.varve.InferenceResult.ToolCalls;
 import org.jwcarman.varve.InferenceResult.Truncated;
+import org.jwcarman.varve.Turn.Result.Answered;
 
 /** Results, and the pieces they and what is asked are made of. */
 @DisplayNameGeneration(ReplaceUnderscores.class)
@@ -50,6 +51,27 @@ class WhatIsSaidTest {
         List.of(new Text("Ten "), new Commentary("Counting."), new Text("chairs."));
     assertThat(new Answer(content, USAGE).text()).isEqualTo("Ten chairs.");
     assertThat(new Truncated(content, USAGE).text()).isEqualTo("Ten chairs.");
+    assertThat(new Answered(content).text()).isEqualTo("Ten chairs.");
+  }
+
+  @Test
+  void the_text_of_a_tools_result_leaves_out_the_pictures() {
+    var call = new ToolCall("1", "read", "{}");
+    var picture = Media.of("image/png", new byte[] {1});
+    var result = ToolResult.of(call, List.of(new Text("Ten "), picture, new Text("chairs.")));
+    assertThat(result.text()).isEqualTo("Ten chairs.");
+    assertThat(ToolResult.of(call, List.of(picture)).text()).isEmpty();
+    assertThat(ToolResult.failed(call, "Gone.").text()).isEqualTo("Gone.");
+  }
+
+  @Test
+  void what_was_ambient_can_be_put_with_any_exchange() {
+    var call = new ToolCall("1", "read", "{}");
+    var noon = List.of(new Section("clock", "Noon."));
+    var one = List.of(new Section("clock", "One."));
+    var exchange = new Exchange(List.of(call), List.of(ToolResult.of(call, "10")), noon);
+    assertThat(exchange.withAmbient(one))
+        .isEqualTo(new Exchange(exchange.request(), exchange.results(), one));
   }
 
   @Test

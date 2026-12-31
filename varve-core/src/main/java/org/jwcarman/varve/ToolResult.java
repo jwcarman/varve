@@ -33,6 +33,11 @@ public record ToolResult(String callId, List<ToolResultContent> content, boolean
     content = List.copyOf(content);
   }
 
+  /** Its words, without any pictures or documents. Empty if there are none. */
+  public String text() {
+    return Check.textOf(content);
+  }
+
   public static ToolResult of(ToolCall call, String text) {
     return of(call, text.isEmpty() ? List.of() : List.of(new Text(text)));
   }

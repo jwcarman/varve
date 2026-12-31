@@ -92,6 +92,11 @@ public record Turn(
         content = List.copyOf(content);
         Check.requireText(content);
       }
+
+      /** Only the answer itself. */
+      public String text() {
+        return Check.textOf(content);
+      }
     }
 
     /** There was never an answer. The input is still sent, and the model is told. */
