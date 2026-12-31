@@ -62,15 +62,15 @@ classPath:
 - {name: org.jwcarman.varve.anthropic.Thoughts, hash: 2137545428, hierarchicalHash: 7f685ad4}
 - {name: org.jwcarman.varve.autoconfigure.ConfigurationMetadataTest, hash: 3801617649,
   hierarchicalHash: e29814f1}
-- {name: org.jwcarman.varve.autoconfigure.Preset, hash: 2334366393, hierarchicalHash: 8b239ab9}
+- {name: org.jwcarman.varve.autoconfigure.Preset, hash: 923378093, hierarchicalHash: 3709a1ad}
 - {name: org.jwcarman.varve.autoconfigure.ProviderCatalogue, hash: 1123534978, hierarchicalHash: 42f7c882}
 - {name: org.jwcarman.varve.autoconfigure.ProviderRegistrar, hash: 3168783344, hierarchicalHash: bcdfcbf0}
 - {name: org.jwcarman.varve.autoconfigure.ProviderSettings, hash: 2616004518, hierarchicalHash: 9bed0fa6}
 - {name: org.jwcarman.varve.autoconfigure.ResolvedProvider, hash: 3238127413, hierarchicalHash: c101e735}
 - {name: org.jwcarman.varve.autoconfigure.VarveAutoConfiguration, hash: 2579379500,
   hierarchicalHash: 99be352c}
-- {name: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest, hash: 647263748,
-  hierarchicalHash: '26947604'}
+- {name: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest, hash: 3724721187,
+  hierarchicalHash: de02bc23}
 - {name: org.jwcarman.varve.autoconfigure.Wire, hash: 1886534036, hierarchicalHash: '70723994'}
 - {name: org.jwcarman.varve.autoconfigure.WireProviders, hash: 4064188502, hierarchicalHash: f23e9856}
 - {name: org.jwcarman.varve.autoconfigure.WireProviders$1, hash: 1694687689, hierarchicalHash: 157417a1f}
@@ -154,7 +154,7 @@ files:
   classes:
   - name: org.jwcarman.varve.autoconfigure.Preset
     mutants:
-    - line: 111
+    - line: 112
       method: lambda$of$0
       methodDesc: (Ljava/lang/String;Lorg/jwcarman/varve/autoconfigure/Preset;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
@@ -163,7 +163,7 @@ files:
       killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:what_was_measured_on_one_wire_is_not_assumed_of_another()]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 111
+    - line: 112
       method: lambda$of$0
       methodDesc: (Ljava/lang/String;Lorg/jwcarman/varve/autoconfigure/Preset;)Z
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
@@ -172,7 +172,7 @@ files:
       killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:one_of_its_own_must_say_how_to_reach_it()]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
-    - line: 111
+    - line: 112
       method: of
       methodDesc: (Ljava/lang/String;)Ljava/util/Optional;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -961,7 +961,7 @@ files:
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
       indexes: [6]
       status: KILLED
-      killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:one_whose_module_is_missing_is_left_out(org.springframework.boot.test.system.CapturedOutput)]
+      killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:a_preset_can_be_told_to_use_another_wire()]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
     - line: 62
@@ -970,7 +970,7 @@ files:
       mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
       indexes: [5]
       status: KILLED
-      killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:one_whose_module_is_missing_is_left_out(org.springframework.boot.test.system.CapturedOutput)]
+      killingTest: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]/[method:a_preset_can_be_told_to_use_another_wire()]
       killingTestClass: org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest
       coveringTestClasses: [org.jwcarman.varve.autoconfigure.VarveAutoConfigurationTest]
     - line: 63
