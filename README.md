@@ -66,33 +66,21 @@ order, every year.
 
 ## Start
 
-Varve needs Java 25. It has not been released yet. Every change to `main` is published as a
-snapshot, which Maven finds in this repository:
-
-```xml
-<repository>
-  <id>central-portal-snapshots</id>
-  <url>https://central.sonatype.com/repository/maven-snapshots/</url>
-  <releases><enabled>false</enabled></releases>
-  <snapshots><enabled>true</enabled></snapshots>
-</repository>
-```
-
-Then add the module for your vendor.
+Varve needs Java 25. Add the module for your vendor:
 
 ```xml
 <dependency>
   <groupId>org.jwcarman.varve</groupId>
   <artifactId>varve-anthropic</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>0.1.0</version>
 </dependency>
 ```
 
 - [Getting Started](https://jwcarman.org/varve/guides/getting-started/)
 - [Documentation](https://jwcarman.org/varve/)
 
-> **Varve is young.** Until 1.0, a new minor version may change the API. Its tests run against
-> local stand-ins for each vendor. The [changelog](CHANGELOG.md) says what has changed.
+> **Varve is young.** Until 1.0, a new minor version may change the API. The
+> [changelog](CHANGELOG.md) says what has changed.
 
 ## What it leaves to you
 

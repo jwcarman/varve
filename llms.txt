@@ -5,8 +5,8 @@
 Maven coordinates: `org.jwcarman.varve`. Add the module of the vendor (`varve-openai`, `varve-anthropic`,
 `varve-gemini`, `varve-bedrock`), which brings `varve-core`. A Spring Boot application also adds
 `varve-spring-boot-starter`, and one with tools adds `varve-tool`. `varve-bom` aligns the versions. Requires
-Java 25. Varve has not been released yet; its version is `0.1.0-SNAPSHOT`, in
-the repository `https://central.sonatype.com/repository/maven-snapshots/`. Until 1.0, a new minor version may change the API. The rules an agent needs:
+Java 25. The version is `0.1.0`, on Maven Central. Until 1.0, a new minor version may change the API. The rules
+an agent needs:
 
 - Make a provider with a customizer: `AnthropicProvider.of(config -> config.apiKey(key))`. The others are
   `OpenAiChatProvider`, `OpenAiResponsesProvider`, `GeminiProvider` and `BedrockProvider`. Share it, and close it at

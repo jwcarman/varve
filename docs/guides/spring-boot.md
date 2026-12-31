@@ -9,12 +9,12 @@ Add the starter, and the module of each vendor you use:
 <dependency>
   <groupId>org.jwcarman.varve</groupId>
   <artifactId>varve-spring-boot-starter</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>0.1.0</version>
 </dependency>
 <dependency>
   <groupId>org.jwcarman.varve</groupId>
   <artifactId>varve-anthropic</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>0.1.0</version>
 </dependency>
 ```
 

@@ -6,6 +6,10 @@ All notable changes to Varve are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-31
+
+The first release. It needs Java 25.
+
 ### Added
 
 - **`varve-core`**: `InferenceProvider`, a context in seven strata, and results that say whether the
@@ -21,7 +25,8 @@ All notable changes to Varve are documented here. The format follows
   clients: the one for servers up to 2025-11-25, and the one for 2026-07-28, an API the SDK says may still change
   until its 3.0.
 - **`varve-jackson`** and **`varve-jackson2`**: `VarveJacksonModule` and `VarveJackson2Module`, which save turns and
-  results as JSON and read them back. Both write the same, which later versions will read.
+  results as JSON and read them back. Both write the same, which later versions will read. What it looks like is in
+  **`varve-jackson-mixins`**, which both bring.
 - **`varve-openai`**: Chat Completions and Responses, which is told the shape of a tool's result if a
   `ToolDescriptor` has one.
 - **`varve-anthropic`**: Messages.
@@ -31,4 +36,5 @@ All notable changes to Varve are documented here. The format follows
 - **`varve-spring-boot-starter`**: brings that, and Spring Boot.
 - **`varve-bom`**: one version for every module.
 
-[Unreleased]: https://github.com/jwcarman/varve/commits/main
+[Unreleased]: https://github.com/jwcarman/varve/compare/0.1.0...HEAD
+[0.1.0]: https://github.com/jwcarman/varve/releases/tag/0.1.0
