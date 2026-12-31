@@ -33,7 +33,7 @@ record ResolvedProvider(
     Optional<String> region,
     Optional<String> apiKey,
     Optional<Duration> timeout,
-    boolean stateShapes,
+    boolean shapeInInstructions,
     Map<String, String> properties) {
 
   /** For a log, so without the key, and without what the properties are set to. */

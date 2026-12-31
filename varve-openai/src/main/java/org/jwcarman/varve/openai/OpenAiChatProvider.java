@@ -46,17 +46,17 @@ public final class OpenAiChatProvider implements InferenceProvider, AutoCloseabl
 
   private final OpenAiProviderConfig.Connection connection;
   private final String vendor;
-  private final boolean stateShapes;
+  private final boolean shapeInInstructions;
   private final Map<String, String> properties;
 
   OpenAiChatProvider(
       OpenAiProviderConfig.Connection connection,
       String vendor,
-      boolean stateShapes,
+      boolean shapeInInstructions,
       Map<String, String> properties) {
     this.connection = connection;
     this.vendor = vendor;
-    this.stateShapes = stateShapes;
+    this.shapeInInstructions = shapeInInstructions;
     this.properties = properties;
   }
 
@@ -135,7 +135,7 @@ public final class OpenAiChatProvider implements InferenceProvider, AutoCloseabl
 
   /** Without tools there is nothing that enforcing it could get in the way of. */
   private boolean statesShape(InferenceContext context, InferenceOptions options) {
-    return stateShapes && options.answer().isPresent() && !context.tools().isEmpty();
+    return shapeInInstructions && options.answer().isPresent() && !context.tools().isEmpty();
   }
 
   /** Puts the pieces back together. */

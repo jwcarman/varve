@@ -18,7 +18,7 @@ package org.jwcarman.varve.openai;
 /** What there is to say about one provider that speaks OpenAI's chat completions. */
 public final class OpenAiChatProviderConfig extends OpenAiProviderConfig<OpenAiChatProviderConfig> {
 
-  private boolean stateShapes;
+  private boolean shapeInInstructions;
 
   OpenAiChatProviderConfig() {}
 
@@ -32,14 +32,14 @@ public final class OpenAiChatProviderConfig extends OpenAiProviderConfig<OpenAiC
    * Studio's do, or one that cannot do both. When there are tools, the model is told the shape
    * instead, and usually keeps to it.
    */
-  public OpenAiChatProviderConfig stateShapes() {
-    this.stateShapes = true;
+  public OpenAiChatProviderConfig shapeInInstructions() {
+    this.shapeInInstructions = true;
     return this;
   }
 
   OpenAiChatProvider build() {
     var properties = ownProperties();
     OpenAiSettings.check(properties, OpenAiSettings::chat, vendor());
-    return new OpenAiChatProvider(connect(), vendor(), stateShapes, properties);
+    return new OpenAiChatProvider(connect(), vendor(), shapeInInstructions, properties);
   }
 }

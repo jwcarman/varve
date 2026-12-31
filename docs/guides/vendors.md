@@ -63,10 +63,10 @@ var provider =
             .apiKey("none")
             .baseUrl("http://localhost:1234/v1")
             .vendor("lmstudio")
-            .stateShapes());
+            .shapeInInstructions());
 ```
 
-`stateShapes()` is for a server that cannot both offer tools and enforce the shape of an answer, or whose
+`shapeInInstructions()` is for a server that cannot both offer tools and enforce the shape of an answer, or whose
 models then make up an answer instead of calling a tool. When there are tools, the model is told the shape
 instead, and a code block around its answer is taken away. Without tools, the shape is still enforced.
 

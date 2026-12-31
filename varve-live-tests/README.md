@@ -60,4 +60,4 @@ So does Ollama:
 ```
 
 It is told the shape of its answer. To see whether a model can be made to keep to it while it has tools, add
-`-Dlive.ollama.state-shapes=false`. Qwen 4 could not: it made up an order instead of reading it.
+`-Dlive.ollama.shape-in-instructions=false`. Qwen 4 could not: it made up an order instead of reading it.

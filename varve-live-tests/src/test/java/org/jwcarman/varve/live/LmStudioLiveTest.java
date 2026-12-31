@@ -33,7 +33,7 @@ class LmStudioLiveTest extends LiveChecks {
             .apiKey("none")
             .baseUrl("http://localhost:1234/v1")
             .vendor("lmstudio")
-            .stateShapes()
+            .shapeInInstructions()
             .timeout(Duration.ofMinutes(5)));
   }
 

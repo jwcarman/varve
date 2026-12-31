@@ -457,7 +457,7 @@ class OpenAiChatProviderTest {
 
       private JsonNode told(InferenceContext context, InferenceOptions options) throws Exception {
         try (var vendor = new FakeOpenAi(it -> respond(it, 200, whole(TEN, "stop")))) {
-          OpenAiChatProvider.of(it -> it.client(vendor.client).stateShapes())
+          OpenAiChatProvider.of(it -> it.client(vendor.client).shapeInInstructions())
               .infer(context, options);
           return vendor.received.getFirst();
         }
@@ -501,7 +501,7 @@ class OpenAiChatProviderTest {
       @ValueSource(strings = {"stop", "length"})
       void and_a_code_block_around_it_is_taken_away(String reason) throws Exception {
         try (var vendor = new FakeOpenAi(it -> respond(it, 200, whole(FENCED, reason)))) {
-          var stating = OpenAiChatProvider.of(it -> it.client(vendor.client).stateShapes());
+          var stating = OpenAiChatProvider.of(it -> it.client(vendor.client).shapeInInstructions());
           assertThat(stating.infer(reading, counting))
               .isEqualTo(
                   reason.equals("stop")
@@ -523,7 +523,7 @@ class OpenAiChatProviderTest {
                     USED,
                     "[DONE]"))) {
           var page = new Page();
-          OpenAiChatProvider.of(it -> it.client(vendor.client).stateShapes())
+          OpenAiChatProvider.of(it -> it.client(vendor.client).shapeInInstructions())
               .infer(reading, OPTIONS, page);
           assertThat(page.heard).containsExactly("```json");
         }
@@ -541,7 +541,8 @@ class OpenAiChatProviderTest {
                     USED,
                     "[DONE]"))) {
           var page = new Page();
-          var provider = OpenAiChatProvider.of(it -> it.client(vendor.client).stateShapes());
+          var provider =
+              OpenAiChatProvider.of(it -> it.client(vendor.client).shapeInInstructions());
           assertThat(provider.infer(reading, counting, page))
               .isEqualTo(new Answer(List.of(BARE), USAGE));
           assertThat(page.heard).containsExactly("{\"count\":", "10}");
