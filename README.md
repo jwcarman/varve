@@ -26,6 +26,15 @@ changes least comes first, which is what makes prompt caching pay. What comes ba
 tool calls, a refusal or a failure, as a type the compiler checks.
 
 ```java
+import org.jwcarman.varve.InferenceContext;
+import org.jwcarman.varve.InferenceOptions;
+import org.jwcarman.varve.InferenceResult.Answer;
+import org.jwcarman.varve.InferenceResult.Failure;
+import org.jwcarman.varve.InferenceResult.Refusal;
+import org.jwcarman.varve.InferenceResult.ToolCalls;
+import org.jwcarman.varve.InferenceResult.Truncated;
+import org.jwcarman.varve.anthropic.AnthropicProvider;
+
 var provider = AnthropicProvider.of(config -> config.apiKey(key));
 
 var result =
@@ -85,7 +94,9 @@ Varve needs Java 25. Add the module for your vendor:
 ## What it leaves to you
 
 Varve makes one call each time it is asked. It does not run tools on its own, try again,
-keep a conversation or trace calls.
+keep a conversation or trace calls. It has no embeddings and no asynchronous calls, and does not
+turn an answer into a Java object. [The documentation](https://jwcarman.org/varve/#what-it-leaves-to-you)
+says what to do instead.
 
 ## Acknowledgements
 

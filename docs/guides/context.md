@@ -20,9 +20,13 @@ Vendors charge much less for the beginning of a request they have seen before. A
 request makes everything after it new, so the order matters.
 
 ```java
+import java.util.List;
+import org.jwcarman.varve.InferenceContext;
+import org.jwcarman.varve.Section;
+
 var context =
     InferenceContext.of(instructions, input)
-        .withTools(tools)
+        .withTools(toolbox.descriptors())
         .withSummaries(List.of(new Section("last-month", summary)))
         .withHistory(earlierTurns)
         .withState(List.of(new Section("notebook", index)))
@@ -57,8 +61,16 @@ If you save a turn between calls, save it with its ambient sections. See [Saving
 End it, and add it to the history:
 
 ```java
-var finished = context.activeTurn().ended(new Answered(answer.content()));
+import org.jwcarman.varve.InferenceContext;
+import org.jwcarman.varve.Turn.Result.Answered;
+
+turns.add(context.activeTurn().ended(new Answered(answer.content())));
+
+var next = InferenceContext.of(instructions, nextInput).withHistory(turns);
 ```
+
+`turns` is a list of your own. [Keep a conversation going](getting-started.md#keep-a-conversation-going) has the whole
+of it.
 
 Use `new Failed()` for a turn that never had an answer. Its input is still sent, and the model is told
 that the attempt did not complete.

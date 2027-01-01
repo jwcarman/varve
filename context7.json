@@ -14,10 +14,10 @@
   ],
   "rules": [
     "Import varve-bom, then add the vendor's module, such as varve-anthropic. Make one provider, such as AnthropicProvider.of(config -> config.apiKey(key)), share it, and call provider.infer(context, options).",
+    "Core types are in org.jwcarman.varve. Results and content are nested types: import org.jwcarman.varve.InferenceResult.Answer, org.jwcarman.varve.Turn.Result.Answered, org.jwcarman.varve.Block.Text. Toolbox is in org.jwcarman.varve.tool.",
     "Switch over the sealed InferenceResult: Answer, ToolCalls, Truncated, Refusal, Failure. A vendor's error is returned as a Failure, never thrown. Retry a TRANSIENT failure, not a PERMANENT one, and remember that an UNKNOWN one may have been charged for.",
     "Varve never retries and never runs tools on its own: the application does both. Put each Tool in a Toolbox from varve-tool, and call toolbox.call(call) for each call the model makes.",
-    "While a turn is under way, only add to it, with context.with(exchange). Keep every stratum before the active turn unchanged until the turn is over.",
-    "Keep the blocks of a result as they came, VendorData included, and send them back in the exchange or the history.",
+    "While a turn is under way, only add to it, with context.with(exchange), and leave every stratum before it as it was. Send the blocks of a result back as they came, VendorData included, in the exchange or the history.",
     "Put the time and anything else that changes between calls in the ambient sections of the active turn, not in the instructions."
   ]
 }

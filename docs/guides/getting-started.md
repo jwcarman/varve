@@ -13,9 +13,29 @@ Varve needs Java 25. Add the module for your vendor. It brings `varve-core` with
 </dependency>
 ```
 
+With several modules, import `varve-bom` instead, and leave the version out of each of them:
+
+```xml
+<dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>org.jwcarman.varve</groupId>
+      <artifactId>varve-bom</artifactId>
+      <version>0.1.0</version>
+      <type>pom</type>
+      <scope>import</scope>
+    </dependency>
+  </dependencies>
+</dependencyManagement>
+```
+
 ## Ask
 
 ```java
+import org.jwcarman.varve.InferenceContext;
+import org.jwcarman.varve.InferenceOptions;
+import org.jwcarman.varve.anthropic.AnthropicProvider;
+
 var provider = AnthropicProvider.of(config -> config.apiKey(key));
 
 var context = InferenceContext.of("Answer in one sentence.", "Why is the sky blue?");
@@ -30,6 +50,12 @@ Close it when the application stops.
 `InferenceResult` is sealed, so a `switch` covers everything that can happen:
 
 ```java
+import org.jwcarman.varve.InferenceResult.Answer;
+import org.jwcarman.varve.InferenceResult.Failure;
+import org.jwcarman.varve.InferenceResult.Refusal;
+import org.jwcarman.varve.InferenceResult.ToolCalls;
+import org.jwcarman.varve.InferenceResult.Truncated;
+
 switch (result) {
   case Answer answer -> System.out.println(answer.text());
   case ToolCalls wanted -> System.out.println("It wants " + wanted.calls());
@@ -39,8 +65,96 @@ switch (result) {
 }
 ```
 
+Every kind of result is nested in `InferenceResult`, so `org.jwcarman.varve.Answer` does not exist.
+
 Each has a `usage()`: the model, and the tokens that were read, written, cached and spent on
 reasoning. A count the vendor did not give is empty, which is not the same as zero.
+
+## Keep a conversation going
+
+Varve remembers nothing between calls. Keep the turns yourself, end each one the way it went, and show the model
+the earlier ones with `withHistory`:
+
+```java
+import java.util.ArrayList;
+import java.util.List;
+import org.jwcarman.varve.InferenceContext;
+import org.jwcarman.varve.InferenceOptions;
+import org.jwcarman.varve.InferenceProvider;
+import org.jwcarman.varve.InferenceResult;
+import org.jwcarman.varve.InferenceResult.Answer;
+import org.jwcarman.varve.InferenceResult.Failure;
+import org.jwcarman.varve.InferenceResult.Refusal;
+import org.jwcarman.varve.InferenceResult.ToolCalls;
+import org.jwcarman.varve.InferenceResult.Truncated;
+import org.jwcarman.varve.Turn;
+import org.jwcarman.varve.Turn.Result.Answered;
+import org.jwcarman.varve.Turn.Result.Failed;
+import org.jwcarman.varve.Turn.Result.Refused;
+
+class Chat {
+
+  private final InferenceProvider provider;
+  private final InferenceOptions options;
+  private final List<Turn> turns = new ArrayList<>();
+
+  Chat(InferenceProvider provider, InferenceOptions options) {
+    this.provider = provider;
+    this.options = options;
+  }
+
+  InferenceResult say(String input) {
+    var context = InferenceContext.of("Answer in one sentence.", input).withHistory(turns);
+    var result = provider.infer(context, options);
+    turns.add(context.activeTurn().ended(how(result)));
+    return result;
+  }
+
+  private static Turn.Result how(InferenceResult result) {
+    return switch (result) {
+      case Answer answer -> new Answered(answer.content());
+      case Truncated cut -> new Answered(cut.content());
+      case Refusal _ -> new Refused();
+      case ToolCalls _, Failure _ -> new Failed();
+    };
+  }
+}
+```
+
+This one offers no tools. With tools, answer the calls first, as below, and end the turn of the last context, which
+has the calls in it. [The Context](context.md#when-a-turn-is-over) says more about ending a turn, and
+[Saving a Conversation](saving.md) how to keep the turns in a file or a database.
+
+## Show it a picture or a document
+
+`Media` is a picture or a document. Put it in the turn beside the words:
+
+```java
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import org.jwcarman.varve.Block.Media;
+import org.jwcarman.varve.Block.Text;
+import org.jwcarman.varve.InferenceContext;
+import org.jwcarman.varve.Turn;
+
+var question = "What did this cost?";
+var receipt = Media.of("image/png", Files.readAllBytes(Path.of("receipt.png"))).named("receipt");
+
+var context =
+    InferenceContext.of("Read receipts.", question)
+        .withActiveTurn(Turn.of(List.of(new Text(question), receipt)));
+```
+
+| Vendor | Pictures | Documents |
+|---|---|---|
+| OpenAI | any `image/` type | PDF |
+| Anthropic | PNG, JPEG, GIF, WebP | PDF, plain text |
+| Gemini | PNG, JPEG, WebP | PDF, plain text, CSV, Word, Excel, PowerPoint, OpenDocument |
+| Bedrock | PNG, JPEG, GIF, WebP | PDF, plain text, CSV, HTML, Markdown, Word, Excel |
+
+The model itself has to be one that can see. Instead of a type that is not in the table, or a file too large for
+Anthropic, Gemini or Bedrock, the model is sent a note that it cannot be shown. There is no error.
 
 ## Give it a tool
 
@@ -58,6 +172,12 @@ A `Tool` has a descriptor, which is what the model is told, and does what a call
 name, a description and a JSON Schema for the arguments:
 
 ```java
+import org.jwcarman.varve.Block.ToolCall;
+import org.jwcarman.varve.Schema;
+import org.jwcarman.varve.ToolDescriptor;
+import org.jwcarman.varve.ToolResult;
+import org.jwcarman.varve.tool.Tool;
+
 class WeatherTool implements Tool {
 
   @Override
@@ -86,6 +206,10 @@ class WeatherTool implements Tool {
 Put your tools in a `Toolbox`. It says what to show the model, and has the right tool answer each call:
 
 ```java
+import org.jwcarman.varve.InferenceContext;
+import org.jwcarman.varve.InferenceResult.ToolCalls;
+import org.jwcarman.varve.tool.Toolbox;
+
 var tools = Toolbox.of(new WeatherTool());
 
 var context =
@@ -127,6 +251,12 @@ turn, because the tools should stay the same during one.
 `varve-tool-annotation` makes the descriptor and reads the arguments for you:
 
 ```java
+// Needs varve-tool-annotation, in the same version as varve-core.
+import io.swagger.v3.oas.annotations.media.Schema;
+import org.jwcarman.varve.tool.Toolbox;
+import org.jwcarman.varve.tool.annotation.AnnotatedTools;
+import org.jwcarman.varve.tool.annotation.ToolMethod;
+
 class Office {
 
   @ToolMethod("Reads a document from the shared drive.")
@@ -138,9 +268,11 @@ class Office {
 var tools = Toolbox.of(AnnotatedTools.of(new Office()));
 ```
 
-`@Schema` is Swagger's, `io.swagger.v3.oas.annotations.media.Schema`. Every parameter needs a description, and
-may be left out by the model only if it is an `Optional` or a `@Nullable`. Compile with `-parameters`, so that
-the parameters keep their names.
+`@Schema` is Swagger's, `io.swagger.v3.oas.annotations.media.Schema`, and not Varve's own `Schema`. Compile with
+`-parameters`, so that the parameters keep their names.
+
+Describe every parameter, an `Optional` one too. Without a description, `AnnotatedTools.of` throws. The model has to
+fill in every parameter that is not an `Optional` or a `@Nullable`.
 
 The same goes for the fields of an object that the model fills in. In `record Order(int count, String sku,
 Optional<String> note)`, only `note` may be left out. A field that has a value of its own, such as
@@ -193,7 +325,8 @@ set on the thread that makes the call.
 ### Tools of an MCP server
 
 `varve-tool-mcp` makes a `ToolSource` of an MCP server. You build the client with the
-[MCP Java SDK](https://github.com/modelcontextprotocol/java-sdk), and hand it over to `McpToolSource.of`.
+[MCP Java SDK](https://github.com/modelcontextprotocol/java-sdk), and hand it over to `McpToolSource.of`, from
+`org.jwcarman.varve.tool.mcp`.
 
 The SDK has two clients, with no interface in common, and neither speaks every version of the protocol. Pick
 the one for your server:
@@ -288,12 +421,43 @@ anywhere.
 
 ## Ask for an answer in a shape
 
+Give the shape as a JSON Schema. The answer's `text()` is then JSON:
+
 ```java
-var options = InferenceOptions.of(model).withAnswerSchema(new Schema(shape));
+import org.jwcarman.varve.InferenceOptions;
+import org.jwcarman.varve.Schema;
+
+var options =
+    InferenceOptions.of(model)
+        .withAnswerSchema(
+            new Schema(
+                """
+                {"type": "object",
+                 "properties": {"sku": {"type": "string"}, "count": {"type": "integer"}},
+                 "required": ["sku", "count"],
+                 "additionalProperties": false}
+                """));
 ```
 
-The answer's `text()` is then JSON. Check it before you trust it, because not every server enforces a
-shape.
+Check it before you trust it, because not every server enforces a shape.
+
+### Turn the answer into a Java record
+
+Varve does not make a schema of a Java class, or an object of an answer. Write the schema yourself, as above, and
+read the text with Jackson or whatever JSON library you have:
+
+```java
+import org.jwcarman.varve.InferenceResult.Answer;
+import tools.jackson.databind.json.JsonMapper;
+
+record Order(String sku, int count) {}
+
+if (provider.infer(context, options) instanceof Answer answer) {
+  var order = JsonMapper.shared().readValue(answer.text(), Order.class);
+}
+```
+
+Jackson throws if the text is not JSON. It does not check the rest of the schema.
 
 ## Hear it as it is written
 
@@ -301,4 +465,21 @@ Pass a narrator, and it hears the words as they arrive. The whole result is stil
 
 ```java
 var result = provider.infer(context, options, System.out::print);
+```
+
+## Call it without waiting
+
+`infer` blocks until the result is there. There is no asynchronous version, and none that gives a
+`CompletableFuture` or a `Flux`. Call it from a virtual thread instead:
+
+```java
+import java.util.concurrent.Executors;
+
+try (var threads = Executors.newVirtualThreadPerTaskExecutor()) {
+  var first = threads.submit(() -> provider.infer(one, options));
+  var second = threads.submit(() -> provider.infer(two, options));
+
+  System.out.println(first.get());
+  System.out.println(second.get());
+}
 ```

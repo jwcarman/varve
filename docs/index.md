@@ -21,6 +21,10 @@ You fill in the layers, called [strata](guides/context.md). Varve puts them in t
 prompt caching rewards, in the form each vendor expects, and makes the call.
 
 ```java
+import org.jwcarman.varve.InferenceContext;
+import org.jwcarman.varve.InferenceOptions;
+import org.jwcarman.varve.anthropic.AnthropicProvider;
+
 var provider = AnthropicProvider.of(config -> config.apiKey(key));
 
 var result =
@@ -47,8 +51,15 @@ var result =
 
 ## What it leaves to you
 
-Varve makes one call each time it is asked. It does not run tools on its own, try again, keep a
-conversation or trace calls.
+Varve makes one call each time it is asked. What it does not do:
+
+- **Run tools on its own.** Your code [answers each call](guides/getting-started.md#give-it-a-tool) and asks again.
+- **Try again.** A `Failure` says [whether it is worth it](guides/results.md#failures).
+- **Keep a conversation.** You [keep the turns](guides/getting-started.md#keep-a-conversation-going).
+- **Call without waiting.** `infer` blocks, so [use a virtual thread](guides/getting-started.md#call-it-without-waiting).
+- **Turn an answer into a Java object.** You [read its JSON](guides/getting-started.md#turn-the-answer-into-a-java-record).
+- **Embeddings, or making pictures or speech.** Use the vendor's own Java client for those.
+- **Trace calls.**
 
 ## Modules
 
@@ -69,4 +80,4 @@ conversation or trace calls.
 | `varve-autoconfigure` | providers by name, from an application's configuration; the starter brings it |
 | `varve-bom` | one version for all of them |
 
-Start with [Getting Started](guides/getting-started.md).
+Start with [Getting Started](guides/getting-started.md). To test what you write, see [Testing](guides/testing.md).
