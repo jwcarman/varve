@@ -21,7 +21,23 @@ Add the starter, and the module of each vendor you use:
 The starter has no code of its own. It brings `varve-autoconfigure`, which does what this page describes.
 
 Each provider is an `InferenceProvider` bean named by its id. Ask for one by name, or for a
-`Map<String, InferenceProvider>` of them all.
+`Map<String, InferenceProvider>` of them all:
+
+```java
+import org.jwcarman.varve.InferenceProvider;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Service;
+
+@Service
+class Assistant {
+
+  private final InferenceProvider provider;
+
+  Assistant(@Qualifier("anthropic") InferenceProvider provider) {
+    this.provider = provider;
+  }
+}
+```
 
 ## Presets
 
@@ -70,6 +86,8 @@ This is what each preset sets, besides who to name as the vendor. Anything you s
 | `ollama` | `openai-chat` | `http://localhost:11434/v1` | no | told |
 
 A strict tool is one whose arguments the service makes fit their schema, for each tool that can be strict.
+With tools, the presets that enforce the shape are `openai`, `anthropic` and `xai`, and `bedrock` for Claude. `gemini`
+and all the others only tell the model the shape.
 "Told" means that nothing guarantees the shape, so check the answer. [Model Compatibility](model-compatibility.md) says why
 they differ. No preset names a model: that goes in each call's `InferenceOptions`.
 

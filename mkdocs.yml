@@ -96,6 +96,7 @@ plugins:
           - guides/context.md: the seven strata, what goes in each, and keeping a turn stable
           - guides/results.md: what each result means and which failures to try again
           - guides/saving.md: saving turns as JSON with Jackson 3 or 2, and reading them back
+          - guides/testing.md: testing your code without calling a real model
         Setting it up:
           - guides/vendors.md: each vendor's provider, its properties and what is particular to it
           - guides/spring-boot.md: the starter, its presets, and providers of your own
@@ -113,6 +114,7 @@ nav:
       - The Context: guides/context.md
       - Results and Failures: guides/results.md
       - Saving a Conversation: guides/saving.md
+      - Testing: guides/testing.md
       - Vendors: guides/vendors.md
       - Model Compatibility: guides/model-compatibility.md
       - Spring Boot: guides/spring-boot.md

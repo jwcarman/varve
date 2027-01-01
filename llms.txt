@@ -11,6 +11,10 @@ an agent needs:
 - Make a provider with a customizer: `AnthropicProvider.of(config -> config.apiKey(key))`. The others are
   `OpenAiChatProvider`, `OpenAiResponsesProvider`, `GeminiProvider` and `BedrockProvider`. Share it, and close it at
   the end.
+- `InferenceContext`, `InferenceOptions`, `Turn`, `Schema` and the like are in `org.jwcarman.varve`. Results and content
+  are nested: import `org.jwcarman.varve.InferenceResult.Answer`, `org.jwcarman.varve.Turn.Result.Answered` and
+  `org.jwcarman.varve.Block.Text`. The rest is in `org.jwcarman.varve.anthropic`, `.openai`, `.gemini`, `.bedrock`,
+  `.tool`, `.tool.annotation`, `.tool.mcp` and `.jackson`.
 - `InferenceResult` is `Answer`, `ToolCalls`, `Truncated`, `Refusal` or `Failure`. A vendor's error is a `Failure`,
   not an exception. A setting with a value that is not allowed is an `IllegalArgumentException`; find out early with
   `provider.validate(options)`.
@@ -44,6 +48,11 @@ an agent needs:
 - To save turns as JSON, add `varve-jackson` and `new VarveJacksonModule()` to a Jackson 3 `JsonMapper` (Spring Boot finds
   it by itself), or `varve-jackson2` and `new VarveJackson2Module()` for Jackson 2. For a bare list of content, use
   `mapper.writerFor(new TypeReference<List<Block>>() {})`, or every `type` is left out. Never drop `vendor_data`.
+- Varve keeps no conversation. End each turn with `context.activeTurn().ended(new Answered(answer.content()))`, keep it in
+  a list, and pass the list to `withHistory`.
+- A picture or a document is a `Block.Media`, in a turn made with `Turn.of(List.of(new Text(words), media))`.
+- There are no embeddings, no asynchronous calls and no mapping of an answer to a Java class.
+- To test without a model, implement `InferenceProvider`, which has four methods.
 - What changes between calls, such as the time, goes in `context.withAmbient(sections)`.
 - A `Section`'s kind is lowercase words joined by hyphens.
 - `ToolChoice.ANSWER` keeps showing the tools but asks for an answer. `ToolChoice.REQUIRED` is rejected by newer Claude
@@ -67,6 +76,8 @@ an agent needs:
 
 - [The Context](https://jwcarman.org/varve/guides/context/index.md): the seven strata, and keeping a turn stable
 - [Results and Failures](https://jwcarman.org/varve/guides/results/index.md): what each result means, and which failures to try again
+- [Saving a Conversation](https://jwcarman.org/varve/guides/saving/index.md): turns as JSON, and back
+- [Testing](https://jwcarman.org/varve/guides/testing/index.md): testing your code without calling a real model
 
 ## Optional
 

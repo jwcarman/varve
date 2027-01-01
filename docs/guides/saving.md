@@ -7,10 +7,15 @@ like. `varve-jackson` writes them as JSON and reads them back:
 <dependency>
   <groupId>org.jwcarman.varve</groupId>
   <artifactId>varve-jackson</artifactId>
+  <version>0.1.0</version>
 </dependency>
 ```
 
 ```java
+import org.jwcarman.varve.Turn;
+import org.jwcarman.varve.jackson.VarveJacksonModule;
+import tools.jackson.databind.json.JsonMapper;
+
 var mapper = JsonMapper.builder().addModule(new VarveJacksonModule()).build();
 
 String saved = mapper.writeValueAsString(turn);
@@ -20,7 +25,7 @@ Turn again = mapper.readValue(saved, Turn.class);
 Spring Boot finds it by itself, so there the `JsonMapper` it gives you already knows how. So does any mapper built
 with `findAndAddModules()`.
 
-With Jackson 2, use `varve-jackson2` and `VarveJackson2Module` instead. Both write the same JSON, so what one
+With Jackson 2, use `varve-jackson2` and `org.jwcarman.varve.jackson2.VarveJackson2Module` instead. Both write the same JSON, so what one
 saved the other can read.
 
 ## What it looks like

@@ -8,6 +8,11 @@ How real models behave behind each of these is in [Model Compatibility](model-co
 Each vendor's module has a provider that is made in the same way:
 
 ```java
+import java.time.Duration;
+import org.jwcarman.varve.openai.OpenAiProperties;
+import org.jwcarman.varve.openai.OpenAiReasoningEffort;
+import org.jwcarman.varve.openai.OpenAiResponsesProvider;
+
 var provider =
     OpenAiResponsesProvider.of(config ->
         config
