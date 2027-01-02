@@ -64,7 +64,8 @@ an agent needs:
   logged as a warning and never sent.
 - Metrics and traces go to a Micrometer `ObservationRegistry`, in 0.2.0 and later: `config.observations(registry)` on a
   provider, `toolbox.withObservations(registry)` for tools. Spring Boot does the first by itself. Names follow
-  OpenTelemetry's conventions for generative AI. Prompts and answers are never reported.
+  OpenTelemetry's conventions for generative AI. Prompts and answers are not reported, but the
+  message of an error is on its span, and may quote them.
 - Spring Boot: a preset such as `anthropic` is an `InferenceProvider` bean of that name once `anthropic.api-key` is set.
   Others are under `varve.providers.<id>`.
 

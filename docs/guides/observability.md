@@ -11,8 +11,14 @@ change, a new version of Varve will follow.
 
 This is in Varve 0.2.0 and later.
 
-What was asked and answered is never reported. Neither is what a tool was given or what it returned. But if a call
-fails, its span has the vendor's reason, and a vendor may quote the request in it.
+Varve does not report what was asked and answered, or what a tool was given and returned. But errors can quote any of
+it, and as the conventions ask, a span has the error's message:
+
+- **A model call that failed** has the vendor's reason, which may quote the request.
+- **A tool that threw something** has the exception, with its message and stack trace. A tool that returns a failed
+  result instead does not have its text reported.
+
+Metrics never have the message, only `error.type`.
 
 ## In Spring Boot
 
