@@ -40,6 +40,7 @@ public final class OpenAiChatProviderConfig extends OpenAiProviderConfig<OpenAiC
   OpenAiChatProvider build() {
     var properties = ownProperties();
     OpenAiSettings.check(properties, OpenAiSettings::chat, vendor());
-    return new OpenAiChatProvider(connect(), vendor(), shapeInInstructions, properties);
+    return new OpenAiChatProvider(
+        connect(), vendor(), shapeInInstructions, properties, observations());
   }
 }

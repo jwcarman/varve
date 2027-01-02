@@ -6,6 +6,19 @@ All notable changes to Varve are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Metrics and traces** of every model call and tool call, through Micrometer, with the names, units and
+  buckets of OpenTelemetry's semantic conventions for generative AI. Give a provider's config, or a `Toolbox`,
+  an `ObservationRegistry`. The Spring Boot starter gives the application's to every provider it makes. See
+  [Metrics and Traces](https://jwcarman.org/varve/guides/observability/).
+
+### Changed
+
+- `varve-core` needs `micrometer-observation`. It used to depend on nothing.
+- The `mistral` preset names its vendor `mistral`, as the conventions do, and not `mistral_ai`. That is what
+  `InferenceProvider.vendor()` returns.
+
 ## [0.1.0] - 2026-12-31
 
 The first release. It needs Java 25.

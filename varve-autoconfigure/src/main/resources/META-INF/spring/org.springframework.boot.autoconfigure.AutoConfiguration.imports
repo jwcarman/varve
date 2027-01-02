@@ -1,1 +1,3 @@
 org.jwcarman.varve.autoconfigure.VarveAutoConfiguration
+org.jwcarman.varve.autoconfigure.VarveMetricsAutoConfiguration
+org.jwcarman.varve.autoconfigure.VarveTracingAutoConfiguration

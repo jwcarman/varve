@@ -16,9 +16,12 @@
 package org.jwcarman.varve.openai;
 
 import com.openai.errors.OpenAIException;
+import com.openai.errors.OpenAIInvalidDataException;
 import com.openai.models.responses.Response;
 import com.openai.models.responses.ResponseErrorEvent;
+import com.openai.models.responses.ResponseOutputItem;
 import com.openai.models.responses.ResponseStreamEvent;
+import io.micrometer.observation.ObservationRegistry;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -33,6 +36,7 @@ import org.jwcarman.varve.InferenceResult;
 import org.jwcarman.varve.InferenceResult.Failure;
 import org.jwcarman.varve.InferenceResult.Failure.Kind;
 import org.jwcarman.varve.Usage;
+import org.jwcarman.varve.observation.InferenceObservation;
 import org.jwcarman.varve.spi.VendorProperties;
 
 /**
@@ -44,12 +48,19 @@ public final class OpenAiResponsesProvider implements InferenceProvider, AutoClo
   private final OpenAiProviderConfig.Connection connection;
   private final String vendor;
   private final Map<String, String> properties;
+  private final ObservationRegistry observations;
+  private final Optional<String> url;
 
   OpenAiResponsesProvider(
-      OpenAiProviderConfig.Connection connection, String vendor, Map<String, String> properties) {
+      OpenAiProviderConfig.Connection connection,
+      String vendor,
+      Map<String, String> properties,
+      ObservationRegistry observations) {
     this.connection = connection;
     this.vendor = vendor;
     this.properties = properties;
+    this.observations = observations;
+    this.url = connection.url();
   }
 
   /** Whoever wants one says what is special about it, and nothing else. */
@@ -82,53 +93,82 @@ public final class OpenAiResponsesProvider implements InferenceProvider, AutoClo
     connection.close();
   }
 
-  private ResponsesRequests requests(InferenceOptions options) {
-    return new ResponsesRequests(
-        vendor, OpenAiSettings.responses(VendorProperties.merged(properties, options)));
+  private OpenAiSettings settings(InferenceOptions options) {
+    return OpenAiSettings.responses(VendorProperties.merged(properties, options));
+  }
+
+  private InferenceObservation observation(InferenceOptions options, OpenAiSettings settings) {
+    var seen = settings.observation(vendor, options, "responses");
+    url.ifPresent(seen::server);
+    return seen;
   }
 
   @Override
   public InferenceResult infer(InferenceContext context, InferenceOptions options) {
-    var params = requests(options).params(context, options);
-    try {
-      return new ResponsesResults(vendor)
-          .read(connection.client().responses().create(params), options.model());
-    } catch (OpenAIException e) {
-      return OpenAiFailures.of(e, Usage.unreported(options.model()));
-    }
+    var settings = settings(options);
+    var params = new ResponsesRequests(vendor, settings).params(context, options);
+    var seen = observation(options, settings);
+    return seen.observe(
+        observations,
+        () -> {
+          try {
+            return read(connection.client().responses().create(params), options, seen);
+          } catch (OpenAIException e) {
+            seen.errorType(OpenAiFailures.type(e));
+            return OpenAiFailures.of(e, Usage.unreported(options.model()));
+          }
+        });
   }
 
   @Override
   public InferenceResult infer(
       InferenceContext context, InferenceOptions options, InferenceNarrator narrator) {
-    var params = requests(options).params(context, options);
-    var heard = new Heard(narrator);
-    try (var stream = connection.client().responses().createStreaming(params)) {
-      stream.stream().forEach(heard::event);
-    } catch (OpenAIException e) {
-      // Whatever goes wrong once the whole answer is here no longer matters.
-      if (heard.whole.isEmpty()) {
-        return OpenAiFailures.of(e, Usage.unreported(options.model()));
-      }
-    }
-    return heard
-        .whole
-        .map(response -> new ResponsesResults(vendor).read(response, options.model()))
-        .orElseGet(() -> heard.cutOff(Usage.unreported(options.model())));
+    var settings = settings(options);
+    var params = new ResponsesRequests(vendor, settings).params(context, options);
+    var seen = observation(options, settings).streamed();
+    var heard = new Heard(narrator, seen);
+    return seen.observe(
+        observations,
+        () -> {
+          try (var stream = connection.client().responses().createStreaming(params)) {
+            stream.stream().forEach(heard::event);
+          } catch (OpenAIException e) {
+            // Whatever goes wrong once the whole answer is here no longer matters.
+            if (heard.whole.isEmpty()) {
+              seen.errorType(OpenAiFailures.type(e));
+              return OpenAiFailures.of(e, Usage.unreported(options.model()));
+            }
+          }
+          return heard
+              .whole
+              .map(response -> read(response, options, seen))
+              .orElseGet(() -> heard.cutOff(Usage.unreported(options.model())));
+        });
+  }
+
+  private InferenceResult read(
+      Response response, InferenceOptions options, InferenceObservation seen) {
+    ResponsesResults.tell(seen, response);
+    return new ResponsesResults(vendor).read(response, options.model());
   }
 
   /** Unlike chat completions, the end repeats everything that came before it. */
   private static final class Heard {
 
     private final InferenceNarrator narrator;
+    private final InferenceObservation seen;
     private Optional<Response> whole = Optional.empty();
     private Optional<ResponseErrorEvent> error = Optional.empty();
 
-    Heard(InferenceNarrator narrator) {
+    Heard(InferenceNarrator narrator, InferenceObservation seen) {
       this.narrator = narrator;
+      this.seen = seen;
     }
 
     void event(ResponseStreamEvent event) {
+      if (saysSomething(event)) {
+        seen.chunk();
+      }
       event.outputTextDelta().ifPresent(it -> tell(it.delta(), narrator::text));
       event.reasoningSummaryTextDelta().ifPresent(it -> tell(it.delta(), narrator::thinking));
       event.reasoningTextDelta().ifPresent(it -> tell(it.delta(), narrator::thinking));
@@ -143,11 +183,39 @@ public final class OpenAiResponsesProvider implements InferenceProvider, AutoClo
               .or(() -> whole);
     }
 
+    /** What cannot be read is no reason to fail, since this is only to measure it. */
+    private static boolean saysSomething(ResponseStreamEvent event) {
+      try {
+        return Stream.of(
+                event.outputTextDelta().flatMap(it -> it.delta()),
+                event.reasoningSummaryTextDelta().flatMap(it -> it.delta()),
+                event.reasoningTextDelta().flatMap(it -> it.delta()),
+                event.refusalDelta().flatMap(it -> it.delta()),
+                event.functionCallArgumentsDelta().flatMap(it -> it.delta()),
+                // The name of a tool comes first, and hidden thoughts all at once at their end.
+                event
+                    .outputItemAdded()
+                    .flatMap(it -> it.item())
+                    .flatMap(ResponseOutputItem::functionCall)
+                    .flatMap(it -> it.name()),
+                event
+                    .outputItemDone()
+                    .flatMap(it -> it.item())
+                    .flatMap(ResponseOutputItem::reasoning)
+                    .flatMap(it -> it.encryptedContent()))
+            .flatMap(Optional::stream)
+            .anyMatch(it -> !it.isEmpty());
+      } catch (OpenAIInvalidDataException _) {
+        return false;
+      }
+    }
+
     private static void tell(Optional<String> piece, Consumer<String> who) {
       piece.filter(it -> !it.isEmpty()).ifPresent(who);
     }
 
     InferenceResult cutOff(Usage usage) {
+      error.flatMap(it -> it.code()).ifPresent(seen::errorType);
       return error
           .map(it -> OpenAiFailures.of(it.code().orElse("unknown"), it.message().orElse(""), usage))
           .orElseGet(

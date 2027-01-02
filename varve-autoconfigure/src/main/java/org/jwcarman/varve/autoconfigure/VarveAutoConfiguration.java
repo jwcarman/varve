@@ -15,6 +15,8 @@
  */
 package org.jwcarman.varve.autoconfigure;
 
+import io.micrometer.observation.ObservationRegistry;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.core.env.Environment;
@@ -31,7 +33,9 @@ public class VarveAutoConfiguration {
 
   @Bean
   static ProviderRegistrar varveProviderRegistrar(
-      Environment environment, ResourceLoader resources) {
-    return new ProviderRegistrar(environment, resources);
+      Environment environment,
+      ResourceLoader resources,
+      ObjectProvider<ObservationRegistry> observations) {
+    return new ProviderRegistrar(environment, resources, observations);
   }
 }

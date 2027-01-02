@@ -15,6 +15,7 @@
  */
 package org.jwcarman.varve.bedrock;
 
+import io.micrometer.observation.ObservationRegistry;
 import java.net.URI;
 import java.time.Duration;
 import java.time.Instant;
@@ -52,6 +53,7 @@ public final class BedrockProviderConfig {
   private AwsCredentialsProvider credentials;
   private String baseUrl;
   private Duration timeout = USUAL_TIMEOUT;
+  private ObservationRegistry observations = ObservationRegistry.NOOP;
   private final Map<String, String> properties = new LinkedHashMap<>();
 
   BedrockProviderConfig() {}
@@ -105,6 +107,12 @@ public final class BedrockProviderConfig {
     return this;
   }
 
+  /** Where to report every call, for metrics and traces. Nowhere, unless told otherwise. */
+  public BedrockProviderConfig observations(ObservationRegistry registry) {
+    this.observations = Objects.requireNonNull(registry, "registry");
+    return this;
+  }
+
   /** Holds for every call that does not say otherwise. */
   public <T> BedrockProviderConfig property(VendorProperty<T> property, T value) {
     return property(property.name(), property.format(value));
@@ -120,7 +128,9 @@ public final class BedrockProviderConfig {
     VendorProperties.requireOwn(properties, BedrockProperties.PREFIX);
     BedrockSettings.read(properties);
     boolean ours = client == null;
-    var provider = new BedrockProvider(ours ? newClient() : client, ours, Map.copyOf(properties));
+    var provider =
+        new BedrockProvider(
+            ours ? newClient() : client, ours, Map.copyOf(properties), observations);
     BedrockSettings.warn(properties);
     return provider;
   }

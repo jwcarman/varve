@@ -15,6 +15,8 @@
  */
 package org.jwcarman.varve.bedrock;
 
+import io.micrometer.observation.ObservationRegistry;
+import java.net.URI;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -30,10 +32,14 @@ import org.jwcarman.varve.InferenceResult;
 import org.jwcarman.varve.InferenceResult.Failure;
 import org.jwcarman.varve.InferenceResult.Failure.Kind;
 import org.jwcarman.varve.Usage;
+import org.jwcarman.varve.observation.InferenceObservation;
 import org.jwcarman.varve.spi.Rendering;
 import software.amazon.awssdk.core.exception.AbortedException;
+import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.bedrockruntime.BedrockRuntimeAsyncClient;
+import software.amazon.awssdk.services.bedrockruntime.endpoints.BedrockRuntimeEndpointProvider;
 import software.amazon.awssdk.services.bedrockruntime.model.ConverseRequest;
+import software.amazon.awssdk.services.bedrockruntime.model.ConverseResponse;
 import software.amazon.awssdk.services.bedrockruntime.model.ConverseStreamOutput;
 import software.amazon.awssdk.services.bedrockruntime.model.ConverseStreamRequest;
 import software.amazon.awssdk.services.bedrockruntime.model.ConverseStreamResponseHandler;
@@ -46,11 +52,40 @@ public final class BedrockProvider implements InferenceProvider, AutoCloseable {
   private final BedrockRuntimeAsyncClient client;
   private final boolean ours;
   private final Map<String, String> properties;
+  private final ObservationRegistry observations;
+  private final Optional<String> url;
 
-  BedrockProvider(BedrockRuntimeAsyncClient client, boolean ours, Map<String, String> properties) {
+  BedrockProvider(
+      BedrockRuntimeAsyncClient client,
+      boolean ours,
+      Map<String, String> properties,
+      ObservationRegistry observations) {
     this.client = client;
     this.ours = ours;
     this.properties = properties;
+    this.observations = observations;
+    this.url = url(client);
+  }
+
+  /** Where the client goes, if it is Amazon's and not one that somebody wrote. */
+  private static Optional<String> url(BedrockRuntimeAsyncClient client) {
+    try {
+      return Optional.ofNullable(client.serviceClientConfiguration())
+          .flatMap(it ->
+              it.endpointOverride()
+                  .or(() -> Optional.ofNullable(it.region()).map(BedrockProvider::usual)))
+          .map(URI::toString);
+    } catch (UnsupportedOperationException _) {
+      return Optional.empty();
+    }
+  }
+
+  private static URI usual(Region region) {
+    return BedrockRuntimeEndpointProvider.defaultProvider()
+        .resolveEndpoint(it -> it.region(region))
+        .join()
+        .endpointUrl()
+        .toUri();
   }
 
   /** Whoever wants one says what is special about it, and nothing else. */
@@ -86,33 +121,49 @@ public final class BedrockProvider implements InferenceProvider, AutoCloseable {
 
   @Override
   public InferenceResult infer(InferenceContext context, InferenceOptions options) {
-    var requests = requests(context, options);
-    var results =
-        new ConverseResults(options.model(), requests.mustAnswer(), requests.statesShape());
-    if (Thread.currentThread().isInterrupted()) {
-      return interrupted(Usage.unreported(options.model()));
-    }
-    var call = client.converse(requests.request());
-    try {
-      return results.read(call.get());
-    } catch (ExecutionException e) {
-      return failed(e, Usage.unreported(options.model()));
-    } catch (InterruptedException _) {
-      call.cancel(true);
-      return interrupted(Usage.unreported(options.model()));
-    }
+    var settings = BedrockSettings.read(properties, options);
+    var requests = new ConverseRequests(context, options, settings);
+    var seen = observation(options, settings);
+    return seen.observe(observations, () -> converse(requests, options.model(), seen));
   }
 
   @Override
   public InferenceResult infer(
       InferenceContext context, InferenceOptions options, InferenceNarrator narrator) {
-    var requests = requests(context, options);
-    var results =
-        new ConverseResults(options.model(), requests.mustAnswer(), requests.statesShape());
+    var settings = BedrockSettings.read(properties, options);
+    var requests = new ConverseRequests(context, options, settings);
+    var seen = observation(options, settings).streamed();
+    var pieces = new Pieces(requests.statesShape() ? Rendering.unfenced(narrator) : narrator, seen);
+    return seen.observe(observations, () -> stream(requests, options.model(), pieces, seen));
+  }
+
+  private InferenceObservation observation(InferenceOptions options, BedrockSettings settings) {
+    var seen = settings.observation(options);
+    url.ifPresent(seen::server);
+    return seen;
+  }
+
+  private InferenceResult converse(
+      ConverseRequests requests, String model, InferenceObservation seen) {
     if (Thread.currentThread().isInterrupted()) {
-      return interrupted(Usage.unreported(options.model()));
+      return interrupted(Usage.unreported(model), seen);
     }
-    var pieces = new Pieces(requests.statesShape() ? Rendering.unfenced(narrator) : narrator);
+    var call = client.converse(requests.request());
+    try {
+      return read(call.get(), requests, model, seen);
+    } catch (ExecutionException e) {
+      return failed(e, Usage.unreported(model), seen);
+    } catch (InterruptedException _) {
+      call.cancel(true);
+      return interrupted(Usage.unreported(model), seen);
+    }
+  }
+
+  private InferenceResult stream(
+      ConverseRequests requests, String model, Pieces pieces, InferenceObservation seen) {
+    if (Thread.currentThread().isInterrupted()) {
+      return interrupted(Usage.unreported(model), seen);
+    }
     // Amazon's client has a thread of its own. Whoever listens should not have to know.
     var arrived = new LinkedBlockingQueue<Optional<ConverseStreamOutput>>();
     var call =
@@ -136,37 +187,48 @@ public final class BedrockProvider implements InferenceProvider, AutoCloseable {
         return new Failure(
             Kind.UNKNOWN,
             "the connection ended before the answer did",
-            ConverseResults.usage(options.model(), pieces.usage()));
+            ConverseResults.usage(model, pieces.usage()));
       }
     } catch (ExecutionException e) {
-      return failed(e, ConverseResults.usage(options.model(), pieces.usage()));
+      return failed(e, ConverseResults.usage(model, pieces.usage()), seen);
     } catch (InterruptedException _) {
-      return interrupted(ConverseResults.usage(options.model(), pieces.usage()));
+      return interrupted(ConverseResults.usage(model, pieces.usage()), seen);
     } finally {
       // Whoever listens may have thrown, and then nobody wants the rest.
       if (!pieces.finished()) {
         call.cancel(true);
       }
     }
-    return results.read(pieces.whole());
+    return read(pieces.whole(), requests, model, seen);
   }
 
-  private ConverseRequests requests(InferenceContext context, InferenceOptions options) {
-    return new ConverseRequests(context, options, BedrockSettings.read(properties, options));
+  private static InferenceResult read(
+      ConverseResponse response,
+      ConverseRequests requests,
+      String model,
+      InferenceObservation seen) {
+    ConverseResults.tell(seen, response);
+    return new ConverseResults(model, requests.mustAnswer(), requests.statesShape()).read(response);
   }
 
-  private static Failure interrupted(Usage usage) {
+  private static Failure interrupted(Usage usage, InferenceObservation seen) {
     Thread.currentThread().interrupt();
+    seen.errorType(InterruptedException.class.getName());
+    seen.finishReason("interrupted");
     return new Failure(Kind.UNKNOWN, "interrupted while waiting", usage);
   }
 
-  private static Failure failed(ExecutionException e, Usage usage) {
+  private static Failure failed(ExecutionException e, Usage usage, InferenceObservation seen) {
     Throwable why = e.getCause();
     while (why instanceof CompletionException && why.getCause() != null) {
       why = why.getCause();
     }
     // Amazon's client noticed first, and then nobody else can tell any more.
-    return why instanceof AbortedException ? interrupted(usage) : BedrockFailures.of(why, usage);
+    if (why instanceof AbortedException) {
+      return interrupted(usage, seen);
+    }
+    seen.errorType(BedrockFailures.name(why));
+    return BedrockFailures.of(why, usage);
   }
 
   /** The same, but Amazon has another type for it. */

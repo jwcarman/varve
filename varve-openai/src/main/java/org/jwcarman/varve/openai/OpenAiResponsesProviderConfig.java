@@ -29,6 +29,6 @@ public final class OpenAiResponsesProviderConfig
   OpenAiResponsesProvider build() {
     var properties = ownProperties();
     OpenAiSettings.check(properties, OpenAiSettings::responses, vendor());
-    return new OpenAiResponsesProvider(connect(), vendor(), properties);
+    return new OpenAiResponsesProvider(connect(), vendor(), properties, observations());
   }
 }

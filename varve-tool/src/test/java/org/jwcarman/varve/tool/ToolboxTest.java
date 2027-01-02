@@ -18,6 +18,9 @@ package org.jwcarman.varve.tool;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import io.micrometer.observation.Observation;
+import io.micrometer.observation.ObservationHandler;
+import io.micrometer.observation.ObservationRegistry;
 import java.io.UncheckedIOException;
 import java.net.ConnectException;
 import java.util.ArrayList;
@@ -33,6 +36,7 @@ import org.jwcarman.varve.Schema;
 import org.jwcarman.varve.ToolDescriptor;
 import org.jwcarman.varve.ToolResult;
 import org.jwcarman.varve.Usage;
+import org.jwcarman.varve.observation.ToolObservation;
 
 @DisplayNameGeneration(ReplaceUnderscores.class)
 class ToolboxTest {
@@ -135,5 +139,32 @@ class ToolboxTest {
     var call = new ToolCall("1", "read", "{}");
     assertThat(box.descriptors()).containsExactly(READ.descriptor());
     assertThat(box.call(call)).isEqualTo(ToolResult.of(call, "{}"));
+  }
+
+  @Test
+  void reports_each_call_to_a_tool_it_has_if_it_is_told_where() {
+    var names = new ArrayList<String>();
+    var registry = ObservationRegistry.create();
+    registry
+        .observationConfig()
+        .observationHandler(
+            new ObservationHandler<ToolObservation>() {
+              @Override
+              public void onStop(ToolObservation context) {
+                names.add(context.getContextualName());
+              }
+
+              @Override
+              public boolean supportsContext(Observation.Context context) {
+                return context instanceof ToolObservation;
+              }
+            });
+    var observed = tools.withObservations(registry);
+    assertThat(observed.descriptors()).isEqualTo(tools.descriptors());
+    var read = new ToolCall("1", "read", "{}");
+    assertThat(observed.call(read)).isEqualTo(ToolResult.of(read, "{}"));
+    observed.call(new ToolCall("2", "erase", "{}"));
+    tools.call(read);
+    assertThat(names).containsExactly("execute_tool read");
   }
 }

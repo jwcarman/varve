@@ -17,11 +17,15 @@ package org.jwcarman.varve.openai;
 
 import com.openai.client.OpenAIClient;
 import com.openai.client.okhttp.OpenAIOkHttpClient;
+import com.openai.core.ClientOptions;
 import com.openai.core.Timeout;
+import io.micrometer.observation.ObservationRegistry;
 import java.time.Duration;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
+import java.util.concurrent.atomic.AtomicReference;
 import org.jwcarman.varve.VendorProperty;
 import org.jwcarman.varve.spi.VendorProperties;
 
@@ -35,6 +39,14 @@ public abstract sealed class OpenAiProviderConfig<C extends OpenAiProviderConfig
 
   /** A client, and whether whoever has it should close it. */
   record Connection(OpenAIClient client, boolean ours) implements AutoCloseable {
+
+    /** Where the client really goes, if it is OpenAI's and not one that somebody wrote. */
+    Optional<String> url() {
+      var options = new AtomicReference<ClientOptions>();
+      client.withOptions(it -> options.set(it.build()));
+      return Optional.ofNullable(options.get()).map(ClientOptions::baseUrl);
+    }
+
     @Override
     public void close() {
       if (ours) {
@@ -50,6 +62,7 @@ public abstract sealed class OpenAiProviderConfig<C extends OpenAiProviderConfig
   private String organization;
   private Duration timeout;
   private String vendor = "openai";
+  private ObservationRegistry observations = ObservationRegistry.NOOP;
   private final Map<String, String> properties = new LinkedHashMap<>();
 
   OpenAiProviderConfig() {}
@@ -102,6 +115,12 @@ public abstract sealed class OpenAiProviderConfig<C extends OpenAiProviderConfig
     return self();
   }
 
+  /** Where to report every call, for metrics and traces. Nowhere, unless told otherwise. */
+  public C observations(ObservationRegistry registry) {
+    this.observations = Objects.requireNonNull(registry, "registry");
+    return self();
+  }
+
   /** Holds for every call that does not say otherwise. */
   public <T> C property(VendorProperty<T> property, T value) {
     return property(property.name(), property.format(value));
@@ -111,6 +130,10 @@ public abstract sealed class OpenAiProviderConfig<C extends OpenAiProviderConfig
   public C property(String name, String value) {
     properties.put(Objects.requireNonNull(name, "name"), Objects.requireNonNull(value, name));
     return self();
+  }
+
+  final ObservationRegistry observations() {
+    return observations;
   }
 
   final String vendor() {

@@ -186,7 +186,7 @@ record MessagesRequests(AnthropicSettings settings) {
     return params.build();
   }
 
-  private static String sent(Enum<?> value) {
+  static String sent(Enum<?> value) {
     return value.name().toLowerCase(Locale.ROOT);
   }
 

@@ -39,6 +39,9 @@ class Assistant {
 }
 ```
 
+Model calls are reported to the application's `ObservationRegistry`, if it has one. See
+[Metrics and Traces](observability.md).
+
 ## Presets
 
 A preset needs no more than its key, or to be turned on:

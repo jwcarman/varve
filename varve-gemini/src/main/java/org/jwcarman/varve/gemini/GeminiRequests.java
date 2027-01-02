@@ -143,7 +143,7 @@ record GeminiRequests(GeminiSettings settings) {
     };
   }
 
-  private static String sent(Enum<?> value) {
+  static String sent(Enum<?> value) {
     return value.name().toLowerCase(Locale.ROOT);
   }
 

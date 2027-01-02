@@ -15,6 +15,7 @@
  */
 package org.jwcarman.varve.autoconfigure;
 
+import io.micrometer.observation.ObservationRegistry;
 import org.jwcarman.varve.InferenceProvider;
 import org.jwcarman.varve.anthropic.AnthropicProvider;
 import org.jwcarman.varve.bedrock.BedrockProvider;
@@ -34,7 +35,7 @@ final class WireProviders {
 
   private WireProviders() {}
 
-  static InferenceProvider build(ResolvedProvider provider) {
+  static InferenceProvider build(ResolvedProvider provider, ObservationRegistry registry) {
     if (provider.shapeInInstructions() && provider.wire() != Wire.OPENAI_CHAT) {
       throw new IllegalStateException(
           "%s.%s.shape-in-instructions is only for %s, not %s"
@@ -47,57 +48,61 @@ final class WireProviders {
               .formatted(ProviderCatalogue.PREFIX, provider.id(), Wire.BEDROCK, provider.wire()));
     }
     return switch (provider.wire()) {
-      case OPENAI_CHAT -> OpenAi.chat(provider);
-      case OPENAI_RESPONSES -> OpenAi.responses(provider);
-      case ANTHROPIC -> Anthropic.messages(provider);
-      case GEMINI -> Gemini.interactions(provider);
-      case BEDROCK -> Bedrock.converse(provider);
+      case OPENAI_CHAT -> OpenAi.chat(provider, registry);
+      case OPENAI_RESPONSES -> OpenAi.responses(provider, registry);
+      case ANTHROPIC -> Anthropic.messages(provider, registry);
+      case GEMINI -> Gemini.interactions(provider, registry);
+      case BEDROCK -> Bedrock.converse(provider, registry);
     };
   }
 
   private static final class OpenAi {
 
-    static InferenceProvider chat(ResolvedProvider provider) {
+    static InferenceProvider chat(ResolvedProvider provider, ObservationRegistry registry) {
       return OpenAiChatProvider.of(it -> {
-        configure(it, provider);
+        configure(it, provider, registry);
         if (provider.shapeInInstructions()) {
           it.shapeInInstructions();
         }
       });
     }
 
-    static InferenceProvider responses(ResolvedProvider provider) {
-      return OpenAiResponsesProvider.of(it -> configure(it, provider));
+    static InferenceProvider responses(ResolvedProvider provider, ObservationRegistry registry) {
+      return OpenAiResponsesProvider.of(it -> configure(it, provider, registry));
     }
 
-    private static void configure(OpenAiProviderConfig<?> config, ResolvedProvider provider) {
+    private static void configure(
+        OpenAiProviderConfig<?> config, ResolvedProvider provider, ObservationRegistry registry) {
       config.apiKey(provider.apiKey().orElse(NO_KEY)).vendor(provider.vendor());
       provider.baseUrl().ifPresent(config::baseUrl);
       provider.timeout().ifPresent(config::timeout);
       provider.properties().forEach(config::property);
+      config.observations(registry);
     }
   }
 
   private static final class Anthropic {
 
-    static InferenceProvider messages(ResolvedProvider provider) {
+    static InferenceProvider messages(ResolvedProvider provider, ObservationRegistry registry) {
       return AnthropicProvider.of(it -> {
         it.apiKey(provider.apiKey().orElse(NO_KEY));
         provider.baseUrl().ifPresent(it::baseUrl);
         provider.timeout().ifPresent(it::timeout);
         provider.properties().forEach(it::property);
+        it.observations(registry);
       });
     }
   }
 
   private static final class Gemini {
 
-    static InferenceProvider interactions(ResolvedProvider provider) {
+    static InferenceProvider interactions(ResolvedProvider provider, ObservationRegistry registry) {
       return GeminiProvider.of(it -> {
         it.apiKey(provider.apiKey().orElse(NO_KEY));
         provider.baseUrl().ifPresent(it::baseUrl);
         provider.timeout().ifPresent(it::timeout);
         provider.properties().forEach(it::property);
+        it.observations(registry);
       });
     }
   }
@@ -105,7 +110,7 @@ final class WireProviders {
   private static final class Bedrock {
 
     /** Whatever was not said, Amazon's client looks for. */
-    static InferenceProvider converse(ResolvedProvider provider) {
+    static InferenceProvider converse(ResolvedProvider provider, ObservationRegistry registry) {
       return BedrockProvider.of(it -> {
         if (provider.region().isEmpty() || provider.apiKey().isEmpty()) {
           it.fromEnv();
@@ -115,6 +120,7 @@ final class WireProviders {
         provider.baseUrl().ifPresent(it::baseUrl);
         provider.timeout().ifPresent(it::timeout);
         provider.properties().forEach(it::property);
+        it.observations(registry);
       });
     }
   }

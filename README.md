@@ -58,7 +58,7 @@ order, every year.
 
 | Module | What it is for |
 |---|---|
-| `varve-core` | What an application writes against. It depends on nothing. |
+| `varve-core` | What an application writes against. It depends only on Micrometer's observations. |
 | `varve-tool` | Tools that can be called, found by name |
 | `varve-tool-annotation` | Tools made of annotated methods |
 | `varve-tool-mcp` | The tools of an MCP server, whether it [speaks 2026-07-28 or an earlier version](https://jwcarman.org/varve/guides/getting-started/#tools-of-an-mcp-server) |
@@ -86,6 +86,7 @@ Varve needs Java 25. Add the module for your vendor:
 ```
 
 - [Getting Started](https://jwcarman.org/varve/guides/getting-started/)
+- [Metrics and Traces](https://jwcarman.org/varve/guides/observability/)
 - [Documentation](https://jwcarman.org/varve/)
 
 > **Varve is young.** Until 1.0, a new minor version may change the API. The
@@ -93,8 +94,8 @@ Varve needs Java 25. Add the module for your vendor:
 
 ## What it leaves to you
 
-Varve makes one call each time it is asked. It does not run tools on its own, try again,
-keep a conversation or trace calls. It has no embeddings and no asynchronous calls, and does not
+Varve makes one call each time it is asked. It does not run tools on its own, try again
+or keep a conversation. It has no embeddings and no asynchronous calls, and does not
 turn an answer into a Java object. [The documentation](https://jwcarman.org/varve/#what-it-leaves-to-you)
 says what to do instead.
 

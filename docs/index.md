@@ -48,6 +48,7 @@ var result =
 - **Reasoning that survives.** What a vendor needs back between tool calls is kept and returned to that
   vendor.
 - **Vendor settings with names and types**, checked before a call is made.
+- **[Metrics and traces](guides/observability.md)** of every call, named as OpenTelemetry names them.
 
 ## What it leaves to you
 
@@ -59,7 +60,6 @@ Varve makes one call each time it is asked. What it does not do:
 - **Call without waiting.** `infer` blocks, so [use a virtual thread](guides/getting-started.md#call-it-without-waiting).
 - **Turn an answer into a Java object.** You [read its JSON](guides/getting-started.md#turn-the-answer-into-a-java-record).
 - **Embeddings, or making pictures or speech.** Use the vendor's own Java client for those.
-- **Trace calls.**
 
 ## Modules
 

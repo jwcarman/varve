@@ -100,6 +100,7 @@ plugins:
         Setting it up:
           - guides/vendors.md: each vendor's provider, its properties and what is particular to it
           - guides/spring-boot.md: the starter, its presets, and providers of your own
+          - guides/observability.md: the metrics and spans of model and tool calls, and how to get them
         What models do:
           - guides/model-compatibility.md: how real models did with tools, answer shapes, reasoning and caching, and what to do about it
 
@@ -118,4 +119,5 @@ nav:
       - Vendors: guides/vendors.md
       - Model Compatibility: guides/model-compatibility.md
       - Spring Boot: guides/spring-boot.md
+      - Metrics and Traces: guides/observability.md
   - API: https://jwcarman.org/varve/api/latest/

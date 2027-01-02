@@ -19,6 +19,7 @@ import java.io.ByteArrayOutputStream;
 import java.util.Map;
 import java.util.TreeMap;
 import org.jwcarman.varve.InferenceNarrator;
+import org.jwcarman.varve.observation.InferenceObservation;
 import software.amazon.awssdk.core.SdkBytes;
 import software.amazon.awssdk.core.document.Document;
 import software.amazon.awssdk.services.bedrockruntime.model.ContentBlock;
@@ -33,6 +34,7 @@ import software.amazon.awssdk.services.bedrockruntime.model.MessageStopEvent;
 import software.amazon.awssdk.services.bedrockruntime.model.ReasoningContentBlock;
 import software.amazon.awssdk.services.bedrockruntime.model.ReasoningContentBlockDelta;
 import software.amazon.awssdk.services.bedrockruntime.model.ReasoningTextBlock;
+import software.amazon.awssdk.services.bedrockruntime.model.ServiceTier;
 import software.amazon.awssdk.services.bedrockruntime.model.TokenUsage;
 import software.amazon.awssdk.services.bedrockruntime.model.ToolUseBlock;
 import software.amazon.awssdk.services.bedrockruntime.model.ToolUseBlockStart;
@@ -85,25 +87,53 @@ final class Pieces {
   }
 
   private final InferenceNarrator narrator;
+  private final InferenceObservation seen;
   private final Map<Integer, Part> parts = new TreeMap<>();
   private String stopReason;
   private TokenUsage usage;
+  private ServiceTier serviceTier;
 
-  Pieces(InferenceNarrator narrator) {
+  Pieces(InferenceNarrator narrator, InferenceObservation seen) {
     this.narrator = narrator;
+    this.seen = seen;
   }
 
   void hear(ConverseStreamOutput event) {
+    if (saysSomething(event)) {
+      seen.chunk();
+    }
     switch (event) {
       case ContentBlockStartEvent it when it.start() != null && it.start().toolUse() != null ->
           part(it.contentBlockIndex()).call = it.start().toolUse();
       case ContentBlockDeltaEvent it when it.delta() != null -> delta(it);
       case MessageStopEvent it -> stopReason = it.stopReasonAsString();
-      case ConverseStreamMetadataEvent it -> usage = it.usage();
+      case ConverseStreamMetadataEvent it -> {
+        usage = it.usage();
+        serviceTier = it.serviceTier();
+      }
       default -> {
         // Nothing that matters here.
       }
     }
+  }
+
+  private static boolean saysSomething(ConverseStreamOutput event) {
+    return switch (event) {
+      case ContentBlockStartEvent it when it.start() != null && it.start().toolUse() != null ->
+          some(it.start().toolUse().name());
+      case ContentBlockDeltaEvent it when it.delta() != null -> {
+        var delta = it.delta();
+        var thought = delta.reasoningContent();
+        yield some(delta.text())
+            || (delta.toolUse() != null && some(delta.toolUse().input()))
+            || (thought != null && (some(thought.text()) || thought.redactedContent() != null));
+      }
+      default -> false;
+    };
+  }
+
+  private static boolean some(String text) {
+    return text != null && !text.isEmpty();
   }
 
   private Part part(Integer index) {
@@ -161,6 +191,7 @@ final class Pieces {
         .output(ConverseOutput.fromMessage(message))
         .stopReason(stopReason)
         .usage(usage)
+        .serviceTier(serviceTier)
         .build();
   }
 }

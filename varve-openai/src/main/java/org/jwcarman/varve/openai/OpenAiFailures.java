@@ -78,6 +78,20 @@ final class OpenAiFailures {
     return new Failure(madeUp(e, reason) ? Kind.TRANSIENT : kind(e), reason, usage);
   }
 
+  /** The vendor's code, or the status, or what the client calls it. */
+  static String type(OpenAIException e) {
+    if (e instanceof OpenAIServiceException it) {
+      String code = code(it);
+      if (!code.isBlank()) {
+        return code;
+      }
+      if (it.statusCode() >= 400) {
+        return String.valueOf(it.statusCode());
+      }
+    }
+    return e.getClass().getName();
+  }
+
   private static boolean madeUp(OpenAIException e, String reason) {
     return reason.contains(MADE_UP)
         || e instanceof OpenAIServiceException it && code(it).equals(MADE_UP_CODE);

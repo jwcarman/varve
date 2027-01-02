@@ -79,7 +79,7 @@ record Preset(
           likeOpenAi("openrouter", "https://openrouter.ai/api/v1", "openrouter", true),
           likeOpenAi("nvidia", "https://integrate.api.nvidia.com/v1", "nvidia", true),
           likeOpenAi("groq", "https://api.groq.com/openai/v1", "groq", true),
-          likeOpenAi("mistral", "https://api.mistral.ai/v1", "mistral_ai", true),
+          likeOpenAi("mistral", "https://api.mistral.ai/v1", "mistral", true),
           // Turns away tools of which only some are strict, and not every tool can be.
           new Preset(
               "cerebras",

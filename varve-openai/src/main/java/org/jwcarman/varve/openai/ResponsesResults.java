@@ -42,9 +42,31 @@ import org.jwcarman.varve.InferenceResult.Failure.Kind;
 import org.jwcarman.varve.InferenceResult.Refusal;
 import org.jwcarman.varve.InferenceResult.Truncated;
 import org.jwcarman.varve.Usage;
+import org.jwcarman.varve.observation.InferenceObservation;
 
 /** From what came back to what it means. */
 record ResponsesResults(String vendor) {
+
+  /** What metrics and traces are told of it. */
+  static void tell(InferenceObservation seen, Response response) {
+    response._id().asString().filter(it -> !it.isBlank()).ifPresent(seen::responseId);
+    named(response).ifPresent(seen::responseModel);
+    response
+        ._serviceTier()
+        .asKnown()
+        .map(Response.ServiceTier::asString)
+        .ifPresent(seen::responseServiceTier);
+    var error = response.error().flatMap(ResponseError::code).map(ResponseError.Code::asString);
+    error.ifPresent(seen::errorType);
+    if (response.error().isEmpty()) {
+      response
+          .incompleteDetails()
+          .flatMap(IncompleteDetails::reason)
+          .map(IncompleteDetails.Reason::asString)
+          .or(() -> response._status().asKnown().map(ResponseStatus::asString))
+          .ifPresent(seen::finishReason);
+    }
+  }
 
   InferenceResult read(Response response, String asked) {
     var usage = usage(response, asked);
@@ -149,13 +171,7 @@ record ResponsesResults(String vendor) {
 
   /** A count that is missing or makes no sense is left out, since the answer is still good. */
   private static Usage usage(Response response, String asked) {
-    String model =
-        response
-            ._model()
-            .asKnown()
-            .map(ResponsesResults::name)
-            .filter(it -> !it.isBlank())
-            .orElse(asked);
+    String model = named(response).orElse(asked);
     Optional<ResponseUsage> given = response._usage().asKnown();
     if (given.isEmpty()) {
       return Usage.unreported(model);
@@ -170,6 +186,10 @@ record ResponsesResults(String vendor) {
         ChatResults.count(in.flatMap(details -> details._cachedTokens().asKnown())),
         ChatResults.count(in.flatMap(details -> details._cacheWriteTokens().asKnown())),
         ChatResults.count(out.flatMap(details -> details._reasoningTokens().asKnown())));
+  }
+
+  private static Optional<String> named(Response response) {
+    return response._model().asKnown().map(ResponsesResults::name).filter(it -> !it.isBlank());
   }
 
   private static String name(ResponsesModel model) {
