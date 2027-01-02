@@ -61,6 +61,14 @@ classPath:
   hierarchicalHash: 123d713fb}
 - {name: org.jwcarman.varve.jackson.mixins.VarveMixins$Words, hash: 3933126811, hierarchicalHash: 1c68ec5d7}
 - {name: org.jwcarman.varve.jackson.mixins.VarveMixinsTest, hash: 2382838407, hierarchicalHash: 8e073a87}
+- {name: org.jwcarman.varve.observation.InferenceObservation, hash: 2412411203, hierarchicalHash: bc026ac2}
+- {name: org.jwcarman.varve.observation.Telemetry, hash: 2828139261, hierarchicalHash: a891fafd}
+- {name: org.jwcarman.varve.observation.Telemetry$Convention, hash: 898244394, hierarchicalHash: de1c1a27}
+- {name: org.jwcarman.varve.observation.Telemetry$Reported, hash: 3893862024, hierarchicalHash: 190a99985}
+- {name: org.jwcarman.varve.observation.ToolObservation, hash: 3460836709, hierarchicalHash: 1226bb9e1}
+- {name: org.jwcarman.varve.observation.VarveMetrics, hash: 4286241481, hierarchicalHash: ff7adac9}
+- {name: org.jwcarman.varve.observation.VarveTracing, hash: 1366297011, hierarchicalHash: 517009b3}
+- {name: org.jwcarman.varve.observation.package-info, hash: 3423413582, hierarchicalHash: cc0d254e}
 - {name: org.jwcarman.varve.spi.Rendering, hash: 750014982, hierarchicalHash: 2cb45206}
 - {name: org.jwcarman.varve.spi.Unfenced, hash: 1227726260, hierarchicalHash: 492d9db4}
 - {name: org.jwcarman.varve.spi.Unfenced$Place, hash: 2629243332, hierarchicalHash: e5e4af78}

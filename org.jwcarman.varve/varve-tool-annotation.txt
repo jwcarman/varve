@@ -35,6 +35,14 @@ classPath:
 - {name: org.jwcarman.varve.Turn$Result$Refused, hash: 4031204192, hierarchicalHash: 13390b9f8}
 - {name: org.jwcarman.varve.Usage, hash: 4068621485, hierarchicalHash: f2823cad}
 - {name: org.jwcarman.varve.VendorProperty, hash: 297605356, hierarchicalHash: 11bd18ec}
+- {name: org.jwcarman.varve.observation.InferenceObservation, hash: 2412411203, hierarchicalHash: bc026ac2}
+- {name: org.jwcarman.varve.observation.Telemetry, hash: 2828139261, hierarchicalHash: a891fafd}
+- {name: org.jwcarman.varve.observation.Telemetry$Convention, hash: 898244394, hierarchicalHash: de1c1a27}
+- {name: org.jwcarman.varve.observation.Telemetry$Reported, hash: 3893862024, hierarchicalHash: 190a99985}
+- {name: org.jwcarman.varve.observation.ToolObservation, hash: 3460836709, hierarchicalHash: 1226bb9e1}
+- {name: org.jwcarman.varve.observation.VarveMetrics, hash: 4286241481, hierarchicalHash: ff7adac9}
+- {name: org.jwcarman.varve.observation.VarveTracing, hash: 1366297011, hierarchicalHash: 517009b3}
+- {name: org.jwcarman.varve.observation.package-info, hash: 3423413582, hierarchicalHash: cc0d254e}
 - {name: org.jwcarman.varve.spi.Rendering, hash: 750014982, hierarchicalHash: 2cb45206}
 - {name: org.jwcarman.varve.spi.Unfenced, hash: 1227726260, hierarchicalHash: 492d9db4}
 - {name: org.jwcarman.varve.spi.Unfenced$Place, hash: 2629243332, hierarchicalHash: e5e4af78}
@@ -42,7 +50,8 @@ classPath:
 - {name: org.jwcarman.varve.spi.package-info, hash: 487465446, hierarchicalHash: 1d0e21e6}
 - {name: org.jwcarman.varve.tool.Tool, hash: 2284832473, hierarchicalHash: 882fc6d9}
 - {name: org.jwcarman.varve.tool.ToolSource, hash: 248453688, hierarchicalHash: ecf1a38}
-- {name: org.jwcarman.varve.tool.Toolbox, hash: 25594130, hierarchicalHash: '1868912'}
+- {name: org.jwcarman.varve.tool.Toolbox, hash: 199900224, hierarchicalHash: bea3c40}
+- {name: org.jwcarman.varve.tool.Toolbox$Offered, hash: 2089725628, hierarchicalHash: 8878eafc}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedTools, hash: 1042846681, hierarchicalHash: 3e2893d9}
 - {name: org.jwcarman.varve.tool.annotation.AnnotatedToolsConfig, hash: 3255811013,
   hierarchicalHash: c20fbbc5}

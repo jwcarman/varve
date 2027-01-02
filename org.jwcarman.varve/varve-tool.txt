@@ -35,6 +35,14 @@ classPath:
 - {name: org.jwcarman.varve.Turn$Result$Refused, hash: 4031204192, hierarchicalHash: 13390b9f8}
 - {name: org.jwcarman.varve.Usage, hash: 4068621485, hierarchicalHash: f2823cad}
 - {name: org.jwcarman.varve.VendorProperty, hash: 297605356, hierarchicalHash: 11bd18ec}
+- {name: org.jwcarman.varve.observation.InferenceObservation, hash: 2412411203, hierarchicalHash: bc026ac2}
+- {name: org.jwcarman.varve.observation.Telemetry, hash: 2828139261, hierarchicalHash: a891fafd}
+- {name: org.jwcarman.varve.observation.Telemetry$Convention, hash: 898244394, hierarchicalHash: de1c1a27}
+- {name: org.jwcarman.varve.observation.Telemetry$Reported, hash: 3893862024, hierarchicalHash: 190a99985}
+- {name: org.jwcarman.varve.observation.ToolObservation, hash: 3460836709, hierarchicalHash: 1226bb9e1}
+- {name: org.jwcarman.varve.observation.VarveMetrics, hash: 4286241481, hierarchicalHash: ff7adac9}
+- {name: org.jwcarman.varve.observation.VarveTracing, hash: 1366297011, hierarchicalHash: 517009b3}
+- {name: org.jwcarman.varve.observation.package-info, hash: 3423413582, hierarchicalHash: cc0d254e}
 - {name: org.jwcarman.varve.spi.Rendering, hash: 750014982, hierarchicalHash: 2cb45206}
 - {name: org.jwcarman.varve.spi.Unfenced, hash: 1227726260, hierarchicalHash: 492d9db4}
 - {name: org.jwcarman.varve.spi.Unfenced$Place, hash: 2629243332, hierarchicalHash: e5e4af78}
@@ -46,9 +54,11 @@ classPath:
 - {name: org.jwcarman.varve.tool.ToolSourceTest$Fake, hash: 1379771073, hierarchicalHash: 9f7941f4}
 - {name: org.jwcarman.varve.tool.ToolSourceTest$Filtered, hash: 4053495433, hierarchicalHash: 13ed70dbc}
 - {name: org.jwcarman.varve.tool.ToolSourceTest$Only_some_names, hash: 609066690, hierarchicalHash: 71893df5}
-- {name: org.jwcarman.varve.tool.Toolbox, hash: 25594130, hierarchicalHash: '1868912'}
-- {name: org.jwcarman.varve.tool.ToolboxTest, hash: 3841362565, hierarchicalHash: e4f68a85}
-- {name: org.jwcarman.varve.tool.ToolboxTest$Fake, hash: 2719110776, hierarchicalHash: 18708e0fd}
+- {name: org.jwcarman.varve.tool.Toolbox, hash: 199900224, hierarchicalHash: bea3c40}
+- {name: org.jwcarman.varve.tool.Toolbox$Offered, hash: 2089725628, hierarchicalHash: 8878eafc}
+- {name: org.jwcarman.varve.tool.ToolboxTest, hash: 2400471929, hierarchicalHash: 8f144b79}
+- {name: org.jwcarman.varve.tool.ToolboxTest$1, hash: 3506826425, hierarchicalHash: 1601a3832}
+- {name: org.jwcarman.varve.tool.ToolboxTest$Fake, hash: 3500037784, hierarchicalHash: 15fb2a211}
 files:
 - name: Tool.java
   classes:
@@ -170,42 +180,6 @@ files:
   classes:
   - name: org.jwcarman.varve.tool.Toolbox
     mutants:
-    - line: 39
-      method: <init>
-      methodDesc: (Ljava/util/List;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
-      indexes: [30]
-      status: KILLED
-      killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:has_one_tool_of_each_name()]
-      killingTestClass: org.jwcarman.varve.tool.ToolboxTest
-      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest, org.jwcarman.varve.tool.ToolboxTest]
-    - line: 39
-      method: <init>
-      methodDesc: (Ljava/util/List;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
-      indexes: [30]
-      status: KILLED
-      killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:has_one_tool_of_each_name()]
-      killingTestClass: org.jwcarman.varve.tool.ToolboxTest
-      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest, org.jwcarman.varve.tool.ToolboxTest]
-    - line: 41
-      method: <init>
-      methodDesc: (Ljava/util/List;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
-      indexes: [50]
-      status: KILLED
-      killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:has_one_tool_of_each_name()]
-      killingTestClass: org.jwcarman.varve.tool.ToolboxTest
-      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest, org.jwcarman.varve.tool.ToolboxTest]
-    - line: 41
-      method: <init>
-      methodDesc: (Ljava/util/List;)V
-      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
-      indexes: [50]
-      status: KILLED
-      killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:has_one_tool_of_each_name()]
-      killingTestClass: org.jwcarman.varve.tool.ToolboxTest
-      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest, org.jwcarman.varve.tool.ToolboxTest]
     - line: 52
       method: of
       methodDesc: ([Lorg/jwcarman/varve/tool/ToolSource;)Lorg/jwcarman/varve/tool/Toolbox;
@@ -215,7 +189,7 @@ files:
       killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:tells_the_model_when_it_made_a_name_up()]
       killingTestClass: org.jwcarman.varve.tool.ToolboxTest
       coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest, org.jwcarman.varve.tool.ToolboxTest]
-    - line: 60
+    - line: 62
       method: lambda$of$0
       methodDesc: (Lorg/jwcarman/varve/tool/ToolSource;)Ljava/util/stream/Stream;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
@@ -224,25 +198,70 @@ files:
       killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:has_one_tool_of_each_name()]
       killingTestClass: org.jwcarman.varve.tool.ToolboxTest
       coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest, org.jwcarman.varve.tool.ToolboxTest]
-    - line: 60
+    - line: 63
+      method: lambda$of$1
+      methodDesc: (Lorg/jwcarman/varve/tool/Tool;)Lorg/jwcarman/varve/tool/Toolbox$Offered;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:has_one_tool_of_each_name()]
+      killingTestClass: org.jwcarman.varve.tool.ToolboxTest
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest, org.jwcarman.varve.tool.ToolboxTest]
+    - line: 64
+      method: of
+      methodDesc: (Ljava/util/List;)Lorg/jwcarman/varve/tool/Toolbox;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+      indexes: [23]
+      status: KILLED
+      killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:has_one_tool_of_each_name()]
+      killingTestClass: org.jwcarman.varve.tool.ToolboxTest
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest, org.jwcarman.varve.tool.ToolboxTest]
+    - line: 65
+      method: lambda$of$2
+      methodDesc: (Ljava/util/LinkedHashMap;Lorg/jwcarman/varve/tool/Toolbox$Offered;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:has_one_tool_of_each_name()]
+      killingTestClass: org.jwcarman.varve.tool.ToolboxTest
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest, org.jwcarman.varve.tool.ToolboxTest]
+    - line: 65
+      method: lambda$of$2
+      methodDesc: (Ljava/util/LinkedHashMap;Lorg/jwcarman/varve/tool/Toolbox$Offered;)V
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+      indexes: [9]
+      status: KILLED
+      killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:has_one_tool_of_each_name()]
+      killingTestClass: org.jwcarman.varve.tool.ToolboxTest
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest, org.jwcarman.varve.tool.ToolboxTest]
+    - line: 70
       method: of
       methodDesc: (Ljava/util/List;)Lorg/jwcarman/varve/tool/Toolbox;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [11]
+      indexes: [31]
       status: KILLED
       killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:tells_the_model_when_it_made_a_name_up()]
       killingTestClass: org.jwcarman.varve.tool.ToolboxTest
       coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest, org.jwcarman.varve.tool.ToolboxTest]
-    - line: 65
+    - line: 75
+      method: withObservations
+      methodDesc: (Lio/micrometer/observation/ObservationRegistry;)Lorg/jwcarman/varve/tool/Toolbox;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [12]
+      status: KILLED
+      killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:reports_each_call_to_a_tool_it_has_if_it_is_told_where()]
+      killingTestClass: org.jwcarman.varve.tool.ToolboxTest
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolboxTest]
+    - line: 80
       method: descriptors
       methodDesc: ()Ljava/util/List;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
-      indexes: [5]
+      indexes: [10]
       status: KILLED
-      killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:keeps_the_tools_a_source_had_when_it_was_made()]
+      killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:shows_the_model_every_tool_in_order()]
       killingTestClass: org.jwcarman.varve.tool.ToolboxTest
       coveringTestClasses: [org.jwcarman.varve.tool.ToolboxTest]
-    - line: 74
+    - line: 89
       method: call
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;)Lorg/jwcarman/varve/ToolResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
@@ -251,7 +270,7 @@ files:
       killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:tells_the_model_when_it_made_a_name_up()]
       killingTestClass: org.jwcarman.varve.tool.ToolboxTest
       coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest, org.jwcarman.varve.tool.ToolboxTest]
-    - line: 74
+    - line: 89
       method: call
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;)Lorg/jwcarman/varve/ToolResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
@@ -260,12 +279,30 @@ files:
       killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:does_not_hide_that_something_broke()]
       killingTestClass: org.jwcarman.varve.tool.ToolboxTest
       coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest, org.jwcarman.varve.tool.ToolboxTest]
-    - line: 74
+    - line: 91
       method: call
       methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;)Lorg/jwcarman/varve/ToolResult;
       mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
-      indexes: [31]
+      indexes: [21]
       status: KILLED
       killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:tells_the_model_when_it_made_a_name_up()]
       killingTestClass: org.jwcarman.varve.tool.ToolboxTest
       coveringTestClasses: [org.jwcarman.varve.tool.ToolSourceTest, org.jwcarman.varve.tool.ToolboxTest]
+    - line: 93
+      method: call
+      methodDesc: (Lorg/jwcarman/varve/Block$ToolCall;)Lorg/jwcarman/varve/ToolResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [41]
+      status: KILLED
+      killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:takes_single_tools_and_groups_together()]
+      killingTestClass: org.jwcarman.varve.tool.ToolboxTest
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolboxTest]
+    - line: 94
+      method: lambda$call$0
+      methodDesc: (Lorg/jwcarman/varve/tool/Toolbox$Offered;Lorg/jwcarman/varve/Block$ToolCall;)Lorg/jwcarman/varve/ToolResult;
+      mutator: org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+      indexes: [7]
+      status: KILLED
+      killingTest: org.jwcarman.varve.tool.ToolboxTest.[engine:junit-jupiter]/[class:org.jwcarman.varve.tool.ToolboxTest]/[method:takes_single_tools_and_groups_together()]
+      killingTestClass: org.jwcarman.varve.tool.ToolboxTest
+      coveringTestClasses: [org.jwcarman.varve.tool.ToolboxTest]
