@@ -233,7 +233,7 @@ class ObservationTest {
                   .scrape()
                   .lines()
                   .filter(it -> it.startsWith("gen_ai_client_inference_duration_seconds_bucket")))
-          .extracting(it -> it.replaceAll(".*le=\"([^\"]*)\".*", "$1"))
+          .extracting(it -> it.split("le=\"", 2)[1].split("\"", 2)[0])
           .containsExactly(
               "0.01", "0.025", "0.05", "0.1", "0.25", "0.5", "1.0", "2.5", "5.0", "10.0", "30.0",
               "60.0", "+Inf");
@@ -272,8 +272,9 @@ class ObservationTest {
             return TEN;
           });
       assertThat(samples("gen_ai_client_inference_time"))
-          .anyMatch(it -> it.matches(".*time_to_first_chunk_seconds_count\\{.*} 1"))
-          .anyMatch(it -> it.matches(".*time_per_output_chunk_seconds_count\\{.*} 2"));
+          .anyMatch(it -> it.contains("time_to_first_chunk_seconds_count{") && it.endsWith("} 1"))
+          .anyMatch(
+              it -> it.contains("time_per_output_chunk_seconds_count{") && it.endsWith("} 2"));
       var attributes = span().getAttributes();
       assertThat(attributes.get(AttributeKey.booleanKey("gen_ai.request.stream"))).isTrue();
       assertThat(attributes.get(AttributeKey.doubleKey("gen_ai.response.time_to_first_chunk")))
