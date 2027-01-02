@@ -23,6 +23,7 @@ import org.jwcarman.varve.InferenceResult.Failure;
 import org.jwcarman.varve.InferenceResult.Failure.Kind;
 import org.jwcarman.varve.InferenceResult.Refusal;
 import org.jwcarman.varve.Usage;
+import org.jwcarman.varve.observation.InferenceObservation;
 
 /** What it means when Google says that something went wrong. */
 final class GeminiFailures {
@@ -90,6 +91,33 @@ final class GeminiFailures {
         ? read(String.valueOf(it.status()), String.valueOf(reason), kind(it.code()), usage)
         // Nobody answered, or not in a way that anybody can read.
         : new Failure(Kind.UNKNOWN, String.valueOf(reason), usage);
+  }
+
+  /** What Google calls it, or the status, or what the client calls it. */
+  static String name(Exception e) {
+    if (e instanceof ApiException it) {
+      if (it.status() != null && !it.status().isBlank()) {
+        return it.status();
+      }
+      if (it.code() >= 400) {
+        return String.valueOf(it.code());
+      }
+    }
+    return e.getClass().getName();
+  }
+
+  /** Said in an answer. That the model would not is no error there. */
+  static void tell(InferenceObservation seen, Error error) {
+    error
+        .code()
+        .filter(it -> !it.isBlank())
+        .ifPresent(code -> {
+          if (REFUSED.contains(code)) {
+            seen.finishReason(code);
+          } else {
+            seen.errorType(code);
+          }
+        });
   }
 
   private static InferenceResult read(String code, String reason, Kind otherwise, Usage usage) {

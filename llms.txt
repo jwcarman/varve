@@ -62,6 +62,9 @@ an agent needs:
 - Keep `Block.VendorData` where it was. Only its own vendor reads it, and the others leave it out.
 - Vendor settings are properties, such as `AnthropicProperties.EFFORT` or `"anthropic.effort"`. An unknown name is
   logged as a warning and never sent.
+- Metrics and traces go to a Micrometer `ObservationRegistry`, in 0.2.0 and later: `config.observations(registry)` on a
+  provider, `toolbox.withObservations(registry)` for tools. Spring Boot does the first by itself. Names follow
+  OpenTelemetry's conventions for generative AI. Prompts and answers are never reported.
 - Spring Boot: a preset such as `anthropic` is an `InferenceProvider` bean of that name once `anthropic.api-key` is set.
   Others are under `varve.providers.<id>`.
 
@@ -71,6 +74,7 @@ an agent needs:
 - [Vendors](https://jwcarman.org/varve/guides/vendors/index.md): each vendor's provider and its properties
 - [Model Compatibility](https://jwcarman.org/varve/guides/model-compatibility/index.md): how real models did with tools, answer shapes, reasoning and caching
 - [Spring Boot](https://jwcarman.org/varve/guides/spring-boot/index.md): the starter, its presets, and providers of your own
+- [Metrics and Traces](https://jwcarman.org/varve/guides/observability/index.md): the metrics and spans of model and tool calls
 
 ## Using it
 

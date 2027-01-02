@@ -221,7 +221,7 @@ final class ConverseRequests {
     return request.build();
   }
 
-  private static String sent(Enum<?> value) {
+  static String sent(Enum<?> value) {
     return value.name().toLowerCase(Locale.ROOT);
   }
 

@@ -20,12 +20,13 @@ import com.openai.errors.OpenAIException;
 import com.openai.helpers.ChatCompletionAccumulator;
 import com.openai.models.chat.completions.ChatCompletion;
 import com.openai.models.chat.completions.ChatCompletionChunk;
-import com.openai.models.chat.completions.ChatCompletionCreateParams;
 import com.openai.models.chat.completions.ChatCompletionStreamOptions;
 import com.openai.models.completions.CompletionUsage;
+import io.micrometer.observation.ObservationRegistry;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Stream;
 import org.jwcarman.varve.Customizer;
 import org.jwcarman.varve.InferenceContext;
 import org.jwcarman.varve.InferenceNarrator;
@@ -35,6 +36,7 @@ import org.jwcarman.varve.InferenceResult;
 import org.jwcarman.varve.InferenceResult.Failure;
 import org.jwcarman.varve.InferenceResult.Failure.Kind;
 import org.jwcarman.varve.Usage;
+import org.jwcarman.varve.observation.InferenceObservation;
 import org.jwcarman.varve.spi.Rendering;
 import org.jwcarman.varve.spi.VendorProperties;
 
@@ -48,16 +50,21 @@ public final class OpenAiChatProvider implements InferenceProvider, AutoCloseabl
   private final String vendor;
   private final boolean shapeInInstructions;
   private final Map<String, String> properties;
+  private final ObservationRegistry observations;
+  private final Optional<String> url;
 
   OpenAiChatProvider(
       OpenAiProviderConfig.Connection connection,
       String vendor,
       boolean shapeInInstructions,
-      Map<String, String> properties) {
+      Map<String, String> properties,
+      ObservationRegistry observations) {
     this.connection = connection;
     this.vendor = vendor;
     this.shapeInInstructions = shapeInInstructions;
     this.properties = properties;
+    this.observations = observations;
+    this.url = connection.url();
   }
 
   /** Whoever wants one says what is special about it, and nothing else. */
@@ -92,45 +99,66 @@ public final class OpenAiChatProvider implements InferenceProvider, AutoCloseabl
 
   @Override
   public InferenceResult infer(InferenceContext context, InferenceOptions options) {
-    var params = params(context, options).build();
-    try {
-      return ChatResults.read(
-          connection.client().chat().completions().create(params),
-          options.model(),
-          statesShape(context, options));
-    } catch (OpenAIException e) {
-      return OpenAiFailures.of(e, Usage.unreported(options.model()));
-    }
+    var settings = settings(options);
+    boolean statesShape = statesShape(context, options);
+    var params = ChatRequests.params(context, options, statesShape, settings).build();
+    var seen = observation(options, settings);
+    return seen.observe(
+        observations,
+        () -> {
+          try {
+            var completion = connection.client().chat().completions().create(params);
+            ChatResults.tell(seen, completion);
+            return ChatResults.read(completion, options.model(), statesShape);
+          } catch (OpenAIException e) {
+            seen.errorType(OpenAiFailures.type(e));
+            return OpenAiFailures.of(e, Usage.unreported(options.model()));
+          }
+        });
   }
 
   @Override
   public InferenceResult infer(
       InferenceContext context, InferenceOptions options, InferenceNarrator narrator) {
+    var settings = settings(options);
+    boolean statesShape = statesShape(context, options);
     var params =
-        params(context, options)
+        ChatRequests.params(context, options, statesShape, settings)
             .streamOptions(ChatCompletionStreamOptions.builder().includeUsage(true).build())
             .build();
-    boolean statesShape = statesShape(context, options);
-    var heard = new Heard(statesShape ? Rendering.unfenced(narrator) : narrator);
-    try (var stream = connection.client().chat().completions().createStreaming(params)) {
-      stream.stream().forEach(heard::chunk);
-      return heard
-          .whole()
-          .map(completion -> ChatResults.read(completion, options.model(), statesShape))
-          .orElseGet(() ->
-              new Failure(
-                  Kind.UNKNOWN,
-                  "the connection ended before the answer did",
-                  heard.usage(options.model())));
-    } catch (OpenAIException e) {
-      return OpenAiFailures.of(e, heard.usage(options.model()));
-    }
+    var seen = observation(options, settings).streamed();
+    var heard = new Heard(statesShape ? Rendering.unfenced(narrator) : narrator, seen);
+    return seen.observe(
+        observations,
+        () -> {
+          try (var stream = connection.client().chat().completions().createStreaming(params)) {
+            stream.stream().forEach(heard::chunk);
+            return heard
+                .whole()
+                .map(completion -> {
+                  ChatResults.tell(seen, completion);
+                  return ChatResults.read(completion, options.model(), statesShape);
+                })
+                .orElseGet(() ->
+                    new Failure(
+                        Kind.UNKNOWN,
+                        "the connection ended before the answer did",
+                        heard.usage(options.model())));
+          } catch (OpenAIException e) {
+            seen.errorType(OpenAiFailures.type(e));
+            return OpenAiFailures.of(e, heard.usage(options.model()));
+          }
+        });
   }
 
-  private ChatCompletionCreateParams.Builder params(
-      InferenceContext context, InferenceOptions options) {
-    var settings = OpenAiSettings.chat(VendorProperties.merged(properties, options));
-    return ChatRequests.params(context, options, statesShape(context, options), settings);
+  private InferenceObservation observation(InferenceOptions options, OpenAiSettings settings) {
+    var seen = settings.observation(vendor, options, "chat_completions");
+    url.ifPresent(seen::server);
+    return seen;
+  }
+
+  private OpenAiSettings settings(InferenceOptions options) {
+    return OpenAiSettings.chat(VendorProperties.merged(properties, options));
   }
 
   /** Without tools there is nothing that enforcing it could get in the way of. */
@@ -145,10 +173,12 @@ public final class OpenAiChatProvider implements InferenceProvider, AutoCloseabl
     private final ChatCompletionAccumulator pieces = ChatCompletionAccumulator.create();
     private Optional<CompletionUsage> usage = Optional.empty();
     private Optional<String> model = Optional.empty();
+    private final InferenceObservation seen;
     private boolean finished;
 
-    Heard(InferenceNarrator narrator) {
+    Heard(InferenceNarrator narrator, InferenceObservation seen) {
       this.narrator = narrator;
+      this.seen = seen;
     }
 
     /**
@@ -156,9 +186,14 @@ public final class OpenAiChatProvider implements InferenceProvider, AutoCloseabl
      * repeat the end, and the SDK would stop listening too soon. So it is kept apart.
      */
     void chunk(ChatCompletionChunk arrived) {
+      if (arrived.choicesOrThrow().stream().anyMatch(it -> saysSomething(it.deltaOrThrow()))) {
+        seen.chunk();
+      }
       var chunk = readable(arrived);
       usage = chunk._usage().asKnown().or(() -> usage);
+      chunk._id().asString().filter(it -> !it.isBlank()).ifPresent(seen::responseId);
       model = chunk._model().asString().filter(it -> !it.isBlank()).or(() -> model);
+      model.ifPresent(seen::responseModel);
       if (finished || chunk.choicesOrThrow().isEmpty()) {
         return;
       }
@@ -167,6 +202,23 @@ public final class OpenAiChatProvider implements InferenceProvider, AutoCloseabl
       chunk.choicesOrThrow().stream()
           .filter(it -> it.indexOrThrow() == 0)
           .forEach(it -> tell(it.deltaOrThrow()));
+    }
+
+    private static boolean saysSomething(ChatCompletionChunk.Choice.Delta delta) {
+      var said = Said.of(delta._content());
+      return !said.text().isEmpty()
+          || !said.thought().isEmpty()
+          || delta._refusal().asString().filter(it -> !it.isEmpty()).isPresent()
+          || THINKING.stream().anyMatch(it -> !thought(delta, it).isEmpty())
+          || delta._toolCalls().asKnown().stream()
+              .flatMap(List::stream)
+              .flatMap(it -> it._function().asKnown().stream())
+              .flatMap(it -> Stream.of(it._name(), it._arguments()))
+              .anyMatch(it -> it.asString().filter(part -> !part.isEmpty()).isPresent());
+    }
+
+    private static String thought(ChatCompletionChunk.Choice.Delta delta, String field) {
+      return delta._allProperties().get(field) instanceof JsonString it ? it.value() : "";
     }
 
     /** The SDK can only put strings back together. What was thought is told, and then left out. */
@@ -194,9 +246,9 @@ public final class OpenAiChatProvider implements InferenceProvider, AutoCloseabl
 
     private void tell(ChatCompletionChunk.Choice.Delta delta) {
       for (String field : THINKING) {
-        if (delta._allProperties().get(field) instanceof JsonString thought
-            && !thought.value().isEmpty()) {
-          narrator.thinking(thought.value());
+        String thought = thought(delta, field);
+        if (!thought.isEmpty()) {
+          narrator.thinking(thought);
         }
       }
       delta.content().filter(it -> !it.isEmpty()).ifPresent(narrator::text);

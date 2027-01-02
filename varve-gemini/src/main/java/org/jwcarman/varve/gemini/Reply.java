@@ -29,6 +29,7 @@ import com.google.genai.gaos.models.interactions.InteractionSseEventInteraction;
 import com.google.genai.gaos.models.interactions.InteractionStatus;
 import com.google.genai.gaos.models.interactions.Model;
 import com.google.genai.gaos.models.interactions.ModelOutputStep;
+import com.google.genai.gaos.models.interactions.ServiceTier;
 import com.google.genai.gaos.models.interactions.Step;
 import com.google.genai.gaos.models.interactions.StepDelta;
 import com.google.genai.gaos.models.interactions.StepDeltaData;
@@ -49,6 +50,7 @@ import java.util.TreeMap;
 import java.util.function.Function;
 import org.jwcarman.varve.InferenceNarrator;
 import org.jwcarman.varve.Usage;
+import org.jwcarman.varve.observation.InferenceObservation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -59,27 +61,30 @@ final class Reply {
 
   private final Map<Integer, Step> steps = new TreeMap<>();
   private final Map<Integer, StringBuilder> arguments = new TreeMap<>();
+  private final InferenceObservation seen;
   private String model;
   private Optional<InteractionStatus> status = Optional.empty();
   private Optional<Error> error = Optional.empty();
   private Optional<com.google.genai.gaos.models.interactions.Usage> used = Optional.empty();
 
-  Reply(String asked) {
+  Reply(String asked, InferenceObservation seen) {
     this.model = asked;
+    this.seen = seen;
   }
 
   void hear(Interaction whole) {
-    named(whole.model().map(Model::value));
-    status = whole.status();
+    ended(whole);
     error = whole.errors().stream().flatMap(List::stream).findFirst();
-    used = whole.usage();
+    error.ifPresent(it -> GeminiFailures.tell(seen, it));
     whole.steps().stream().flatMap(List::stream).forEach(it -> steps.put(steps.size(), it));
   }
 
   void hear(InteractionSSEEvent piece, InferenceNarrator narrator) {
+    if (saysSomething(piece)) {
+      seen.chunk();
+    }
     switch (piece) {
-      case InteractionCreatedEvent it ->
-          named(it.interaction().flatMap(InteractionSseEventInteraction::model));
+      case InteractionCreatedEvent it -> it.interaction().ifPresent(this::began);
       case StepStart it -> {
         var step = it.step().orElseThrow();
         steps.put(it.index().orElseThrow(), step);
@@ -87,12 +92,37 @@ final class Reply {
       }
       case StepDelta it -> add(it.index().orElseThrow(), it.delta().orElseThrow(), narrator);
       case InteractionCompletedEvent it -> it.interaction().ifPresent(this::ended);
-      case ErrorEvent it -> error = it.error().or(() -> Optional.of(new Error()));
+      case ErrorEvent it -> {
+        var wrong = it.error().orElseGet(Error::new);
+        error = Optional.of(wrong);
+        GeminiFailures.tell(seen, wrong);
+      }
       case UnknownInteractionSSEEvent it -> unread(it.asJson());
       default -> {
         // Nothing to learn from it.
       }
     }
+  }
+
+  private static boolean saysSomething(InteractionSSEEvent piece) {
+    return switch (piece) {
+      case StepStart it ->
+          switch (it.step().orElse(null)) {
+            case ModelOutputStep step -> !words(step.content()).isEmpty();
+            case ThoughtStep step -> !words(step.summary()).isEmpty();
+            case FunctionCallStep step -> step.name().filter(name -> !name.isEmpty()).isPresent();
+            case null, default -> false;
+          };
+      case StepDelta it ->
+          switch (it.delta().orElse(null)) {
+            case TextDelta delta -> delta.text().filter(more -> !more.isEmpty()).isPresent();
+            case ThoughtSummaryDelta delta -> !words(delta.content().map(List::of)).isEmpty();
+            case ArgumentsDelta delta ->
+                delta.arguments().filter(more -> !more.isEmpty()).isPresent();
+            case null, default -> false;
+          };
+      default -> false;
+    };
   }
 
   /**
@@ -124,18 +154,39 @@ final class Reply {
 
   private void ended(Interaction end) {
     named(end.model().map(Model::value));
-    status = end.status();
+    known(end.id(), end.serviceTier());
+    stopped(end.status());
     used = end.usage();
+  }
+
+  private void began(InteractionSseEventInteraction beginning) {
+    named(beginning.model());
+    known(beginning.id(), beginning.serviceTier());
   }
 
   private void ended(InteractionSseEventInteraction end) {
-    named(end.model());
-    status = end.status().map(it -> InteractionStatus.of(it.value()));
+    began(end);
+    stopped(end.status().map(it -> InteractionStatus.of(it.value())));
     used = end.usage();
   }
 
+  private void stopped(Optional<InteractionStatus> how) {
+    status = how;
+    how.map(InteractionStatus::value).ifPresent(seen::finishReason);
+  }
+
+  private void known(Optional<String> id, Optional<ServiceTier> tier) {
+    id.filter(it -> !it.isBlank()).ifPresent(seen::responseId);
+    tier.map(ServiceTier::value).ifPresent(seen::responseServiceTier);
+  }
+
   private void named(Optional<String> answered) {
-    model = answered.filter(it -> !it.isBlank()).orElse(model);
+    answered
+        .filter(it -> !it.isBlank())
+        .ifPresent(it -> {
+          model = it;
+          seen.responseModel(it);
+        });
   }
 
   private static void tell(Step step, InferenceNarrator narrator) {

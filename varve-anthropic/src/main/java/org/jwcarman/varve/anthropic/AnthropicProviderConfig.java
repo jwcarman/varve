@@ -18,6 +18,7 @@ package org.jwcarman.varve.anthropic;
 import com.anthropic.client.AnthropicClient;
 import com.anthropic.client.okhttp.AnthropicOkHttpClient;
 import com.anthropic.core.Timeout;
+import io.micrometer.observation.ObservationRegistry;
 import java.time.Duration;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -34,6 +35,7 @@ public final class AnthropicProviderConfig {
   private String apiKey;
   private String baseUrl;
   private Duration timeout;
+  private ObservationRegistry observations = ObservationRegistry.NOOP;
   private final Map<String, String> properties = new LinkedHashMap<>();
 
   AnthropicProviderConfig() {
@@ -75,6 +77,12 @@ public final class AnthropicProviderConfig {
     return this;
   }
 
+  /** Where to report every call, for metrics and traces. Nowhere, unless told otherwise. */
+  public AnthropicProviderConfig observations(ObservationRegistry registry) {
+    this.observations = Objects.requireNonNull(registry, "registry");
+    return this;
+  }
+
   /** Holds for every call that does not say otherwise. */
   public <T> AnthropicProviderConfig property(VendorProperty<T> property, T value) {
     return property(property.name(), property.format(value));
@@ -94,7 +102,8 @@ public final class AnthropicProviderConfig {
         new AnthropicProvider(
             ours ? newClient() : client.withOptions(options -> options.maxRetries(0)),
             ours,
-            Map.copyOf(properties));
+            Map.copyOf(properties),
+            observations);
     AnthropicSettings.warn(properties);
     return provider;
   }

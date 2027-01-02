@@ -19,10 +19,12 @@ import com.google.genai.Client;
 import com.google.genai.types.ClientOptions;
 import com.google.genai.types.HttpOptions;
 import com.google.genai.types.HttpRetryOptions;
+import io.micrometer.observation.ObservationRegistry;
 import java.time.Duration;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import okhttp3.OkHttpClient;
 import org.jwcarman.varve.VendorProperty;
 import org.jwcarman.varve.spi.VendorProperties;
@@ -40,6 +42,7 @@ public final class GeminiProviderConfig {
   private String apiKey;
   private String baseUrl;
   private Duration timeout = USUAL_TIMEOUT;
+  private ObservationRegistry observations = ObservationRegistry.NOOP;
   private final Map<String, String> properties = new LinkedHashMap<>();
 
   GeminiProviderConfig() {}
@@ -78,6 +81,12 @@ public final class GeminiProviderConfig {
     return this;
   }
 
+  /** Where to report every call, for metrics and traces. Nowhere, unless told otherwise. */
+  public GeminiProviderConfig observations(ObservationRegistry registry) {
+    this.observations = Objects.requireNonNull(registry, "registry");
+    return this;
+  }
+
   /** Holds for every call that does not say otherwise. */
   public <T> GeminiProviderConfig property(VendorProperty<T> property, T value) {
     return property(property.name(), property.format(value));
@@ -93,7 +102,9 @@ public final class GeminiProviderConfig {
     VendorProperties.requireOwn(properties, GeminiProperties.PREFIX);
     GeminiSettings.read(properties);
     boolean ours = client == null;
-    var provider = new GeminiProvider(ours ? newClient() : client, ours, Map.copyOf(properties));
+    var provider =
+        new GeminiProvider(
+            ours ? newClient() : client, ours, Map.copyOf(properties), observations, url());
     GeminiSettings.warn(properties);
     return provider;
   }
@@ -117,6 +128,14 @@ public final class GeminiProviderConfig {
     }
     builder.httpOptions(http.build());
     return builder.build();
+  }
+
+  /** Nothing, if only Google's client knows, since it will not say. */
+  private Optional<String> url() {
+    if (client != null) {
+      return Optional.empty();
+    }
+    return Optional.ofNullable(baseUrl == null && !fromEnv ? USUAL_BASE_URL : baseUrl);
   }
 
   /** Google's own timeout only limits how long it may be silent. */

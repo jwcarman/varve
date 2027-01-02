@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.Executors;
+import org.jwcarman.varve.Customizer;
 import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
 import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
 import software.amazon.awssdk.eventstream.HeaderValue;
@@ -73,7 +74,12 @@ final class FakeBedrock implements AutoCloseable {
 
   /** One that asks here, and is closed along with this. */
   BedrockProvider provider() {
-    var provider = BedrockProvider.of(this::reach);
+    return provider(_ -> {});
+  }
+
+  /** One that asks here, and has something more to say. */
+  BedrockProvider provider(Customizer<BedrockProviderConfig> more) {
+    var provider = BedrockProvider.of(List.of(this::reach, more));
     providers.add(provider);
     return provider;
   }

@@ -19,7 +19,9 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
+import org.jwcarman.varve.InferenceOptions;
 import org.jwcarman.varve.VendorProperty;
+import org.jwcarman.varve.observation.InferenceObservation;
 import org.jwcarman.varve.spi.VendorProperties;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -79,6 +81,14 @@ record OpenAiSettings(
                 name,
                 vendor,
                 OpenAiProperties.SUPPORTED.stream().map(VendorProperty::name).toList()));
+  }
+
+  /** Before the call, what metrics and traces are told of it. */
+  InferenceObservation observation(String vendor, InferenceOptions options, String api) {
+    var seen = new InferenceObservation(vendor, options).vendorAttribute("openai.api.type", api);
+    effort.ifPresent(it -> seen.reasoningLevel(sent(it)));
+    serviceTier.ifPresent(it -> seen.requestedServiceTier(sent(it)));
+    return seen;
   }
 
   /** As OpenAI spells it. */

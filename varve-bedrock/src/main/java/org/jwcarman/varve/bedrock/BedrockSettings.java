@@ -19,6 +19,7 @@ import java.util.Map;
 import java.util.Optional;
 import org.jwcarman.varve.InferenceOptions;
 import org.jwcarman.varve.VendorProperty;
+import org.jwcarman.varve.observation.InferenceObservation;
 import org.jwcarman.varve.spi.VendorProperties;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -51,6 +52,17 @@ record BedrockSettings(
 
   boolean remembersThoughts() {
     return thinking.filter(BedrockThinkingType.DISABLED::equals).isEmpty();
+  }
+
+  /** Before the call, what metrics and traces are told of it. */
+  InferenceObservation observation(InferenceOptions options) {
+    var seen = new InferenceObservation(BedrockProvider.VENDOR, options);
+    // By way of its text, or 0.7 would be told as 0.699999988079071.
+    temperature.ifPresent(it -> seen.temperature(Double.parseDouble(it.toString())));
+    topP.ifPresent(it -> seen.topP(Double.parseDouble(it.toString())));
+    effort.ifPresent(it -> seen.reasoningLevel(ConverseRequests.sent(it)));
+    serviceTier.ifPresent(it -> seen.requestedServiceTier(ConverseRequests.sent(it)));
+    return seen;
   }
 
   /** The only place that warns, so that a call never does. */

@@ -15,12 +15,15 @@
  */
 package org.jwcarman.varve.tool;
 
+import io.micrometer.observation.ObservationRegistry;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import org.jwcarman.varve.Block.ToolCall;
 import org.jwcarman.varve.ToolDescriptor;
 import org.jwcarman.varve.ToolResult;
+import org.jwcarman.varve.observation.ToolObservation;
 
 /**
  * Tools that are offered together, each found by its name.
@@ -30,18 +33,15 @@ import org.jwcarman.varve.ToolResult;
  */
 public final class Toolbox {
 
-  private final Map<String, Tool> tools = new LinkedHashMap<>();
-  private final List<ToolDescriptor> descriptors;
+  /** Each asked only once what it is, so that what the model is shown is what can be found. */
+  private record Offered(ToolDescriptor descriptor, Tool tool) {}
 
-  private Toolbox(List<Tool> tools) {
-    // Asked for only once, so that what the model is shown is what can be found.
-    this.descriptors = tools.stream().map(Tool::descriptor).toList();
-    for (int i = 0; i < tools.size(); i++) {
-      var name = descriptors.get(i).name();
-      if (this.tools.put(name, tools.get(i)) != null) {
-        throw new IllegalArgumentException("two tools have the same name: " + name);
-      }
-    }
+  private final Map<String, Offered> tools;
+  private final ObservationRegistry observations;
+
+  private Toolbox(Map<String, Offered> tools, ObservationRegistry observations) {
+    this.tools = tools;
+    this.observations = observations;
   }
 
   /**
@@ -57,12 +57,27 @@ public final class Toolbox {
    * @throws IllegalArgumentException if two tools have the same name
    */
   public static Toolbox of(List<? extends ToolSource> sources) {
-    return new Toolbox(sources.stream().flatMap(source -> source.tools().stream()).toList());
+    var tools = new LinkedHashMap<String, Offered>();
+    sources.stream()
+        .flatMap(source -> source.tools().stream())
+        .map(tool -> new Offered(tool.descriptor(), tool))
+        .forEach(it -> {
+          if (tools.put(it.descriptor().name(), it) != null) {
+            throw new IllegalArgumentException(
+                "two tools have the same name: " + it.descriptor().name());
+          }
+        });
+    return new Toolbox(tools, ObservationRegistry.NOOP);
+  }
+
+  /** The same tools, with every call to one reported, for metrics and traces. */
+  public Toolbox withObservations(ObservationRegistry registry) {
+    return new Toolbox(tools, Objects.requireNonNull(registry, "registry"));
   }
 
   /** What to show the model, in the order the tools were given. */
   public List<ToolDescriptor> descriptors() {
-    return descriptors;
+    return tools.values().stream().map(Offered::descriptor).toList();
   }
 
   /**
@@ -70,9 +85,12 @@ public final class Toolbox {
    * names up. Whatever the tool throws is thrown.
    */
   public ToolResult call(ToolCall call) {
-    var tool = tools.get(call.tool());
-    return tool == null
-        ? ToolResult.failed(call, "There is no tool called " + call.tool() + ".")
-        : tool.call(call);
+    var offered = tools.get(call.tool());
+    if (offered == null) {
+      // Not reported, or a model could make up any number of metrics.
+      return ToolResult.failed(call, "There is no tool called " + call.tool() + ".");
+    }
+    return new ToolObservation(offered.descriptor(), call)
+        .observe(observations, () -> offered.tool().call(call));
   }
 }

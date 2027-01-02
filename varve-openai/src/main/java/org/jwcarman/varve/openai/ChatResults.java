@@ -37,12 +37,30 @@ import org.jwcarman.varve.InferenceResult.Refusal;
 import org.jwcarman.varve.InferenceResult.ToolCalls;
 import org.jwcarman.varve.InferenceResult.Truncated;
 import org.jwcarman.varve.Usage;
+import org.jwcarman.varve.observation.InferenceObservation;
 import org.jwcarman.varve.spi.Rendering;
 
 /** From what came back to what it means. */
 final class ChatResults {
 
   private ChatResults() {}
+
+  /** What metrics and traces are told of it. */
+  static void tell(InferenceObservation seen, ChatCompletion completion) {
+    completion._id().asString().filter(it -> !it.isBlank()).ifPresent(seen::responseId);
+    completion._model().asString().filter(it -> !it.isBlank()).ifPresent(seen::responseModel);
+    completion
+        ._serviceTier()
+        .asKnown()
+        .map(ChatCompletion.ServiceTier::asString)
+        .ifPresent(seen::responseServiceTier);
+    completion._choices().asKnown().stream()
+        .flatMap(List::stream)
+        .limit(1)
+        .flatMap(it -> it._finishReason().asKnown().stream())
+        .map(FinishReason::asString)
+        .forEach(seen::finishReason);
+  }
 
   /**
    * @param unfence whether an answer is JSON that may be in a code block

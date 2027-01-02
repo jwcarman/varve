@@ -19,6 +19,7 @@ import java.util.Set;
 import org.jwcarman.varve.InferenceResult.Failure;
 import org.jwcarman.varve.InferenceResult.Failure.Kind;
 import org.jwcarman.varve.Usage;
+import software.amazon.awssdk.awscore.exception.AwsServiceException;
 import software.amazon.awssdk.core.exception.SdkServiceException;
 import software.amazon.awssdk.services.bedrockruntime.model.InternalServerException;
 import software.amazon.awssdk.services.bedrockruntime.model.ModelErrorException;
@@ -37,6 +38,18 @@ final class BedrockFailures {
 
   static Failure of(Throwable e, Usage usage) {
     return new Failure(kind(e), String.valueOf(e.getMessage()), usage);
+  }
+
+  /** What Amazon calls it, or the status, or what the client calls it. */
+  static String name(Throwable e) {
+    if (e instanceof AwsServiceException it
+        && it.awsErrorDetails() != null
+        && it.awsErrorDetails().errorCode() != null) {
+      return it.awsErrorDetails().errorCode();
+    }
+    return e instanceof SdkServiceException it && it.statusCode() >= 400
+        ? String.valueOf(it.statusCode())
+        : e.getClass().getName();
   }
 
   /** By name first, as one said halfway through an answer has the status of a success. */

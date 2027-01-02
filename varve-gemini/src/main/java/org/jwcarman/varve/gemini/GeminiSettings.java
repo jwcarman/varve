@@ -19,6 +19,7 @@ import java.util.Map;
 import java.util.Optional;
 import org.jwcarman.varve.InferenceOptions;
 import org.jwcarman.varve.VendorProperty;
+import org.jwcarman.varve.observation.InferenceObservation;
 import org.jwcarman.varve.spi.VendorProperties;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -41,6 +42,14 @@ record GeminiSettings(
   /** For one call. */
   static GeminiSettings read(Map<String, String> provider, InferenceOptions options) {
     return read(VendorProperties.merged(provider, options));
+  }
+
+  /** Before the call, what metrics and traces are told of it. */
+  InferenceObservation observation(InferenceOptions options) {
+    var seen = new InferenceObservation(GeminiProvider.VENDOR, options);
+    thinkingLevel.ifPresent(it -> seen.reasoningLevel(GeminiRequests.sent(it)));
+    serviceTier.ifPresent(it -> seen.requestedServiceTier(GeminiRequests.sent(it)));
+    return seen;
   }
 
   /** The only place that warns, so that a call never does. */

@@ -15,6 +15,7 @@
  */
 package org.jwcarman.varve.autoconfigure;
 
+import io.micrometer.observation.ObservationRegistry;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -22,6 +23,7 @@ import java.util.Optional;
 import org.jwcarman.varve.InferenceProvider;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.config.ConfigurableListableBeanFactory;
 import org.springframework.beans.factory.support.AbstractBeanDefinition;
 import org.springframework.beans.factory.support.BeanDefinitionRegistry;
@@ -40,10 +42,15 @@ final class ProviderRegistrar implements BeanDefinitionRegistryPostProcessor {
 
   private final Environment environment;
   private final ResourceLoader resources;
+  private final ObjectProvider<ObservationRegistry> observations;
 
-  ProviderRegistrar(Environment environment, ResourceLoader resources) {
+  ProviderRegistrar(
+      Environment environment,
+      ResourceLoader resources,
+      ObjectProvider<ObservationRegistry> observations) {
     this.environment = environment;
     this.resources = resources;
+    this.observations = observations;
   }
 
   @Override
@@ -71,9 +78,15 @@ final class ProviderRegistrar implements BeanDefinitionRegistryPostProcessor {
     LOG.info("Varve's providers: {}", registered);
   }
 
-  private static RootBeanDefinition definition(ResolvedProvider provider) {
+  private RootBeanDefinition definition(ResolvedProvider provider) {
     var definition =
-        new RootBeanDefinition(InferenceProvider.class, () -> WireProviders.build(provider));
+        new RootBeanDefinition(
+            InferenceProvider.class,
+            () ->
+                // Not before there is a provider to make, since this is here before all of the
+                // rest.
+                WireProviders.build(
+                    provider, observations.getIfUnique(() -> ObservationRegistry.NOOP)));
     definition.setDestroyMethodName(AbstractBeanDefinition.INFER_METHOD);
     return definition;
   }

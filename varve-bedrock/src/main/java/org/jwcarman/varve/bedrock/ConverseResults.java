@@ -34,10 +34,12 @@ import org.jwcarman.varve.InferenceResult.Refusal;
 import org.jwcarman.varve.InferenceResult.ToolCalls;
 import org.jwcarman.varve.InferenceResult.Truncated;
 import org.jwcarman.varve.Usage;
+import org.jwcarman.varve.observation.InferenceObservation;
 import org.jwcarman.varve.spi.Rendering;
 import software.amazon.awssdk.core.document.Document;
 import software.amazon.awssdk.services.bedrockruntime.model.ContentBlock;
 import software.amazon.awssdk.services.bedrockruntime.model.ConverseResponse;
+import software.amazon.awssdk.services.bedrockruntime.model.ServiceTier;
 import software.amazon.awssdk.services.bedrockruntime.model.TokenUsage;
 import software.amazon.awssdk.services.bedrockruntime.model.ToolUseBlock;
 
@@ -56,6 +58,14 @@ record ConverseResults(String model, boolean mustAnswer, boolean unfence) {
       Set.of("max_tokens", "model_context_window_exceeded");
   private static final Set<String> MALFORMED =
       Set.of("malformed_model_output", "malformed_tool_use");
+
+  /** What metrics and traces are told of it. */
+  static void tell(InferenceObservation seen, ConverseResponse response) {
+    Optional.ofNullable(response.stopReasonAsString()).ifPresent(seen::finishReason);
+    Optional.ofNullable(response.serviceTier())
+        .map(ServiceTier::typeAsString)
+        .ifPresent(seen::responseServiceTier);
+  }
 
   InferenceResult read(ConverseResponse response) {
     var usage = usage(model, response.usage());

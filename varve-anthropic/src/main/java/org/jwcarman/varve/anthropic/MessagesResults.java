@@ -18,10 +18,12 @@ package org.jwcarman.varve.anthropic;
 import com.anthropic.core.ObjectMappers;
 import com.anthropic.models.messages.ContentBlock;
 import com.anthropic.models.messages.Message;
+import com.anthropic.models.messages.Model;
 import com.anthropic.models.messages.RefusalStopDetails;
 import com.anthropic.models.messages.StopReason;
 import com.anthropic.models.messages.TextBlock;
 import com.anthropic.models.messages.ToolUseBlock;
+import com.anthropic.models.messages.Usage.ServiceTier;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import java.util.ArrayList;
 import java.util.List;
@@ -41,6 +43,7 @@ import org.jwcarman.varve.InferenceResult.Refusal;
 import org.jwcarman.varve.InferenceResult.ToolCalls;
 import org.jwcarman.varve.InferenceResult.Truncated;
 import org.jwcarman.varve.Usage;
+import org.jwcarman.varve.observation.InferenceObservation;
 
 /** From what came back to what it means. */
 final class MessagesResults {
@@ -49,6 +52,24 @@ final class MessagesResults {
       Set.of(StopReason.MAX_TOKENS, StopReason.MODEL_CONTEXT_WINDOW_EXCEEDED);
 
   private MessagesResults() {}
+
+  /** What metrics and traces are told of it, as far as it goes. */
+  static void tell(InferenceObservation seen, Message message) {
+    message._id().asString().filter(it -> !it.isBlank()).ifPresent(seen::responseId);
+    message
+        ._model()
+        .asKnown()
+        .map(Model::asString)
+        .filter(it -> !it.isBlank())
+        .ifPresent(seen::responseModel);
+    message
+        ._usage()
+        .asKnown()
+        .flatMap(it -> it._serviceTier().asKnown())
+        .map(ServiceTier::asString)
+        .ifPresent(seen::responseServiceTier);
+    message._stopReason().asKnown().map(StopReason::asString).ifPresent(seen::finishReason);
+  }
 
   static InferenceResult read(Message message) {
     var usage = Count.of(message);

@@ -64,6 +64,20 @@ final class AnthropicFailures {
     };
   }
 
+  /** What Anthropic calls it, or the status, or what the client calls it. */
+  static String name(AnthropicException e) {
+    if (e instanceof AnthropicServiceException it) {
+      var type = type(it).map(ErrorType::asString).filter(name -> !name.isBlank());
+      if (type.isPresent()) {
+        return type.get();
+      }
+      if (it.statusCode() >= 400) {
+        return String.valueOf(it.statusCode());
+      }
+    }
+    return e.getClass().getName();
+  }
+
   private static Optional<ErrorType> type(AnthropicServiceException e) {
     try {
       return e.type();

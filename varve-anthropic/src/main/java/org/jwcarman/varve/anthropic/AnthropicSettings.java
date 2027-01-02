@@ -19,6 +19,7 @@ import java.util.Map;
 import java.util.Optional;
 import org.jwcarman.varve.InferenceOptions;
 import org.jwcarman.varve.VendorProperty;
+import org.jwcarman.varve.observation.InferenceObservation;
 import org.jwcarman.varve.spi.VendorProperties;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -69,6 +70,14 @@ record AnthropicSettings(
 
   static int most(InferenceOptions options) {
     return options.maxOutputTokens().orElse(USUAL_MOST);
+  }
+
+  /** Before the call, what metrics and traces are told of it. */
+  InferenceObservation observation(InferenceOptions options) {
+    var seen = new InferenceObservation(AnthropicProvider.VENDOR, options).maxTokens(most(options));
+    effort.ifPresent(it -> seen.reasoningLevel(MessagesRequests.sent(it)));
+    serviceTier.ifPresent(it -> seen.requestedServiceTier(MessagesRequests.sent(it)));
+    return seen;
   }
 
   boolean is(AnthropicThinkingType type) {
